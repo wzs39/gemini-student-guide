@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>SheerID 链接助手（v2.0.0）下载与新手图文教程</title>
+<style>
+:root{--doc-sans:"PingFang SC","Hiragino Sans GB","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F7F6F2;color:#111110;font:15px/1.78 var(--doc-sans);letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:#145E35;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:#0C3F23}
+.doc-shell{max-width:900px;margin:0 auto;padding:32px 20px 60px}
+main.doc-main{background:#fff;border:1px solid #E7E3D8;border-radius:18px;padding:34px 40px 40px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+.crumb{font-size:12.5px;color:#6B6559;margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.crumb a{color:#5B5346;text-decoration:none;font-weight:600}
+.crumb a:hover{color:#9E3218}
+h1{font-size:26px;font-weight:700;line-height:1.35;margin:8px 0 8px;letter-spacing:-.01em;color:#111110}
+h2{font-size:20px;font-weight:700;line-height:1.45;margin:34px 0 12px;padding-top:14px;border-top:1px solid #E6E1D3;scroll-margin-top:24px;color:#111110}
+h3{font-size:16.5px;font-weight:700;line-height:1.5;margin:22px 0 8px;color:#111110}
+p{margin:11px 0}
+ul,ol{padding-left:22px;margin:11px 0}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid #EDE9DE;margin:28px 0}
+:not(pre)>code{font-family:ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei UI",monospace;font-size:.92em;font-weight:500;color:#1A1815;background:#EFEBE0;padding:1px 6px;border-radius:5px}
+.dl-bar{margin:18px 0 22px;padding:18px 20px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#F5F2E9;border:1px solid #DED8C8;border-left:5px solid #145E35}
+.dl-info{flex:1;min-width:220px}
+.dl-title{font-size:16.5px;font-weight:700;color:#111110;margin:0 0 4px}
+.dl-meta{font-size:13px;color:#524E45;margin:0;line-height:1.55}
+.dl-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-dl{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;border-radius:999px;background:#145E35;color:#fff!important;font-size:14px;font-weight:700;text-decoration:none!important;white-space:nowrap;transition:background .15s}
+.btn-dl:hover{background:#0E4527}
+.btn-back{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:999px;background:#fff;color:#171410!important;border:1px solid #C8C2B3;font-size:13.5px;font-weight:600;text-decoration:none!important;white-space:nowrap;transition:background .15s}
+.btn-back:hover{background:#F5F2E9}
+.callout{background:#F5F2E9;border:1px solid #E4E0D4;border-radius:12px;padding:12px 16px;margin:18px 0;font-size:14.5px;line-height:1.75;color:#1E1C18}
+.callout.warn{background:#FDF3EF;border-color:rgba(179,68,31,.35);border-left:4px solid #B3441F}
+.callout p{margin:4px 0}
+figure{margin:20px auto;padding:0;width:720px;max-width:100%}
+figure .shot{display:block;width:100%;height:auto;margin:0 auto;border-radius:10px;border:1px solid #E4E0D4;cursor:zoom-in;transition:box-shadow .18s ease}
+figure .shot:hover{box-shadow:0 6px 22px -12px rgba(22,21,15,.35)}
+figcaption{display:block;margin:8px auto 0;font-size:13px;line-height:1.6;color:#6E685D;text-align:center}
+figcaption .lens{color:#145E35;border-bottom:1px solid rgba(20,94,53,.3);cursor:zoom-in}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.68}
+th,td{border:1px solid #E4E0D4;padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#F5F2E9;font-weight:650;white-space:nowrap}
+tr:nth-child(even) td{background:#FCFBF7}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(16,15,10,.92);display:none;overflow:auto;padding:24px 16px 40px;text-align:center}
+.lb.show{display:block}
+.lbbar{position:sticky;top:0;z-index:2;max-width:1280px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#F6F2E6;font-size:13px;background:rgba(16,15,10,.86);padding:8px 14px;border-radius:8px}
+.lbbar button{background:transparent;color:#F6F2E6;border:1px solid rgba(246,242,230,.55);border-radius:999px;padding:2px 12px;font-size:13px;cursor:pointer}
+.lb img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.5);cursor:zoom-out}
+.lb-cap{max-width:1100px;margin:12px auto 0;color:#DDD7C9;font-size:13px;line-height:1.65}
+@media(max-width:700px){
+  .doc-shell{padding:16px 12px 40px}
+  main.doc-main{padding:20px 16px 28px;border-radius:14px}
+  h1{font-size:22px}
+  h2{font-size:18.5px}
+  .dl-bar{flex-direction:column;align-items:stretch}
+  .dl-actions a{flex:1}
+  figure .shot{cursor:default}
+  figcaption .lens{display:none}
+}
+</style>
+</head>
+<body>
+<div class="doc-shell">
+<main class="doc-main">
+  <p class="crumb"><a href="../">← 返回 Gemini Pro 学生认证主指南</a> <span>/</span> <span>SheerID 链接助手</span></p>
+  <h1>SheerID 链接助手（v2.0.0）下载与新手图文教程</h1>
+  <p>部分页面不会把 SheerID 验证网址直接显示在浏览器地址栏里，而是藏在内联 <code>&lt;script&gt;</code>、弹窗或 <code>&lt;iframe&gt;</code> 中。这个轻量浏览器扩展可以在<strong>本地</strong>一键扫出并复制完整验证链接与 <code>verificationId</code>，支持 Chrome 与 Edge。</p>
+
+  <div class="dl-bar">
+    <div class="dl-info">
+      <p class="dl-title">sheerid-link-finder-cn.zip（v2.0.0 简体中文优化版）</p>
+      <p class="dl-meta">大小约 19 KB · Manifest V3 · 仅本地解析、无联网上传、无推广外链</p>
+    </div>
+    <div class="dl-actions">
+      <a class="btn-dl" href="sheerid-link-finder-cn.zip" download>下载插件 ZIP 包</a>
+      <a class="btn-back" href="../#h2">回到主指南第二步</a>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>适用范围</strong>：当你在学生优惠页没看到地址栏跳到 <code>services.sheerid.com/verify/...</code>，或者想直接提取 <code>verificationId</code> 时使用。平时打开主指南的官方页能直接跳转复制的，也可以不用装。</p>
+  </div>
+
+  <h2>一、安装步骤（Chrome / Edge 通用）</h2>
+  <ol>
+    <li>点击上方按钮下载 <code>sheerid-link-finder-cn.zip</code>，<strong>右键解压到当前文件夹</strong>（不要直接把压缩包拖进浏览器）。</li>
+    <li>确认解压后的 <code>sheerid-link-finder-cn</code> 文件夹<strong>第一层直接包含 <code>manifest.json</code></strong>（不要多套一层同名目录）。</li>
+    <li>在浏览器地址栏打开 <code>chrome://extensions/</code>（Chrome）或 <code>edge://extensions/</code>（Edge）。</li>
+    <li>开启右上角 <strong>开发者模式</strong> 开关。</li>
+    <li>点击左上角 <strong>加载未打包的扩展程序</strong>（Edge 为“加载解压缩的扩展”），选中 <code>sheerid-link-finder-cn</code> 文件夹并点“选择文件夹”。</li>
+  </ol>
+
+  <p>提示：选择目录时，Windows 弹窗里默认不会显示 <code>.js</code> / <code>.json</code> 文件，看到“没有与搜索条件匹配的项”属正常现象，直接点“选择文件夹”即可。</p>
+
+  <figure>
+    <img class="shot" width="1280" height="720" loading="lazy" decoding="async" src="img/01-extensions-dev-mode.webp" alt="在浏览器扩展程序管理页开启开发者模式，并确认 SheerID 链接助手 2.0.0 已加载">
+    <figcaption>开启右上角「开发者模式」→ 点击「加载未打包的扩展程序」→ 列表中出现 SheerID 链接助手 2.0.0 即安装完成 <span class="lens">· 点图放大</span></figcaption>
+  </figure>
+
+  <p>安装后建议点一下浏览器右上角的拼图图标，将 <strong>SheerID 链接助手</strong> 固定到工具栏，方便查看数量角标和随时开关面板。</p>
+
+  <h2>二、提取与复制验证链接</h2>
+  <ol>
+    <li>打开发起 SheerID 身份核验的目标网页（可结合 <a href="../#h2">主指南第二步</a> 一起操作）。</li>
+    <li>如果页面内联 <code>&lt;script&gt;</code>、<code>&lt;a href&gt;</code> 或 <code>&lt;iframe&gt;</code> 中含有 SheerID 验证链接：
+      <ul>
+        <li>工具栏上的插件图标会显示<strong>数量角标</strong>（如 <code>1</code>、<code>2</code>）；</li>
+        <li>默认情况下，页面右上角会<strong>自动弹出</strong>「SheerID 链接助手」面板，并标明每条链接的来源（<code>脚本</code> / <code>内嵌框</code> / <code>链接</code>）。</li>
+      </ul>
+    </li>
+    <li>按需点击对应按钮：
+      <ul>
+        <li><strong><code>复制 ID</code></strong>：单独复制该条链接中的 <code>verificationId</code>；</li>
+        <li><strong><code>复制链接</code></strong>：复制完整 SheerID 验证 URL；</li>
+        <li><strong><code>打开</code></strong>：在新标签页直接打开独立验证页；</li>
+        <li><strong><code>复制全部链接</code></strong>：发现 2 条及以上时，一键按行复制全部链接。</li>
+      </ul>
+    </li>
+  </ol>
+
+  <figure>
+    <img class="shot" width="1280" height="720" loading="lazy" decoding="async" src="img/02-panel-populated.webp" alt="在演示页检测到 2 条 SheerID 验证链接后自动弹出的中文悬浮面板">
+    <figcaption>检测到匹配链接时自动弹出面板，区分「脚本 / 内嵌框 / 链接」来源并逐条展示操作（演示页数据） <span class="lens">· 点图放大</span></figcaption>
+  </figure>
+
+  <figure>
+    <img class="shot" width="1280" height="720" loading="lazy" decoding="async" src="img/03-panel-copied.webp" alt="点击复制 ID 后按钮显示已复制，左下角状态栏提示已复制 verificationId">
+    <figcaption>点击「复制 ID」或「复制链接」后，按钮变为「已复制」，左下角状态栏同步反馈 <span class="lens">· 点图放大</span></figcaption>
+  </figure>
+
+  <h2>三、按需筛选与关闭自动弹出</h2>
+  <p>点击面板右上角的 <strong><code>⚙</code></strong> 图标展开设置栏：</p>
+  <ul>
+    <li><strong>项目 ID 筛选</strong>：留空时默认识别所有 <code>https://services.sheerid.com/verify/&lt;24位ID&gt;</code> 活动；如果只想保留某一个项目，填入对应 24 位 ID 即可实时筛选，点 <strong>清空</strong> 恢复全部。</li>
+    <li><strong>检测到链接时自动弹出面板</strong>：如果觉得自动弹窗打扰浏览，取消勾选即可（工具栏图标仍会保留数量角标，需要时手动点击图标打开）。</li>
+  </ul>
+
+  <figure>
+    <img class="shot" width="1280" height="720" loading="lazy" decoding="async" src="img/04-panel-settings.webp" alt="展开右上角设置栏后可按项目 ID 筛选并开关自动弹出">
+    <figcaption>展开「⚙」设置栏后，可按项目 ID 筛选或关闭自动弹出面板 <span class="lens">· 点图放大</span></figcaption>
+  </figure>
+
+  <h2>四、按钮速查与常见问题</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>按钮 / 现象</th><th>说明与处理方式</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong><code>↻</code></strong></td><td>重新扫描当前页面（页面刚点击按钮或异步加载完成后使用）</td></tr>
+        <tr><td><strong><code>⚙</code></strong></td><td>展开 / 收起「项目 ID 筛选」与「自动弹出面板」开关</td></tr>
+        <tr><td><strong><code>−</code> / <code>+</code></strong></td><td>折叠 / 展开面板，不遮挡网页内容</td></tr>
+        <tr><td><strong><code>×</code> 或 <code>Esc</code></strong></td><td>隐藏面板；点击工具栏插件图标可随时重新打开</td></tr>
+        <tr><td><strong>拖动标题栏</strong></td><td>按住顶部深青色标题栏可自由移动面板位置</td></tr>
+        <tr><td><strong>图标出现红色 <code>!</code></strong></td><td>当前是 <code>chrome://</code>、应用商店等浏览器受限页，切换到普通 <code>https://</code> 网页即可</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>打开后提示“未检测到 SheerID 验证链接”</h3>
+  <figure>
+    <img class="shot" width="1280" height="720" loading="lazy" decoding="async" src="img/05-panel-empty.webp" alt="当前页面无 SheerID 链接时的空状态提示与重新扫描按钮">
+    <figcaption>无匹配链接时会显示原因提示，可直接点击「重新扫描」 <span class="lens">· 点图放大</span></figcaption>
+  </figure>
+  <ol>
+    <li>确认已经在网页上触发学生验证流程、页面加载完成，再点击 <strong>重新扫描</strong>。</li>
+    <li>点开 <strong><code>⚙</code></strong> 检查“项目 ID”输入框是否填了其他活动 ID，点 <strong>清空</strong> 重试。</li>
+    <li>扩展只读取页面内联 <code>&lt;script&gt;</code>、<code>&lt;a&gt;</code> 和 <code>&lt;iframe&gt;</code>，不会主动抓取外部 <code>.js</code> 文件。</li>
+  </ol>
+
+  <div class="callout warn">
+    <p><strong>隐私与安全提醒</strong></p>
+    <p>本插件全部解析逻辑均在浏览器本地完成，不会联网上传任何数据，也移除了原版底部的第三方推广外链。但提取出来的 <strong>SheerID 验证链接</strong> 和 <strong><code>verificationId</code></strong> 属于单次核验会话凭证，请勿公开贴出或随意发给不可信的第三方。</p>
+  </div>
+
+  <div class="dl-bar" style="margin-top:28px;margin-bottom:0">
+    <div class="dl-info">
+      <p class="dl-title">准备好开始验证了？</p>
+      <p class="dl-meta">下载插件包后，可返回主指南继续完成资格核验与日区订阅步骤。</p>
+    </div>
+    <div class="dl-actions">
+      <a class="btn-dl" href="sheerid-link-finder-cn.zip" download>下载插件 ZIP 包</a>
+      <a class="btn-back" href="../">返回主指南</a>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="图片放大查看">
+  <div class="lbbar">
+    <span>点击图片或按 Esc 关闭</span>
+    <button type="button" id="lbClose">关闭 ×</button>
+  </div>
+  <img id="lbImg" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<script>
+(() => {
+  const lb = document.getElementById("lb");
+  const lbImg = document.getElementById("lbImg");
+  const lbCap = document.getElementById("lbCap");
+  const lbClose = document.getElementById("lbClose");
+  function close() { lb.classList.remove("show"); lbImg.removeAttribute("src"); }
+  document.querySelectorAll("figure").forEach((fig) => {
+    const img = fig.querySelector("img.shot");
+    const cap = fig.querySelector("figcaption");
+    if (!img) return;
+    function open() {
+      if (window.innerWidth <= 700) return;
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = cap ? cap.textContent.replace("· 点图放大", "").trim() : img.alt;
+      lb.classList.add("show");
+    }
+    img.addEventListener("click", open);
+    const lens = fig.querySelector(".lens");
+    if (lens) lens.addEventListener("click", open);
+  });
+  lbClose.addEventListener("click", close);
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target === lbImg) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lb.classList.contains("show")) close(); });
+})();
+</script>
+</body>
+</html>
