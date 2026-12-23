@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>Gemini Pro 外部成品号与首次登录指南（防风控实操）</title>
+<style>
+:root{--doc-sans:"PingFang SC","Hiragino Sans GB","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FBFAF6;color:#111110;font:15px/1.78 var(--doc-sans);letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:#145E35;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:#0C3F23}
+a.raw-url{color:#145E35;text-decoration:none;border-bottom:1px solid rgba(20,94,53,.45);word-break:break-all}
+a.raw-url:hover{color:#0C3F23;border-bottom-color:#0C3F23}
+a.guide-link{color:#C4411C;font-weight:700;text-decoration:underline;text-decoration-color:rgba(196,65,28,.45);text-decoration-thickness:1.5px;text-underline-offset:3px;background:rgba(196,65,28,.07);padding:1px 5px;border-radius:5px;transition:background .15s,color .15s}
+a.guide-link:hover{color:#9F3213;background:rgba(196,65,28,.14);text-decoration-color:#9F3213}
+a.relay-action{display:inline-block;max-width:100%;box-sizing:border-box;padding:9px 16px;border-radius:999px;background:#B3441F;color:#FFFDF8;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+a.relay-action:hover,a.relay-action:focus-visible{background:#8E3417;color:#FFFDF8}
+main{max-width:820px;margin:0 auto;padding:34px 22px 60px}
+h1{font-family:var(--doc-sans);font-size:26px;font-weight:700;line-height:1.35;margin:8px 0 8px;letter-spacing:-.01em;color:#111110}
+.crumb{font-size:12px;color:#6B6559;margin:0 0 18px}
+.crumb a{color:#6B6559}
+.doc-tip{margin:8px 0 14px;padding:7px 12px;border-left:2.5px solid #D8D3C4;background:#F7F4EC;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.65;color:#4A463D}
+h2{font-family:var(--doc-sans);font-size:20px;font-weight:700;line-height:1.45;margin:34px 0 12px;padding-top:14px;border-top:1px solid #E6E1D3;scroll-margin-top:70px;color:#111110}
+h3{font-family:var(--doc-sans);font-size:16.5px;font-weight:700;line-height:1.5;margin:24px 0 8px;color:#111110}
+h1 strong,h2 strong,h3 strong,h4 strong{font-weight:inherit;color:inherit}
+strong{color:#0A0A09;font-weight:700}
+a strong,a b{color:inherit}
+p{margin:11px 0}
+ul,ol{padding-left:22px;margin:11px 0}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid #EDE9DE;margin:30px 0}
+img{max-width:100%;height:auto;display:block;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE}
+.table-wrap{overflow-x:auto;margin:18px 0}
+.table-wrap table,table{width:100%;border-collapse:collapse;margin:0;font-size:14px;line-height:1.68;display:block;overflow-x:auto}
+th,td{border:1px solid #E4E0D4;padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#F5F2E9;font-weight:650;white-space:nowrap}
+tr:nth-child(even) td{background:#FCFBF7}
+/* 窄屏：宽表横向拖动会把右侧「快速直达入口」藏到屏幕外，改成每行一张卡片，入口直接可见 */
+@media(max-width:640px){
+body{font-size:15.5px;line-height:1.78}
+main{padding:20px 16px 48px}
+h1{font-size:23px}
+h2{font-size:19px;margin:30px 0 11px}
+h3{font-size:16.5px}
+.toc{font-size:13.5px;padding:12px 14px}
+blockquote,.callout{font-size:14.5px}
+.table-wrap{overflow:visible}
+.table-wrap table,table{display:block;overflow:visible;border:0;margin:14px 0;font-size:14.5px}
+thead{display:none}
+tbody,tr,td{display:block;width:auto}
+tr{border:1px solid #E4E0D4;border-radius:12px;background:#fff;margin:0 0 12px;padding:4px 0;box-shadow:0 1px 2px rgba(22,21,15,.04)}
+td{border:0;border-top:1px dashed #EDE9DE;padding:7px 13px 8px;background:transparent!important}
+tr td:first-child{border-top:0;padding:11px 13px 4px;font-size:16.5px;font-weight:700;line-height:1.5}
+td::before{content:attr(data-label);display:block;font-size:11px;color:#8A8577;letter-spacing:.06em;margin-bottom:2px;font-weight:400}
+tr td:first-child::before{display:none}
+td[data-cta]{background:#F5F2E9!important;border-top:0;border-radius:9px;margin:9px 10px;padding:11px 12px;font-weight:600}
+td[data-cta]::before{display:none}
+td p:first-child{margin-top:0}
+td p:last-child{margin-bottom:0}
+}
+blockquote{margin:16px 0;padding:9px 15px;border-left:3.5px solid #C4BDA8;background:#F5F2E9;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.75;color:#26241F}
+blockquote p{margin:6px 0}
+:not(pre)>code{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",Consolas,ui-monospace,monospace;font-size:.92em;font-weight:500;color:#1A1815;background:#EFEBE0;padding:1px 6px;border-radius:5px}
+pre{font-family:Consolas,"Cascadia Mono","SFMono-Regular","Microsoft YaHei UI",monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#1A1815;background:#F1EEE2;border:1px solid #E4E0D4;padding:13px 15px;border-radius:10px;overflow-x:auto}
+pre code{font-family:inherit;font-size:inherit;background:none;padding:0;border-radius:0;font-weight:400}
+.callout{display:block;background:#F5F2E9;border:1px solid #E4E0D4;border-radius:12px;padding:12px 16px;margin:18px 0;font-size:14.5px;line-height:1.75;color:#1E1C18}
+.callout .em{margin-right:6px;vertical-align:text-bottom;color:#9E3218}
+.callout p:first-of-type{margin-top:4px}
+.callout.callout-alert { background: #FDF3EF; border-color: rgba(179,68,31,.38); border-left: 4px solid #B3441F; }
+.next-card{position:relative;cursor:pointer;margin:16px 0 20px;padding:18px 20px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:1.5px solid rgba(196,65,28,.32);border-left:5px solid #C4411C;box-shadow:0 10px 24px -16px rgba(196,65,28,.40);transition:transform .18s ease,box-shadow .18s ease}
+.next-card:hover{transform:translateY(-1px)}
+.next-card-body{flex:1;min-width:0}
+.next-card-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.03em;margin-bottom:7px;background:#FDE0CF;color:#9E3112}
+.next-card-title{display:block;font-size:16.5px;font-weight:800;line-height:1.4;color:#111110;margin:0 0 4px}
+.next-card-desc{font-size:13.5px;line-height:1.62;color:#424039;margin:0}
+.next-card-btn{position:static;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:800;text-decoration:none!important;white-space:nowrap;background:#C4411C;color:#FFFDF8;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:background .15s,box-shadow .15s}
+.next-card-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.next-card-desc a { position: relative; z-index: 2; }
+.next-card:hover .next-card-btn,.next-card-btn:focus-visible{background:#9F3213;color:#fff}
+details{background:#F7F4EC;border:1px solid #E4E0D4;border-radius:12px;padding:12px 18px;margin:20px 0;scroll-margin-top:76px;transition:all .2s ease}
+details[open]{background:#FFFDF7;border-color:#C8C2B3;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+summary{font-weight:600;font-size:14.5px;color:#16150F;cursor:pointer;outline:none;user-select:none;display:flex;align-items:center;gap:6px;line-height:1.6}
+summary:hover{color:#B84224}
+details[open] summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed #E4E0D4}
+.details-close{margin-top:14px;padding:8px 12px;background:rgba(184,66,36,.06);color:#B84224;border-radius:6px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s ease}
+.details-close:hover{background:#B84224;color:#fff}
+details.pro-fold{background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:2px solid rgba(196,65,28,.42);border-left:6px solid #C4411C;border-radius:14px;padding:18px 22px;margin:24px 0;box-shadow:0 10px 26px -16px rgba(196,65,28,.45)}
+details.pro-fold:hover{border-color:#C4411C}
+details.pro-fold[open]{background:#FFFDF7;border-color:rgba(196,65,28,.45)}
+details.pro-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:2px 0;list-style:none}
+details.pro-fold>summary::-webkit-details-marker{display:none}
+.pro-fold-head{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.pro-fold-title{font-size:17.5px;font-weight:800;color:#16150F;line-height:1.4}
+.pro-fold-sub{font-size:13.5px;font-weight:500;color:#5C5449;line-height:1.5}
+.pro-fold-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;background:#C4411C;color:#FFFDF8;font-size:14.5px;font-weight:800;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:transform .15s,background .15s}
+details.pro-fold>summary:hover .pro-fold-btn{background:#9F3213;transform:translateY(-1px)}
+.pro-fold-btn::after{content:"点击展开查看 ▾"}
+details.pro-fold[open] .pro-fold-btn{background:#16150F;box-shadow:none}
+details.pro-fold[open] .pro-fold-btn::after{content:"点击收起 ▴"}
+@media (max-width:640px){details.pro-fold{padding:15px 16px}.pro-fold-title{font-size:16px}.pro-fold-btn{width:100%;justify-content:center}}
+.trial-hint{margin:0 0 12px;font-size:13.5px;line-height:1.7}
+.trial-url{background:#F1EEE2;border:1px solid #E4E0D4;border-radius:8px;padding:12px 14px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
+.toc{background:#fff;border:1px solid #E4E0D4;border-radius:12px;padding:14px 17px;margin:22px 0 8px;font-size:13.5px;line-height:1.7}
+.toc b{display:block;font-size:12.5px;color:#5C574B;font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:4px 0}
+.toc a{text-decoration:none}
+.idx{list-style:none;padding:0;margin:22px 0}
+.idx li{border:1px solid #E4E0D4;border-radius:14px;background:#fff;padding:14px 16px;margin:10px 0}
+.idx a{display:block;text-decoration:none}
+.idx b{display:block;font-size:16px;color:#16150F;margin-bottom:2px}
+.idx span{display:block;font-size:13.5px;color:#5C584E;line-height:1.65}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding-top:24px;border-top:1px solid #EDE9DE}
+.cta a{display:inline-block;padding:10px 18px;border-radius:999px;font-size:14px;text-decoration:none;border:1px solid #16150F;color:#16150F;background:#fff;transition:background .18s,color .18s,border-color .18s}
+.cta a:hover{background:#F5F2E9}
+.cta a.solid{background:#16150F;color:#F6F2E6}
+.cta a.solid:hover{background:#1F4D2E;border-color:#1F4D2E}
+.auto-rel{margin:36px 0 0;padding:20px 22px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.auto-rel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.auto-rel-h b{font-family:var(--doc-sans);font-size:17px;color:#111110;letter-spacing:-.01em}
+.auto-rel-h span{font-size:12px;color:#7C776B}
+.auto-rel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+@media(max-width:640px){.auto-rel{padding:16px 14px}.auto-rel-list{grid-template-columns:1fr}}
+.auto-rel-list li{margin:0}
+.auto-rel-list a{display:flex;flex-direction:column;gap:3px;height:100%;padding:13px 15px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;text-decoration:none;color:#16150F;transition:border-color .18s,transform .18s,box-shadow .18s}
+.auto-rel-list a:hover{border-color:#1F4D2E;transform:translateY(-1px);box-shadow:0 8px 20px -14px rgba(22,21,15,.28)}
+.auto-rel-list .rel-tg{align-self:flex-start;font-size:10.5px;font-weight:700;color:#1F4D2E;background:#EBF3ED;border-radius:999px;padding:1px 8px;margin-bottom:2px}
+.auto-rel-list strong{font-size:14.5px;line-height:1.4;color:#16150F}
+.auto-rel-list small{font-size:12.5px;color:#5C584E;line-height:1.55}
+footer{border-top:1px solid #E4E0D4;padding:26px 22px 40px;text-align:center;font-size:12.5px;color:#7C776B;line-height:2}
+footer a{color:#5C584E}
+/* 回到顶部：教程正文长，往下翻一段才出现（2026-11-11 补齐，与主站同款交互） */
+.to-top{position:fixed;right:20px;bottom:24px;z-index:50;width:46px;height:46px;border-radius:50%;
+  border:1px solid #D8D3C4;background:#16150F;color:#FBFAF6;font-size:20px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;
+  transform:translateY(8px);transition:opacity .2s,transform .2s;box-shadow:0 10px 24px -12px rgba(22,21,15,.4)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:#1F4D2E}
+@media(max-width:560px){.to-top{right:16px;bottom:18px;width:44px;height:44px}}
+/* ===== 2026-11-19 图片与灯箱定稿 + 2026-11-29 清晰度/15px/1240px 同步 =====
+   电脑正文栏放宽到 1240px、表格恢复撑满宽度；竖图 300px、横图 600px、长图限高、超长图折叠、点图放大；
+   手机保留满幅图片与原卡片结构，仅同步清晰字体与微调字号。 */
+@media(min-width:641px){
+main{max-width:1240px;padding:34px 28px 60px}
+.table-wrap table,table{display:table;width:100%;border-collapse:collapse}
+figure{margin:22px auto;padding:0;width:600px;max-width:100%}
+figure.portrait{width:300px}
+figure.landscape{width:600px}
+figure .shot{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border-radius:10px;border:1px solid #EDE9DE;transition:box-shadow .18s ease}
+figure .shot:hover{box-shadow:0 6px 22px -12px rgba(22,21,15,.35)}
+figcaption{display:block;width:100%;margin:8px auto 0;font-size:13px;line-height:1.65;color:#7C776B;text-align:center}
+figcaption .lens{color:#1F4D2E;border-bottom:1px solid rgba(31,77,46,.3);cursor:zoom-in}
+figure.tall .shot{height:78vh;max-height:760px;object-fit:contain;object-position:top center;background:#fff}
+figure.tall::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+figure.huge .shot{display:none}
+figure.huge .huge-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;margin:0 auto;background:#F5F2E9;border:1px dashed #C8C2B3;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#4A473F}
+figure.huge .huge-note b{color:#16150F;font-weight:600}
+figure.huge .huge-note .open{background:#fff;border:1px solid #16150F;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+figure.huge figcaption{display:none}
+figure.huge.open .shot{display:block;height:78vh;max-height:760px;object-fit:contain;object-position:top center;margin-top:12px;cursor:zoom-in}
+figure.huge.open figcaption{display:block}
+figure.huge.open::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(16,15,10,.92);display:none;overflow:auto;padding:28px 16px 48px;text-align:center}
+.lb.show{display:block}
+.lb .lbbar{position:sticky;top:0;z-index:2;max-width:1400px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#F6F2E6;font-size:13px;background:rgba(16,15,10,.85);padding:8px 14px;border-radius:8px}
+.lb .lbbar .x{cursor:pointer;border:1px solid rgba(246,242,230,.5);border-radius:999px;padding:2px 12px}
+.lb img{display:block;max-width:none;width:auto;height:auto;margin:0 auto;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.5);cursor:zoom-out}
+.lb .cap{max-width:1200px;margin:14px auto 0;color:#D8D3C4;font-size:13px;line-height:1.7}
+}
+/* 手机：figure 只按满幅展示，图注/折叠条/灯箱一律不出现 */
+@media(max-width:640px){
+.next-card{flex-direction:column;align-items:stretch;gap:12px;padding:15px 16px}
+.next-card-btn{width:100%;padding:11px 16px}
+figure{margin:0;padding:0;width:auto}
+figure .shot{width:auto;max-width:100%;height:auto;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE;cursor:default}
+figcaption,.huge-note,figure.tall::after,figure.huge.open::after{display:none!important}
+figure.tall .shot,figure.huge.open .shot{height:auto;max-height:none;object-fit:fill}
+.lb{display:none!important}
+}
+
+.stb-topbar {
+  position: sticky; top: 0; z-index: 70;
+  width: 100%;
+  background: rgba(247, 242, 232, 0.86);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border-bottom: 1px solid rgba(23, 20, 16, 0.09);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: #171410;
+  line-height: 1.5;
+}
+.stb-topbar a { color: inherit; text-decoration: none; }
+.stb-in { max-width: 1200px; margin: 0 auto; padding: 9px 22px; display: flex; align-items: center; gap: 10px; box-sizing: border-box; }
+.stb-brand { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.stb-logo {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(145deg, #FFFDF8 0%, #F1DFC7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 5px 12px -7px rgba(179, 68, 31, 0.45);
+}
+.stb-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; color: #171410; }
+.stb-nav { display: flex; align-items: center; gap: 3px; margin-left: 8px; overflow-x: auto; scrollbar-width: none; }
+.stb-nav::-webkit-scrollbar { display: none; }
+.stb-nav a {
+  padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+  color: #5B5346; white-space: nowrap;
+  transition: background 0.16s, color 0.16s;
+}
+.stb-nav a:hover { background: rgba(179, 68, 31, 0.08); color: #B3441F; }
+.stb-nav a.on { background: rgba(179, 68, 31, 0.13); color: #9E3218; font-weight: 700; }
+.stb-nav a.stb-pools { color: #7A6F60; background: rgba(255, 253, 248, 0.46); border: 1px solid rgba(201, 161, 113, 0.24); }
+.stb-nav a.stb-pools.on { color: #9E3218; background: rgba(179, 68, 31, 0.10); border-color: rgba(179, 68, 31, 0.28); font-weight: 700; }
+.stb-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; flex: none; }
+.stb-topbar .stb-shop {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, #FFF8E9, #F7E5C9); border: 1px solid rgba(201, 161, 113, 0.74);
+  color: #9E3218; font-size: 12px; font-weight: 650; white-space: nowrap;
+  box-shadow: inset 0 1px rgba(255,255,255,0.8);
+  transition: background 0.16s, border-color 0.16s, transform 0.16s;
+}
+.stb-topbar .stb-shop:hover { border-color: #BA5938; background: #FFEFDA; color: #8E3417; transform: translateY(-1px); }
+.stb-rss {
+  display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: #5B5346;
+  background: rgba(255, 253, 248, 0.78); border: 1px solid rgba(23, 20, 16, 0.16);
+  white-space: nowrap; transition: background 0.16s, color 0.16s;
+}
+.stb-rss:hover { background: #fff; color: #B3441F; }
+.stb-start {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; color: #fff !important;
+  background: linear-gradient(135deg, #B84224, #9E3218); white-space: nowrap;
+  transition: filter 0.16s, transform 0.16s;
+}
+.stb-start:hover { filter: brightness(1.06); }
+.stb-start.on { background: linear-gradient(135deg, #9E3218, #7E2410); box-shadow: 0 0 0 3px rgba(179, 68, 31, 0.22); }
+@media (max-width: 720px) {
+  .stb-in { padding: 8px 14px; flex-wrap: wrap; gap: 6px 8px; }
+  .stb-nav { order: 3; width: 100%; margin-left: 0; padding-top: 5px; border-top: 1px solid rgba(23, 20, 16, 0.09); }
+  .stb-rss { display: none; }
+  .stb-topbar .stb-shop { padding: 5px 10px; gap: 4px; }
+}
+@media (max-width: 380px) {
+  .stb-actions { gap: 5px; }
+  .stb-topbar .stb-shop { padding: 5px 8px; font-size: 11.5px; }
+}
+@media (max-width: 340px) {
+  .stb-shop svg { display: none; }
+}
+
+.rails-wrap{display:flex;flex-direction:column;gap:16px;margin:28px 0 0}
+.rail-box{padding:16px 18px 14px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.rail-box.paid{background:linear-gradient(135deg,#FDF8F0,#F6EBDD);border-color:rgba(179,68,31,.24)}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 11px}
+.rail-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rail-title b{font-family:Georgia,"Songti SC",serif;font-size:16.5px;color:#16150F}
+.rail-cnt{font-size:11.5px;color:#7C776B}
+.rail-ctrl{display:flex;align-items:center;gap:6px}
+.rail-btn{width:28px;height:28px;border-radius:999px;border:1px solid rgba(23,20,16,.16);background:#FFFDF8;color:#16150F;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.rail-btn:hover{border-color:#B3441F;color:#B3441F;background:#fff}
+.rail-all{font-size:12.5px;font-weight:700;color:#1F4D2E;text-decoration:none;margin-left:4px;white-space:nowrap}
+.rail-box.paid .rail-all{color:#B3441F}
+.rail-all:hover{text-decoration:underline}
+
+.rail-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:rgba(23,20,16,.18) transparent}
+.rail-track::-webkit-scrollbar{height:5px}
+.rail-track::-webkit-scrollbar-thumb{background:rgba(23,20,16,.18);border-radius:999px}
+.rail-track::-webkit-scrollbar-track{background:transparent}
+
+.rcard{flex:0 0 226px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:13px 14px;border-radius:12px;background:#FFFDF9;border:1px solid rgba(23,20,16,.10);text-decoration:none;color:#16150F;transition:border-color .16s,transform .16s,box-shadow .16s}
+.rcard:hover{border-color:#1F4D2E;transform:translateY(-2px);box-shadow:0 8px 18px -14px rgba(22,21,15,.35);color:#16150F;text-decoration:none}
+.rail-box.paid .rcard{border-color:rgba(179,68,31,.15)}
+.rail-box.paid .rcard:hover{border-color:#B3441F;box-shadow:0 8px 18px -14px rgba(179,68,31,.42)}
+
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rc-tag{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:999px;color:#1F4D2E;background:#EBF3ED;white-space:nowrap}
+.rail-box.paid .rc-tag{color:#7C5329;background:rgba(201,161,113,.22)}
+.rc-pin{font-size:10.5px;font-weight:700;color:#B3441F}
+.rc-price{font-family:Georgia,serif;font-size:12.5px;font-weight:700;color:#B3441F;background:rgba(179,68,31,.10);border:1px solid rgba(179,68,31,.20);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.rcard strong{font-size:14.5px;line-height:1.35;color:#16150F;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.rcard small{font-size:12.2px;line-height:1.5;color:#5C584E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.rc-go{margin-top:auto;padding-top:2px;font-size:12px;font-weight:700;color:#1F4D2E}
+.rail-box.paid .rc-go{color:#B3441F}
+
+.rcard.more-end{flex:0 0 156px;justify-content:center;align-items:center;text-align:center;background:rgba(255,253,248,.65);border-style:dashed;color:#5C584E}
+.rcard.more-end strong{font-size:13.5px}
+
+.site-strip{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.site-strip-lbl{font-size:12px;font-weight:700;color:#7C776B}
+.site-strip-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.site-strip-links a{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:#16150F;text-decoration:none;padding:5px 11px;border-radius:999px;background:#F6F3EA;border:1px solid rgba(23,20,16,.10);transition:all .15s}
+.site-strip-links a:hover{border-color:#B3441F;color:#B3441F;background:#FFFDF8;text-decoration:none}
+.site-strip-links a.hot{background:#B3441F;color:#fff;border-color:#B3441F}
+.site-strip-links a.hot:hover{background:#8E3417;color:#fff}
+
+.contact-tail{margin:24px 0 0;padding-top:16px;border-top:1px dashed #DFDACE}
+.contact-tail h3{margin-top:0}
+
+@media(max-width:640px){
+  .rail-box{padding:14px 12px 12px}
+  .rail-btn{display:none}
+  .rcard{flex:0 0 210px}
+}
+.deal-guide-card{margin:16px 0 0;padding:15px 18px;border-radius:14px;background:linear-gradient(135deg,#F2F7F3,#E8F1EB);border:1px solid rgba(31,77,46,.22)}
+.dg-head{font-size:14.5px;font-weight:700;color:#163822;margin:0 0 6px}
+.dg-desc{font-size:13px;line-height:1.6;color:#3E5445;margin:0 0 11px}
+.dg-actions{display:flex;flex-wrap:wrap;gap:8px}
+.dg-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;background:#1F4D2E;color:#fff;border:1px solid #1F4D2E;transition:background .15s}
+.dg-btn:hover{background:#153820;color:#fff;text-decoration:none}
+.dg-pool{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;text-decoration:none;background:#fff;color:#1F4D2E;border:1px solid rgba(31,77,46,.32);transition:all .15s}
+.dg-pool:hover{border-color:#1F4D2E;background:#F6FBF7;color:#153820;text-decoration:none}
+
+html, body { overflow-x: clip; }
+body { background: #F7F2E8 !important; color: #171410; }
+.doc-shell {
+  max-width: none; margin: 0 auto; padding: 26px 24px 0;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,930px) minmax(224px,1fr); gap: 0; align-items: start;
+}
+main.doc-main {
+  grid-column: 2;
+  margin: 0 !important; max-width: none !important; width: 100%; min-width: 0;
+  background: rgba(255,253,248,.88); border: 1px solid rgba(255,255,255,.90); border-radius: 20px;
+  padding: 26px 34px 44px !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.96) inset, 0 3px 8px rgba(60,38,20,.05), 0 24px 46px -30px rgba(60,38,20,.38);
+}
+main.doc-main pre, main.doc-main .table-wrap, main.doc-main table { max-width: 100%; }
+main.doc-main pre { overflow-x: auto; }
+main.doc-main img { max-width: 100%; height: auto; }
+.diy-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; margin: 18px 0 24px; }
+.diy-col {
+  min-width: 0; background: #FFFDF8; border: 1px solid #E4E0D4; border-radius: 14px;
+  padding: 18px 18px 14px; box-shadow: 0 2px 10px -8px rgba(60, 38, 20, .22);
+}
+.diy-col-b { background: #FFFDF6; border-color: #E2CEB5; }
+.diy-col-badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; margin-bottom: 4px;
+  background: #FDE0CF; color: #9E3218; font-size: 11.5px; font-weight: 700; line-height: 1.5;
+}
+.diy-col h3 { margin: 4px 0 8px; }
+.diy-col h4 { margin: 16px 0 6px; line-height: 1.5; }
+.diy-col blockquote, .diy-col p { margin: 8px 0; }
+.diy-col blockquote p { margin: 0; }
+.diy-col pre { margin: 10px 0; white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+.diy-col figure, .diy-col figure.portrait { width: 100%; max-width: 280px; margin: 12px auto; }
+.crumb { margin: 0 0 14px; font-size: 12.5px; color: #8D8476; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.crumb a { color: #5B5346; text-decoration: none; font-weight: 600; }
+.crumb a:hover { color: #9E3218; }
+.doc-hub-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap;
+  margin: 0 0 16px; padding: 9px 13px; border-radius: 12px;
+  background: rgba(247,242,232,.62);
+  border: 1px solid rgba(23,20,16,.09);
+}
+.doc-hub-kicker { display: inline-block; font-size: 11px; font-weight: 650; color: #9E3218; letter-spacing: .03em; margin-bottom: 1px; }
+.doc-hub-info p { margin: 0; font-size: 12px; color: #5B5346; line-height: 1.45; }
+.doc-hub-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: none; }
+.doc-hub-primary, .doc-hub-home {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; text-decoration: none !important; white-space: nowrap; transition: all .18s;
+}
+.doc-hub-primary {
+  background: rgba(179,68,31,.09); color: #9E3218 !important; border: 1px solid rgba(179,68,31,.20);
+}
+.doc-hub-primary:hover { background: #9E3218; color: #fff !important; border-color: #9E3218; }
+.doc-hub-home { background: rgba(255,253,248,.86); color: #3F3930 !important; border: 1px solid rgba(23,20,16,.13); }
+.doc-hub-home:hover { border-color: #9E3218; color: #9E3218 !important; }
+
+.doc-side {
+  grid-column: 3; justify-self: start; width: 200px; margin-left: 24px;
+  position: sticky; top: 76px; min-width: 0; opacity: .72; transition: opacity .2s ease;
+}
+.doc-side:hover, .doc-side:focus-within { opacity: 1; }
+.doc-side-panel {
+  overflow: hidden; padding: 11px 12px; border-radius: 12px;
+  background: rgba(255,253,248,.34); border: 1px solid rgba(23,20,16,.065);
+  box-shadow: none;
+}
+.doc-side h2 {
+  border: 0 !important; padding: 0 !important; margin: 0 0 6px !important;
+  font: 600 11px/1.4 system-ui, sans-serif !important;
+  color: #9A9184 !important; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.doc-side h2 span { font: 500 10.5px/1.4 system-ui, sans-serif; color: #9A9184; background: none; padding: 0; }
+.doc-sib-list { display: flex; flex-direction: column; gap: 1px; width: 100%; min-width: 0; margin: 0; }
+.doc-sib-item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  width: 100%; min-width: 0; overflow: hidden; box-sizing: border-box;
+  padding: 4px 5px; border-radius: 6px; text-decoration: none !important; color: #5B5346 !important;
+  background: transparent; border: 0; font-size: 11.5px; transition: background .16s, color .16s;
+}
+.doc-sib-item:hover { background: rgba(179,68,31,.05); color: #9E3218 !important; }
+.doc-sib-item b {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11.5px; font-weight: 500; line-height: 1.35;
+}
+.doc-sib-item em { font-style: normal; flex: none; font-size: 10.5px; font-weight: 500; color: #9A9184; background: none; padding: 0; white-space: nowrap; }
+.doc-side-more {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 5px;
+  font-size: 11.5px; font-weight: 600; color: #A64829 !important; text-decoration: none !important;
+}
+.doc-side-more:hover { text-decoration: underline !important; }
+.doc-side-divider { margin: 8px 0; border-top: 1px solid rgba(23,20,16,.07); }
+.doc-side-actions { display: grid; gap: 5px; }
+.doc-side-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%;
+  padding: 5px 8px; border-radius: 8px; text-decoration: none !important; font-size: 11.5px; font-weight: 550;
+  background: rgba(255,253,248,.50); border: 1px solid rgba(23,20,16,.09); color: #5B5346 !important;
+  transition: border-color .16s, color .16s, background .16s;
+}
+.doc-side-btn:hover { border-color: rgba(179,68,31,.35); color: #9E3218 !important; background: #FFFDF8; }
+.doc-side-links {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px;
+  margin-top: 7px; font-size: 11px; color: #9A9184;
+}
+.doc-side-links a { color: #6E6557 !important; text-decoration: none !important; font-weight: 500; }
+.doc-side-links a:hover { color: #9E3218 !important; }
+@media (min-width:1600px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) minmax(0,1060px) minmax(244px,1fr); }
+  .doc-side { width: 208px; margin-left: 36px; }
+}
+@media (max-width:1320px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) 200px; gap: 24px; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 2; width: 100%; margin-left: 0; }
+}
+@media (max-width:1080px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 20px 16px 0; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 1; width: auto; margin-left: 0; position: static; opacity: 1; }
+}
+@media (max-width: 860px) {
+  .diy-split { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width:640px) {
+  .doc-shell { padding: 14px 12px 0; }
+  main.doc-main { padding: 18px 15px 30px !important; border-radius: 16px; }
+  .doc-hub-bar { padding: 9px 12px; }
+  .doc-hub-actions { width: 100%; }
+  .doc-hub-primary, .doc-hub-home { flex: 1 1 auto; justify-content: center; }
+  .diy-col figure, .diy-col figure.portrait { max-width: none; margin: 0; }
+}
+.rail-title b,.hp-entry h3,.mp-entry h3{font-family:var(--doc-sans)!important}
+/* ---- 独立页面补充样式 ---- */
+body{margin:0;background:#f7f6f2}
+.site-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:900px;margin:0 auto;padding:16px 20px 0}
+.site-brand{font-weight:700;color:#145E35;text-decoration:none;font-size:15px}
+.site-nav{display:flex;gap:14px;flex-wrap:wrap}
+.site-nav a{font-size:13px;color:#5C584E;text-decoration:none}
+.site-nav a:hover{color:#C4411C}
+.doc-shell{display:block;max-width:900px;margin:0 auto;padding:20px 20px 60px}
+main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;padding:34px 40px 40px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+main.doc-main .crumb{font-size:12px;color:#6B6559}
+main.doc-main .next-card,main.doc-main .doc-hub-bar,main.doc-main .doc-tip{display:none}
+.site-foot{max-width:900px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:#7C776B;line-height:1.8}
+@media(max-width:700px){main.doc-main{padding:20px 16px 26px}}
+
+</style>
+</head>
+<body>
+<header class="site-top">
+  <a class="site-brand" href="../index.html">Gemini 学生认证与谷歌专区指南</a>
+  <nav class="site-nav">
+    <a href="../google/">谷歌专区目录</a>
+    <a href="../index.html">学生认证主攻略</a>
+    <a href="../gemini-student-unlock/">优惠不可用解锁</a>
+  </nav>
+</header>
+<div class="doc-shell">
+<main class="doc-main">
+<h1>Gemini Pro 外部成品号与首次登录指南（防风控实操）</h1>
+<nav class="toc"><b>本页目录</b><ol><li><a href="#h2">一、拿到号后的完整防风控实操流程</a></li><li><a href="#h3">二、配套重点攻略直达</a></li></ol></nav>
+<h2 id="h2">一、拿到号后的完整防风控实操流程</h2>
+<p>买到之后想尽量安稳跑起来，按下面 4 步一步一步操作，不要跳步也不要反着来：</p>
+<h3>第 1 步：拆解发货信息，先调好节点和电脑代理</h3>
+<p>不同渠道的发货格式不同，常见的有下面几种，先分清每一段再登录。</p>
+<ul>
+<li><strong>格式一</strong>：<code>账号 ---- 密码 ---- 辅助邮箱 ---- 2FA链接</code></li>
+<li><strong>格式二</strong>：<code>账号 ---- 密码 ---- 2FA密钥</code>，用第三段（或整段）贴进 <strong>离线 2FA 工具</strong>（纯本地不上传，备选 <code>2fa.show</code> / <code>2fa.cn</code> / <code>2fa.fun</code>）取 6 位动态码。</li>
+<li><strong>格式三</strong>：含账号、密码与 2FA 密钥（以实际发货信息为准；验证时注意手动切换为「其他方式 → 谷歌身份验证器」）</li>
+</ul>
+<p>先分清各段怎么用：</p>
+<ul>
+<li><strong>账号 / 密码</strong>：按顺序填入 Google 登录框，复制时注意别多带前后空格；</li>
+<li><strong>辅助邮箱（格式一）</strong>：遇到提示「确认您的辅助邮箱」时，直接把完整邮箱填进去即可，<strong>不要点「向辅助邮箱发送验证码」</strong>；</li>
+<li><strong>应用专用密码（若有）</strong>：老式邮件客户端才会用到，日常网页和官方 App 登录用不上，忽略即可；</li>
+<li><strong>备用码（若有）</strong>：8 位一次性登录救急码，妥善保存，切勿外泄；</li>
+<li><strong>2FA 链接 / 密钥</strong>：复制整段或末尾那串大写字母密钥，贴进 <strong>离线 2FA 工具</strong>（支持直接粘贴 2FA 链接或密钥、纯本地不上传，备选 <code>2fa.fun</code> / <code>2fa.cn</code>）算出当前 <strong>6 位动态数字</strong> 再填回谷歌登录框（每 30 秒刷新一次）。<strong>若登录过程弹出手机设备认证，直接点「尝试其他方式」切换用 2FA 验证码登录。</strong></li>
+</ul>
+<p>动手登录前把网络环境先定死：</p>
+<ul>
+<li><strong>固定一条纯净海外节点</strong>：建议固定纯净美国（US）IP，也可以在美/日/新/台之间挑一条稳定节点长期不动，<strong>不要短时间在多个国家之间来回切</strong>；</li>
+<li><strong>登录时提示「无法验证本人」</strong>，多为节点 IP 质量问题。换干净、稳定的 IP 再试。异地首登有安全保护，先别踢旧设备，第二天常用设备登录稳定后再清理。近期风控较严，固定设备和 IP，建议满 7 天后再改安全信息。</li>
+<li><strong>要登 Antigravity（反重力）的，先开电脑代理「TUN（虚拟网卡）＋ 全局模式」</strong>：反重力底层语言服务进程经常不走普通系统代理，没开这两个开关极易跳报错或卡住。</li>
+</ul>
+<figure class="landscape"><img class="shot" width="1024" height="544" loading="lazy" decoding="async" src="../img/ag-guide-09-tun-global.webp" alt="代理软件开启虚拟网卡模式 TUN 与全局代理模式"><figcaption>代理软件开启虚拟网卡模式 TUN 与全局代理模式 <span class="lens">· 点图放大</span></figcaption></figure>
+<h3>第 2 步：先在手机装 Google App 登同号，再在电脑正常窗口登录</h3>
+<ol>
+<li><strong>先用自己手机下载并登录官方 Google App</strong>（安卓手机需要先开启系统里的 Google 基础服务并挂好代理），把这个号登上去并保持在线不退出。这样后续做敏感确认时弹窗会发到你自己的手机上，同时也能给下一步反重力扫码铺好路；<strong>全新独享号例外</strong>——商品页明确规定必须先用电脑浏览器登录 <code>https://google.com</code>（先登移动端不提供 1 小时首登质保），在电脑端稳用 3–5 天后再登录手机端；</li>
+</ol>
+<figure class="portrait"><img class="shot" width="465" height="1024" loading="lazy" decoding="async" src="../img/ag-guide-02-mobile-google-app.webp" alt="手机端 Google App 登录界面示意"><figcaption>手机端 Google App 登录界面示意 <span class="lens">· 点图放大</span></figcaption></figure>
+<ol start="2">
+<li><strong>再打开电脑 Chrome 新建一个正常的浏览器配置文件</strong> 登录 <a href="https://accounts.google.com/" target="_blank" rel="noopener">accounts.google.com</a>（<strong>不要用无痕/隐私窗口</strong>，无痕窗口一关 Cookie 就清空，对 Google 来说下次又是全新陌生设备，永远攒不起信任）。</li>
+</ol>
+<h3>第 3 步：登录反重力弹出扫码验证，怎么一次过？</h3>
+<p>如果拿去登 Antigravity（反重力），刚进对话界面发第一条消息时很可能会弹出 <code>Complete verification</code> 验证提示，点击按钮后浏览器会跳出验证二维码。</p>
+<figure class="landscape"><img class="shot" width="1024" height="462" loading="lazy" decoding="async" src="../img/ag-guide-07-verify-prompt.webp" alt="发消息弹出 Error Verification Required 与 Complete verification 按钮"><figcaption>发消息弹出 Error Verification Required 与 Complete verification 按钮 <span class="lens">· 点图放大</span></figcaption></figure>
+<p><strong>提前避坑</strong>：看到二维码先停一下，<strong>不要直接用微信或手机普通扫码功能去扫后跳转网页</strong>，跳转手机网页验证时极易弹出「设备认证过多」直接卡死、浪费验证机会。</p>
+<p>动手前先确认电脑代理开了 <strong>TUN ＋ 全局</strong>、手机和电脑连着<strong>同一个代理节点</strong>，按实测成功率从高到低选一种走：</p>
+<ol>
+<li><strong>首选做法（亲测顺滑）：直接用手机 Google App 扫码</strong>
+第 2 步已经在手机登好了 <strong>Google App</strong>，直接打开手机里的 Google App 扫码，绕开手机网页端「设备认证过多」拦截，往往能直接放行通过；</li>
+</ol>
+<figure class="landscape"><img class="shot" width="1024" height="593" loading="lazy" decoding="async" src="../img/ag-guide-10-verify-success.webp" alt="浏览器提示身份验证成功并列出已授权的 Antigravity"><figcaption>浏览器提示身份验证成功并列出已授权的 Antigravity <span class="lens">· 点图放大</span></figcaption></figure>
+<ol start="2">
+<li><strong>备选 A（近期实测有效）：手机 Chrome 浏览器 ＋ 同号同节点</strong>
+手机用 Chrome 浏览器登录与电脑同一个 Google 账号，手机和电脑挂同一条代理节点后再扫码，不少环境也能直接过且不弹短信；</li>
+<li><strong>备选 B（仅限 iPhone / iPad）：原生相机扫二维码跳转 YouTube App</strong>
+苹果设备在 App Store 装官方 YouTube App 并登录同一个 Google 账号，开好代理后直接用系统原生相机扫电脑二维码拉起 YouTube App，免发短信即可完成确认；</li>
+<li><strong>兜底做法（确实弹出要求发验证短信时）</strong>：<ul>
+<li>确认 <code>+86</code> 手机号找运营商开通了「国际及港澳台长途/短信功能」；</li>
+<li>手机和电脑同时挂纯净香港或台湾节点，让目标号码落成 <code>+852</code>（或 <code>00852</code>）香港长号；</li>
+<li>跳进短信编辑界面后，<strong>把收件号码前面多余的 <code>//</code> 删掉再发</strong>，短信正文原样不动；</li>
+</ul>
+</li>
+<li><strong>应急备选（强制扫码降级收短信插件）：Google QR SMS Helper</strong>
+前面方法实在过不去，可以安装开源扩展 <a href="https://github.com/havenicec/google-qr-sms-helper" target="_blank" rel="noopener"><strong>Google QR SMS Helper</strong></a>（解压后在 <code>chrome://extensions/</code> 开启开发者模式加载）：先打开 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener"><strong>console.cloud.google.com</strong></a> 登录同号 → 点右上角 <code>&gt;_</code> 终端图标触发蓝色 <strong>Verify</strong> → 弹出二维码后点扩展悬浮窗的 <strong>「一键降级到短信选择框」</strong>，改用没用过的手机号收 <code>G-xxxxxx</code> 6 位验证码（近期规则收紧后稳定性偏弱，仅作应急）。</li>
+</ol>
+<blockquote>
+<p><strong>省得白折腾的提醒</strong>：社区近期实测「两个不同 Google 账号互扫」失败率很高，在线接码平台 <strong>Hero SMS</strong> 已取消发短信能力，不必在这两条路子上耗时间。</p>
+</blockquote>
+<h3>第 4 步：统一稳登满 7 天（建议 7–30 天），再按 5 步安全接管</h3>
+<p>按照 Google 新设备安全保护机制，新设备前 7 天最忌讳乱改安全项（建议固定纯净 IP 稳用 7–30 天）：</p>
+<ul>
+<li><strong>稳登期间（至少前 7 天）</strong>：手机 Google App 和电脑 Chrome、反重力客户端保持在线不退出，每天正常收发一两封邮件或打开 Gemini 聊几句，<strong>不动密码、不换 2FA、不改辅助邮箱</strong>。可等第二天常用设备稳定后移除旧设备，其他情况先别急着踢设备；</li>
+<li><strong>满稳登期后，按这 5 步顺序一次接管</strong>（每改完一项看一眼生效状态，别一分钟内猛点全部）：<ol>
+<li><strong>更换辅助邮箱并绑定手机号</strong>：把 <code>Recovery email</code> 换成你自己能长期收信的邮箱，并按需绑定 <code>Recovery phone</code>；</li>
+</ol>
+</li>
+</ul>
+<figure class="landscape"><img class="shot" width="1024" height="629" loading="lazy" decoding="async" src="../img/ag-guide-03-recovery-items.webp" alt="安全性页面修改 Recovery phone 与 Recovery email"><figcaption>安全性页面修改 Recovery phone 与 Recovery email <span class="lens">· 点图放大</span></figcaption></figure>
+<ol start="2">
+<li><strong>给当前电脑建一个通行密钥（Passkey）</strong>：在 <code>Passkeys and security keys</code> 里为自己常用电脑新建一个 Passkey，留一条免密保底入口；</li>
+</ol>
+<figure class="landscape"><img class="shot" width="1024" height="619" loading="lazy" decoding="async" src="../img/ag-guide-04-passkeys.webp" alt="安全性页面设置电脑 Passkey 通行密钥"><figcaption>安全性页面设置电脑 Passkey 通行密钥 <span class="lens">· 点图放大</span></figcaption></figure>
+<ol start="3">
+<li><strong>清理陌生旧设备与旧 Passkey</strong>：进 <code>Your devices → Manage all devices</code> 把不是自己的设备逐个 <code>Sign out</code>，再去通行密钥列表里把原号主旧设备留下的密钥移除（<strong>保留自己刚建好的本机通行密钥</strong>）；</li>
+<li><strong>更换 2FA 并重置备用码</strong>：把原有验证器换成你自己的 Google Authenticator 或 2FAS，并<strong>重新生成保存 10 组新的备用码</strong>。改完务必回头核对顶部 <code>2-Step Verification</code> 显示绿色 <code>On</code>、下面 <code>Authenticator</code> 显示 <code>Added</code>（且改 2FA 前让反重力保持在线，避免重授权触发约一周短期风控）；</li>
+</ol>
+<figure class="landscape"><img class="shot" width="1024" height="750" loading="lazy" decoding="async" src="../img/ag-guide-06-2fa-on.webp" alt="核对两步验证顶部为绿色 On 且 Authenticator 显示 Added"><figcaption>核对两步验证顶部为绿色 On 且 Authenticator 显示 Added <span class="lens">· 点图放大</span></figcaption></figure>
+<ol start="5">
+<li><strong>最后修改登录密码并检查邮件转发</strong>：前四步确认无误后最后再改登录密码，顺手检查 Gmail 网页版「设置 → 转发和 POP/IMAP」有没有陌生转发规则。</li>
+</ol>
+<h2 id="h3">二、配套重点攻略直达</h2>
+<p>下面几篇配套指南按阅读优先级单独列出来，方便你碰到对应环节直接点进去看：</p>
+<ul>
+<li><p>👉 <a href="../antigravity-start/" target="_blank" rel="noopener" class="guide-link"><strong>【优先必看】谷歌新号防风控与 Antigravity 登录避坑、排错及申诉指南</strong></a> —— 整理好的完整图文指南，包含地区不支持、<code>#3501</code> 无额度、掉 Pro 年龄验证、<code>Retry</code> 排错以及被封 <code>disabled</code> 的官方申诉复活模板</p>
+</li>
+<li><p>👉 <a href="../antigravity/" target="_blank" rel="noopener" class="guide-link"><strong>Google Antigravity（反重力）完整配置攻略</strong></a> —— 号和环境稳住后，给反重力配黑曜棱镜全中文界面、四套皮肤、AI 思考过程免费翻译、效率插件与后台指挥 Codex</p>
+</li>
+<li><p>👉 <a href="../google-login-guide/" target="_blank" rel="noopener" class="guide-link"><strong>谷歌（Gmail）账号登录与 7 天养号实操说明</strong></a> —— 查各类 Gmail 发货格式拆解、辅助邮箱直填与未满 7 天意外弹扫码的处理办法</p>
+</li>
+<li><p>👉 <a href="../google-account/" target="_blank" rel="noopener" class="guide-link"><strong>Google 账号与安全设置入口</strong></a> —— 查账号、设备和订阅设置。</p>
+</li>
+</ul>
+</main>
+</div>
+<footer class="site-foot"><p>本页为个人整理的学习参考，操作步骤与权益以 Google 官方页面为准。</p></footer>
+</body>
+</html>

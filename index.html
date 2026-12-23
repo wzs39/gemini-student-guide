@@ -443,9 +443,6 @@ main.doc-main img { max-width: 100%; height: auto; }
   .diy-col figure, .diy-col figure.portrait { max-width: none; margin: 0; }
 }
 .rail-title b,.hp-entry h3,.mp-entry h3{font-family:var(--doc-sans)!important}
-<body>
-<header class="stb-topbar">
-
 /* ---- 独立页面补充样式 ---- */
 body{margin:0;background:#f7f6f2}
 .doc-shell{display:block;max-width:900px;margin:0 auto;padding:32px 20px 60px}
@@ -454,9 +451,25 @@ main.doc-main .doc-hub-bar{display:none}
 main.doc-main .next-card{display:none}
 main.doc-main .contact-tail{display:none}
 @media(max-width:700px){main.doc-main{padding:20px 16px 26px}}
+
+.site-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:900px;margin:0 auto;padding:16px 20px 0}
+.site-brand{font-weight:700;color:#145E35;text-decoration:none;font-size:15px}
+.site-nav{display:flex;gap:14px;flex-wrap:wrap}
+.site-nav a{font-size:13px;color:#5C584E;text-decoration:none}
+.site-nav a:hover{color:#C4411C}
+.site-foot{max-width:900px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:#7C776B;line-height:1.8}
 </style>
 </head>
-<body><div class="doc-shell">
+<body>
+<header class="site-top">
+  <a class="site-brand" href="index.html">Gemini 学生认证与谷歌专区指南</a>
+  <nav class="site-nav">
+    <a href="google/">谷歌专区目录</a>
+    <a href="index.html">学生认证主攻略</a>
+    <a href="gemini-student-unlock/">优惠不可用解锁</a>
+  </nav>
+</header>
+<div class="doc-shell">
 <main class="doc-main">
 <p class="crumb"><span>Gemini Pro 学生认证与日区订阅完全指南</span></p>
 
@@ -638,5 +651,7 @@ main.doc-main .contact-tail{display:none}
 </tr>
 </tbody></table></div>
 </main>
+</div>
+<footer class="site-foot"><p>本页为个人整理的学习参考，操作步骤与权益以 Google 官方页面为准。</p></footer>
 </body>
 </html>

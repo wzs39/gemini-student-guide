@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>国际虚拟卡开通与币安入金实操备忘（通用自办订阅卡）</title>
+<style>
+:root{--doc-sans:"PingFang SC","Hiragino Sans GB","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FBFAF6;color:#111110;font:15px/1.78 var(--doc-sans);letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:#145E35;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:#0C3F23}
+a.raw-url{color:#145E35;text-decoration:none;border-bottom:1px solid rgba(20,94,53,.45);word-break:break-all}
+a.raw-url:hover{color:#0C3F23;border-bottom-color:#0C3F23}
+a.guide-link{color:#C4411C;font-weight:700;text-decoration:underline;text-decoration-color:rgba(196,65,28,.45);text-decoration-thickness:1.5px;text-underline-offset:3px;background:rgba(196,65,28,.07);padding:1px 5px;border-radius:5px;transition:background .15s,color .15s}
+a.guide-link:hover{color:#9F3213;background:rgba(196,65,28,.14);text-decoration-color:#9F3213}
+a.relay-action{display:inline-block;max-width:100%;box-sizing:border-box;padding:9px 16px;border-radius:999px;background:#B3441F;color:#FFFDF8;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+a.relay-action:hover,a.relay-action:focus-visible{background:#8E3417;color:#FFFDF8}
+main{max-width:820px;margin:0 auto;padding:34px 22px 60px}
+h1{font-family:var(--doc-sans);font-size:26px;font-weight:700;line-height:1.35;margin:8px 0 8px;letter-spacing:-.01em;color:#111110}
+.crumb{font-size:12px;color:#6B6559;margin:0 0 18px}
+.crumb a{color:#6B6559}
+.doc-tip{margin:8px 0 14px;padding:7px 12px;border-left:2.5px solid #D8D3C4;background:#F7F4EC;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.65;color:#4A463D}
+h2{font-family:var(--doc-sans);font-size:20px;font-weight:700;line-height:1.45;margin:34px 0 12px;padding-top:14px;border-top:1px solid #E6E1D3;scroll-margin-top:70px;color:#111110}
+h3{font-family:var(--doc-sans);font-size:16.5px;font-weight:700;line-height:1.5;margin:24px 0 8px;color:#111110}
+h1 strong,h2 strong,h3 strong,h4 strong{font-weight:inherit;color:inherit}
+strong{color:#0A0A09;font-weight:700}
+a strong,a b{color:inherit}
+p{margin:11px 0}
+ul,ol{padding-left:22px;margin:11px 0}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid #EDE9DE;margin:30px 0}
+img{max-width:100%;height:auto;display:block;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE}
+.table-wrap{overflow-x:auto;margin:18px 0}
+.table-wrap table,table{width:100%;border-collapse:collapse;margin:0;font-size:14px;line-height:1.68;display:block;overflow-x:auto}
+th,td{border:1px solid #E4E0D4;padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#F5F2E9;font-weight:650;white-space:nowrap}
+tr:nth-child(even) td{background:#FCFBF7}
+/* 窄屏：宽表横向拖动会把右侧「快速直达入口」藏到屏幕外，改成每行一张卡片，入口直接可见 */
+@media(max-width:640px){
+body{font-size:15.5px;line-height:1.78}
+main{padding:20px 16px 48px}
+h1{font-size:23px}
+h2{font-size:19px;margin:30px 0 11px}
+h3{font-size:16.5px}
+.toc{font-size:13.5px;padding:12px 14px}
+blockquote,.callout{font-size:14.5px}
+.table-wrap{overflow:visible}
+.table-wrap table,table{display:block;overflow:visible;border:0;margin:14px 0;font-size:14.5px}
+thead{display:none}
+tbody,tr,td{display:block;width:auto}
+tr{border:1px solid #E4E0D4;border-radius:12px;background:#fff;margin:0 0 12px;padding:4px 0;box-shadow:0 1px 2px rgba(22,21,15,.04)}
+td{border:0;border-top:1px dashed #EDE9DE;padding:7px 13px 8px;background:transparent!important}
+tr td:first-child{border-top:0;padding:11px 13px 4px;font-size:16.5px;font-weight:700;line-height:1.5}
+td::before{content:attr(data-label);display:block;font-size:11px;color:#8A8577;letter-spacing:.06em;margin-bottom:2px;font-weight:400}
+tr td:first-child::before{display:none}
+td[data-cta]{background:#F5F2E9!important;border-top:0;border-radius:9px;margin:9px 10px;padding:11px 12px;font-weight:600}
+td[data-cta]::before{display:none}
+td p:first-child{margin-top:0}
+td p:last-child{margin-bottom:0}
+}
+blockquote{margin:16px 0;padding:9px 15px;border-left:3.5px solid #C4BDA8;background:#F5F2E9;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.75;color:#26241F}
+blockquote p{margin:6px 0}
+:not(pre)>code{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",Consolas,ui-monospace,monospace;font-size:.92em;font-weight:500;color:#1A1815;background:#EFEBE0;padding:1px 6px;border-radius:5px}
+pre{font-family:Consolas,"Cascadia Mono","SFMono-Regular","Microsoft YaHei UI",monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#1A1815;background:#F1EEE2;border:1px solid #E4E0D4;padding:13px 15px;border-radius:10px;overflow-x:auto}
+pre code{font-family:inherit;font-size:inherit;background:none;padding:0;border-radius:0;font-weight:400}
+.callout{display:block;background:#F5F2E9;border:1px solid #E4E0D4;border-radius:12px;padding:12px 16px;margin:18px 0;font-size:14.5px;line-height:1.75;color:#1E1C18}
+.callout .em{margin-right:6px;vertical-align:text-bottom;color:#9E3218}
+.callout p:first-of-type{margin-top:4px}
+.callout.callout-alert { background: #FDF3EF; border-color: rgba(179,68,31,.38); border-left: 4px solid #B3441F; }
+.next-card{position:relative;cursor:pointer;margin:16px 0 20px;padding:18px 20px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:1.5px solid rgba(196,65,28,.32);border-left:5px solid #C4411C;box-shadow:0 10px 24px -16px rgba(196,65,28,.40);transition:transform .18s ease,box-shadow .18s ease}
+.next-card:hover{transform:translateY(-1px)}
+.next-card-body{flex:1;min-width:0}
+.next-card-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.03em;margin-bottom:7px;background:#FDE0CF;color:#9E3112}
+.next-card-title{display:block;font-size:16.5px;font-weight:800;line-height:1.4;color:#111110;margin:0 0 4px}
+.next-card-desc{font-size:13.5px;line-height:1.62;color:#424039;margin:0}
+.next-card-btn{position:static;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:800;text-decoration:none!important;white-space:nowrap;background:#C4411C;color:#FFFDF8;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:background .15s,box-shadow .15s}
+.next-card-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.next-card-desc a { position: relative; z-index: 2; }
+.next-card:hover .next-card-btn,.next-card-btn:focus-visible{background:#9F3213;color:#fff}
+details{background:#F7F4EC;border:1px solid #E4E0D4;border-radius:12px;padding:12px 18px;margin:20px 0;scroll-margin-top:76px;transition:all .2s ease}
+details[open]{background:#FFFDF7;border-color:#C8C2B3;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+summary{font-weight:600;font-size:14.5px;color:#16150F;cursor:pointer;outline:none;user-select:none;display:flex;align-items:center;gap:6px;line-height:1.6}
+summary:hover{color:#B84224}
+details[open] summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed #E4E0D4}
+.details-close{margin-top:14px;padding:8px 12px;background:rgba(184,66,36,.06);color:#B84224;border-radius:6px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s ease}
+.details-close:hover{background:#B84224;color:#fff}
+details.pro-fold{background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:2px solid rgba(196,65,28,.42);border-left:6px solid #C4411C;border-radius:14px;padding:18px 22px;margin:24px 0;box-shadow:0 10px 26px -16px rgba(196,65,28,.45)}
+details.pro-fold:hover{border-color:#C4411C}
+details.pro-fold[open]{background:#FFFDF7;border-color:rgba(196,65,28,.45)}
+details.pro-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:2px 0;list-style:none}
+details.pro-fold>summary::-webkit-details-marker{display:none}
+.pro-fold-head{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.pro-fold-title{font-size:17.5px;font-weight:800;color:#16150F;line-height:1.4}
+.pro-fold-sub{font-size:13.5px;font-weight:500;color:#5C5449;line-height:1.5}
+.pro-fold-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;background:#C4411C;color:#FFFDF8;font-size:14.5px;font-weight:800;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:transform .15s,background .15s}
+details.pro-fold>summary:hover .pro-fold-btn{background:#9F3213;transform:translateY(-1px)}
+.pro-fold-btn::after{content:"点击展开查看 ▾"}
+details.pro-fold[open] .pro-fold-btn{background:#16150F;box-shadow:none}
+details.pro-fold[open] .pro-fold-btn::after{content:"点击收起 ▴"}
+@media (max-width:640px){details.pro-fold{padding:15px 16px}.pro-fold-title{font-size:16px}.pro-fold-btn{width:100%;justify-content:center}}
+.trial-hint{margin:0 0 12px;font-size:13.5px;line-height:1.7}
+.trial-url{background:#F1EEE2;border:1px solid #E4E0D4;border-radius:8px;padding:12px 14px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
+.toc{background:#fff;border:1px solid #E4E0D4;border-radius:12px;padding:14px 17px;margin:22px 0 8px;font-size:13.5px;line-height:1.7}
+.toc b{display:block;font-size:12.5px;color:#5C574B;font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:4px 0}
+.toc a{text-decoration:none}
+.idx{list-style:none;padding:0;margin:22px 0}
+.idx li{border:1px solid #E4E0D4;border-radius:14px;background:#fff;padding:14px 16px;margin:10px 0}
+.idx a{display:block;text-decoration:none}
+.idx b{display:block;font-size:16px;color:#16150F;margin-bottom:2px}
+.idx span{display:block;font-size:13.5px;color:#5C584E;line-height:1.65}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding-top:24px;border-top:1px solid #EDE9DE}
+.cta a{display:inline-block;padding:10px 18px;border-radius:999px;font-size:14px;text-decoration:none;border:1px solid #16150F;color:#16150F;background:#fff;transition:background .18s,color .18s,border-color .18s}
+.cta a:hover{background:#F5F2E9}
+.cta a.solid{background:#16150F;color:#F6F2E6}
+.cta a.solid:hover{background:#1F4D2E;border-color:#1F4D2E}
+.auto-rel{margin:36px 0 0;padding:20px 22px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.auto-rel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.auto-rel-h b{font-family:var(--doc-sans);font-size:17px;color:#111110;letter-spacing:-.01em}
+.auto-rel-h span{font-size:12px;color:#7C776B}
+.auto-rel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+@media(max-width:640px){.auto-rel{padding:16px 14px}.auto-rel-list{grid-template-columns:1fr}}
+.auto-rel-list li{margin:0}
+.auto-rel-list a{display:flex;flex-direction:column;gap:3px;height:100%;padding:13px 15px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;text-decoration:none;color:#16150F;transition:border-color .18s,transform .18s,box-shadow .18s}
+.auto-rel-list a:hover{border-color:#1F4D2E;transform:translateY(-1px);box-shadow:0 8px 20px -14px rgba(22,21,15,.28)}
+.auto-rel-list .rel-tg{align-self:flex-start;font-size:10.5px;font-weight:700;color:#1F4D2E;background:#EBF3ED;border-radius:999px;padding:1px 8px;margin-bottom:2px}
+.auto-rel-list strong{font-size:14.5px;line-height:1.4;color:#16150F}
+.auto-rel-list small{font-size:12.5px;color:#5C584E;line-height:1.55}
+footer{border-top:1px solid #E4E0D4;padding:26px 22px 40px;text-align:center;font-size:12.5px;color:#7C776B;line-height:2}
+footer a{color:#5C584E}
+/* 回到顶部：教程正文长，往下翻一段才出现（2026-11-11 补齐，与主站同款交互） */
+.to-top{position:fixed;right:20px;bottom:24px;z-index:50;width:46px;height:46px;border-radius:50%;
+  border:1px solid #D8D3C4;background:#16150F;color:#FBFAF6;font-size:20px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;
+  transform:translateY(8px);transition:opacity .2s,transform .2s;box-shadow:0 10px 24px -12px rgba(22,21,15,.4)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:#1F4D2E}
+@media(max-width:560px){.to-top{right:16px;bottom:18px;width:44px;height:44px}}
+/* ===== 2026-11-19 图片与灯箱定稿 + 2026-11-29 清晰度/15px/1240px 同步 =====
+   电脑正文栏放宽到 1240px、表格恢复撑满宽度；竖图 300px、横图 600px、长图限高、超长图折叠、点图放大；
+   手机保留满幅图片与原卡片结构，仅同步清晰字体与微调字号。 */
+@media(min-width:641px){
+main{max-width:1240px;padding:34px 28px 60px}
+.table-wrap table,table{display:table;width:100%;border-collapse:collapse}
+figure{margin:22px auto;padding:0;width:600px;max-width:100%}
+figure.portrait{width:300px}
+figure.landscape{width:600px}
+figure .shot{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border-radius:10px;border:1px solid #EDE9DE;transition:box-shadow .18s ease}
+figure .shot:hover{box-shadow:0 6px 22px -12px rgba(22,21,15,.35)}
+figcaption{display:block;width:100%;margin:8px auto 0;font-size:13px;line-height:1.65;color:#7C776B;text-align:center}
+figcaption .lens{color:#1F4D2E;border-bottom:1px solid rgba(31,77,46,.3);cursor:zoom-in}
+figure.tall .shot{height:78vh;max-height:760px;object-fit:contain;object-position:top center;background:#fff}
+figure.tall::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+figure.huge .shot{display:none}
+figure.huge .huge-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;margin:0 auto;background:#F5F2E9;border:1px dashed #C8C2B3;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#4A473F}
+figure.huge .huge-note b{color:#16150F;font-weight:600}
+figure.huge .huge-note .open{background:#fff;border:1px solid #16150F;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+figure.huge figcaption{display:none}
+figure.huge.open .shot{display:block;height:78vh;max-height:760px;object-fit:contain;object-position:top center;margin-top:12px;cursor:zoom-in}
+figure.huge.open figcaption{display:block}
+figure.huge.open::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(16,15,10,.92);display:none;overflow:auto;padding:28px 16px 48px;text-align:center}
+.lb.show{display:block}
+.lb .lbbar{position:sticky;top:0;z-index:2;max-width:1400px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#F6F2E6;font-size:13px;background:rgba(16,15,10,.85);padding:8px 14px;border-radius:8px}
+.lb .lbbar .x{cursor:pointer;border:1px solid rgba(246,242,230,.5);border-radius:999px;padding:2px 12px}
+.lb img{display:block;max-width:none;width:auto;height:auto;margin:0 auto;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.5);cursor:zoom-out}
+.lb .cap{max-width:1200px;margin:14px auto 0;color:#D8D3C4;font-size:13px;line-height:1.7}
+}
+/* 手机：figure 只按满幅展示，图注/折叠条/灯箱一律不出现 */
+@media(max-width:640px){
+.next-card{flex-direction:column;align-items:stretch;gap:12px;padding:15px 16px}
+.next-card-btn{width:100%;padding:11px 16px}
+figure{margin:0;padding:0;width:auto}
+figure .shot{width:auto;max-width:100%;height:auto;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE;cursor:default}
+figcaption,.huge-note,figure.tall::after,figure.huge.open::after{display:none!important}
+figure.tall .shot,figure.huge.open .shot{height:auto;max-height:none;object-fit:fill}
+.lb{display:none!important}
+}
+
+.stb-topbar {
+  position: sticky; top: 0; z-index: 70;
+  width: 100%;
+  background: rgba(247, 242, 232, 0.86);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border-bottom: 1px solid rgba(23, 20, 16, 0.09);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: #171410;
+  line-height: 1.5;
+}
+.stb-topbar a { color: inherit; text-decoration: none; }
+.stb-in { max-width: 1200px; margin: 0 auto; padding: 9px 22px; display: flex; align-items: center; gap: 10px; box-sizing: border-box; }
+.stb-brand { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.stb-logo {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(145deg, #FFFDF8 0%, #F1DFC7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 5px 12px -7px rgba(179, 68, 31, 0.45);
+}
+.stb-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; color: #171410; }
+.stb-nav { display: flex; align-items: center; gap: 3px; margin-left: 8px; overflow-x: auto; scrollbar-width: none; }
+.stb-nav::-webkit-scrollbar { display: none; }
+.stb-nav a {
+  padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+  color: #5B5346; white-space: nowrap;
+  transition: background 0.16s, color 0.16s;
+}
+.stb-nav a:hover { background: rgba(179, 68, 31, 0.08); color: #B3441F; }
+.stb-nav a.on { background: rgba(179, 68, 31, 0.13); color: #9E3218; font-weight: 700; }
+.stb-nav a.stb-pools { color: #7A6F60; background: rgba(255, 253, 248, 0.46); border: 1px solid rgba(201, 161, 113, 0.24); }
+.stb-nav a.stb-pools.on { color: #9E3218; background: rgba(179, 68, 31, 0.10); border-color: rgba(179, 68, 31, 0.28); font-weight: 700; }
+.stb-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; flex: none; }
+.stb-topbar .stb-shop {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, #FFF8E9, #F7E5C9); border: 1px solid rgba(201, 161, 113, 0.74);
+  color: #9E3218; font-size: 12px; font-weight: 650; white-space: nowrap;
+  box-shadow: inset 0 1px rgba(255,255,255,0.8);
+  transition: background 0.16s, border-color 0.16s, transform 0.16s;
+}
+.stb-topbar .stb-shop:hover { border-color: #BA5938; background: #FFEFDA; color: #8E3417; transform: translateY(-1px); }
+.stb-rss {
+  display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: #5B5346;
+  background: rgba(255, 253, 248, 0.78); border: 1px solid rgba(23, 20, 16, 0.16);
+  white-space: nowrap; transition: background 0.16s, color 0.16s;
+}
+.stb-rss:hover { background: #fff; color: #B3441F; }
+.stb-start {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; color: #fff !important;
+  background: linear-gradient(135deg, #B84224, #9E3218); white-space: nowrap;
+  transition: filter 0.16s, transform 0.16s;
+}
+.stb-start:hover { filter: brightness(1.06); }
+.stb-start.on { background: linear-gradient(135deg, #9E3218, #7E2410); box-shadow: 0 0 0 3px rgba(179, 68, 31, 0.22); }
+@media (max-width: 720px) {
+  .stb-in { padding: 8px 14px; flex-wrap: wrap; gap: 6px 8px; }
+  .stb-nav { order: 3; width: 100%; margin-left: 0; padding-top: 5px; border-top: 1px solid rgba(23, 20, 16, 0.09); }
+  .stb-rss { display: none; }
+  .stb-topbar .stb-shop { padding: 5px 10px; gap: 4px; }
+}
+@media (max-width: 380px) {
+  .stb-actions { gap: 5px; }
+  .stb-topbar .stb-shop { padding: 5px 8px; font-size: 11.5px; }
+}
+@media (max-width: 340px) {
+  .stb-shop svg { display: none; }
+}
+
+.rails-wrap{display:flex;flex-direction:column;gap:16px;margin:28px 0 0}
+.rail-box{padding:16px 18px 14px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.rail-box.paid{background:linear-gradient(135deg,#FDF8F0,#F6EBDD);border-color:rgba(179,68,31,.24)}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 11px}
+.rail-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rail-title b{font-family:Georgia,"Songti SC",serif;font-size:16.5px;color:#16150F}
+.rail-cnt{font-size:11.5px;color:#7C776B}
+.rail-ctrl{display:flex;align-items:center;gap:6px}
+.rail-btn{width:28px;height:28px;border-radius:999px;border:1px solid rgba(23,20,16,.16);background:#FFFDF8;color:#16150F;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.rail-btn:hover{border-color:#B3441F;color:#B3441F;background:#fff}
+.rail-all{font-size:12.5px;font-weight:700;color:#1F4D2E;text-decoration:none;margin-left:4px;white-space:nowrap}
+.rail-box.paid .rail-all{color:#B3441F}
+.rail-all:hover{text-decoration:underline}
+
+.rail-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:rgba(23,20,16,.18) transparent}
+.rail-track::-webkit-scrollbar{height:5px}
+.rail-track::-webkit-scrollbar-thumb{background:rgba(23,20,16,.18);border-radius:999px}
+.rail-track::-webkit-scrollbar-track{background:transparent}
+
+.rcard{flex:0 0 226px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:13px 14px;border-radius:12px;background:#FFFDF9;border:1px solid rgba(23,20,16,.10);text-decoration:none;color:#16150F;transition:border-color .16s,transform .16s,box-shadow .16s}
+.rcard:hover{border-color:#1F4D2E;transform:translateY(-2px);box-shadow:0 8px 18px -14px rgba(22,21,15,.35);color:#16150F;text-decoration:none}
+.rail-box.paid .rcard{border-color:rgba(179,68,31,.15)}
+.rail-box.paid .rcard:hover{border-color:#B3441F;box-shadow:0 8px 18px -14px rgba(179,68,31,.42)}
+
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rc-tag{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:999px;color:#1F4D2E;background:#EBF3ED;white-space:nowrap}
+.rail-box.paid .rc-tag{color:#7C5329;background:rgba(201,161,113,.22)}
+.rc-pin{font-size:10.5px;font-weight:700;color:#B3441F}
+.rc-price{font-family:Georgia,serif;font-size:12.5px;font-weight:700;color:#B3441F;background:rgba(179,68,31,.10);border:1px solid rgba(179,68,31,.20);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.rcard strong{font-size:14.5px;line-height:1.35;color:#16150F;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.rcard small{font-size:12.2px;line-height:1.5;color:#5C584E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.rc-go{margin-top:auto;padding-top:2px;font-size:12px;font-weight:700;color:#1F4D2E}
+.rail-box.paid .rc-go{color:#B3441F}
+
+.rcard.more-end{flex:0 0 156px;justify-content:center;align-items:center;text-align:center;background:rgba(255,253,248,.65);border-style:dashed;color:#5C584E}
+.rcard.more-end strong{font-size:13.5px}
+
+.site-strip{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.site-strip-lbl{font-size:12px;font-weight:700;color:#7C776B}
+.site-strip-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.site-strip-links a{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:#16150F;text-decoration:none;padding:5px 11px;border-radius:999px;background:#F6F3EA;border:1px solid rgba(23,20,16,.10);transition:all .15s}
+.site-strip-links a:hover{border-color:#B3441F;color:#B3441F;background:#FFFDF8;text-decoration:none}
+.site-strip-links a.hot{background:#B3441F;color:#fff;border-color:#B3441F}
+.site-strip-links a.hot:hover{background:#8E3417;color:#fff}
+
+.contact-tail{margin:24px 0 0;padding-top:16px;border-top:1px dashed #DFDACE}
+.contact-tail h3{margin-top:0}
+
+@media(max-width:640px){
+  .rail-box{padding:14px 12px 12px}
+  .rail-btn{display:none}
+  .rcard{flex:0 0 210px}
+}
+.deal-guide-card{margin:16px 0 0;padding:15px 18px;border-radius:14px;background:linear-gradient(135deg,#F2F7F3,#E8F1EB);border:1px solid rgba(31,77,46,.22)}
+.dg-head{font-size:14.5px;font-weight:700;color:#163822;margin:0 0 6px}
+.dg-desc{font-size:13px;line-height:1.6;color:#3E5445;margin:0 0 11px}
+.dg-actions{display:flex;flex-wrap:wrap;gap:8px}
+.dg-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;background:#1F4D2E;color:#fff;border:1px solid #1F4D2E;transition:background .15s}
+.dg-btn:hover{background:#153820;color:#fff;text-decoration:none}
+.dg-pool{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;text-decoration:none;background:#fff;color:#1F4D2E;border:1px solid rgba(31,77,46,.32);transition:all .15s}
+.dg-pool:hover{border-color:#1F4D2E;background:#F6FBF7;color:#153820;text-decoration:none}
+
+html, body { overflow-x: clip; }
+body { background: #F7F2E8 !important; color: #171410; }
+.doc-shell {
+  max-width: none; margin: 0 auto; padding: 26px 24px 0;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,930px) minmax(224px,1fr); gap: 0; align-items: start;
+}
+main.doc-main {
+  grid-column: 2;
+  margin: 0 !important; max-width: none !important; width: 100%; min-width: 0;
+  background: rgba(255,253,248,.88); border: 1px solid rgba(255,255,255,.90); border-radius: 20px;
+  padding: 26px 34px 44px !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.96) inset, 0 3px 8px rgba(60,38,20,.05), 0 24px 46px -30px rgba(60,38,20,.38);
+}
+main.doc-main pre, main.doc-main .table-wrap, main.doc-main table { max-width: 100%; }
+main.doc-main pre { overflow-x: auto; }
+main.doc-main img { max-width: 100%; height: auto; }
+.diy-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; margin: 18px 0 24px; }
+.diy-col {
+  min-width: 0; background: #FFFDF8; border: 1px solid #E4E0D4; border-radius: 14px;
+  padding: 18px 18px 14px; box-shadow: 0 2px 10px -8px rgba(60, 38, 20, .22);
+}
+.diy-col-b { background: #FFFDF6; border-color: #E2CEB5; }
+.diy-col-badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; margin-bottom: 4px;
+  background: #FDE0CF; color: #9E3218; font-size: 11.5px; font-weight: 700; line-height: 1.5;
+}
+.diy-col h3 { margin: 4px 0 8px; }
+.diy-col h4 { margin: 16px 0 6px; line-height: 1.5; }
+.diy-col blockquote, .diy-col p { margin: 8px 0; }
+.diy-col blockquote p { margin: 0; }
+.diy-col pre { margin: 10px 0; white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+.diy-col figure, .diy-col figure.portrait { width: 100%; max-width: 280px; margin: 12px auto; }
+.crumb { margin: 0 0 14px; font-size: 12.5px; color: #8D8476; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.crumb a { color: #5B5346; text-decoration: none; font-weight: 600; }
+.crumb a:hover { color: #9E3218; }
+.doc-hub-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap;
+  margin: 0 0 16px; padding: 9px 13px; border-radius: 12px;
+  background: rgba(247,242,232,.62);
+  border: 1px solid rgba(23,20,16,.09);
+}
+.doc-hub-kicker { display: inline-block; font-size: 11px; font-weight: 650; color: #9E3218; letter-spacing: .03em; margin-bottom: 1px; }
+.doc-hub-info p { margin: 0; font-size: 12px; color: #5B5346; line-height: 1.45; }
+.doc-hub-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: none; }
+.doc-hub-primary, .doc-hub-home {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; text-decoration: none !important; white-space: nowrap; transition: all .18s;
+}
+.doc-hub-primary {
+  background: rgba(179,68,31,.09); color: #9E3218 !important; border: 1px solid rgba(179,68,31,.20);
+}
+.doc-hub-primary:hover { background: #9E3218; color: #fff !important; border-color: #9E3218; }
+.doc-hub-home { background: rgba(255,253,248,.86); color: #3F3930 !important; border: 1px solid rgba(23,20,16,.13); }
+.doc-hub-home:hover { border-color: #9E3218; color: #9E3218 !important; }
+
+.doc-side {
+  grid-column: 3; justify-self: start; width: 200px; margin-left: 24px;
+  position: sticky; top: 76px; min-width: 0; opacity: .72; transition: opacity .2s ease;
+}
+.doc-side:hover, .doc-side:focus-within { opacity: 1; }
+.doc-side-panel {
+  overflow: hidden; padding: 11px 12px; border-radius: 12px;
+  background: rgba(255,253,248,.34); border: 1px solid rgba(23,20,16,.065);
+  box-shadow: none;
+}
+.doc-side h2 {
+  border: 0 !important; padding: 0 !important; margin: 0 0 6px !important;
+  font: 600 11px/1.4 system-ui, sans-serif !important;
+  color: #9A9184 !important; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.doc-side h2 span { font: 500 10.5px/1.4 system-ui, sans-serif; color: #9A9184; background: none; padding: 0; }
+.doc-sib-list { display: flex; flex-direction: column; gap: 1px; width: 100%; min-width: 0; margin: 0; }
+.doc-sib-item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  width: 100%; min-width: 0; overflow: hidden; box-sizing: border-box;
+  padding: 4px 5px; border-radius: 6px; text-decoration: none !important; color: #5B5346 !important;
+  background: transparent; border: 0; font-size: 11.5px; transition: background .16s, color .16s;
+}
+.doc-sib-item:hover { background: rgba(179,68,31,.05); color: #9E3218 !important; }
+.doc-sib-item b {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11.5px; font-weight: 500; line-height: 1.35;
+}
+.doc-sib-item em { font-style: normal; flex: none; font-size: 10.5px; font-weight: 500; color: #9A9184; background: none; padding: 0; white-space: nowrap; }
+.doc-side-more {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 5px;
+  font-size: 11.5px; font-weight: 600; color: #A64829 !important; text-decoration: none !important;
+}
+.doc-side-more:hover { text-decoration: underline !important; }
+.doc-side-divider { margin: 8px 0; border-top: 1px solid rgba(23,20,16,.07); }
+.doc-side-actions { display: grid; gap: 5px; }
+.doc-side-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%;
+  padding: 5px 8px; border-radius: 8px; text-decoration: none !important; font-size: 11.5px; font-weight: 550;
+  background: rgba(255,253,248,.50); border: 1px solid rgba(23,20,16,.09); color: #5B5346 !important;
+  transition: border-color .16s, color .16s, background .16s;
+}
+.doc-side-btn:hover { border-color: rgba(179,68,31,.35); color: #9E3218 !important; background: #FFFDF8; }
+.doc-side-links {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px;
+  margin-top: 7px; font-size: 11px; color: #9A9184;
+}
+.doc-side-links a { color: #6E6557 !important; text-decoration: none !important; font-weight: 500; }
+.doc-side-links a:hover { color: #9E3218 !important; }
+@media (min-width:1600px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) minmax(0,1060px) minmax(244px,1fr); }
+  .doc-side { width: 208px; margin-left: 36px; }
+}
+@media (max-width:1320px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) 200px; gap: 24px; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 2; width: 100%; margin-left: 0; }
+}
+@media (max-width:1080px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 20px 16px 0; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 1; width: auto; margin-left: 0; position: static; opacity: 1; }
+}
+@media (max-width: 860px) {
+  .diy-split { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width:640px) {
+  .doc-shell { padding: 14px 12px 0; }
+  main.doc-main { padding: 18px 15px 30px !important; border-radius: 16px; }
+  .doc-hub-bar { padding: 9px 12px; }
+  .doc-hub-actions { width: 100%; }
+  .doc-hub-primary, .doc-hub-home { flex: 1 1 auto; justify-content: center; }
+  .diy-col figure, .diy-col figure.portrait { max-width: none; margin: 0; }
+}
+.rail-title b,.hp-entry h3,.mp-entry h3{font-family:var(--doc-sans)!important}
+/* ---- 独立页面补充样式 ---- */
+body{margin:0;background:#f7f6f2}
+.site-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:900px;margin:0 auto;padding:16px 20px 0}
+.site-brand{font-weight:700;color:#145E35;text-decoration:none;font-size:15px}
+.site-nav{display:flex;gap:14px;flex-wrap:wrap}
+.site-nav a{font-size:13px;color:#5C584E;text-decoration:none}
+.site-nav a:hover{color:#C4411C}
+.doc-shell{display:block;max-width:900px;margin:0 auto;padding:20px 20px 60px}
+main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;padding:34px 40px 40px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+main.doc-main .crumb{font-size:12px;color:#6B6559}
+main.doc-main .next-card,main.doc-main .doc-hub-bar,main.doc-main .doc-tip{display:none}
+.site-foot{max-width:900px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:#7C776B;line-height:1.8}
+@media(max-width:700px){main.doc-main{padding:20px 16px 26px}}
+
+</style>
+</head>
+<body>
+<header class="site-top">
+  <a class="site-brand" href="../index.html">Gemini 学生认证与谷歌专区指南</a>
+  <nav class="site-nav">
+    <a href="../google/">谷歌专区目录</a>
+    <a href="../index.html">学生认证主攻略</a>
+    <a href="../gemini-student-unlock/">优惠不可用解锁</a>
+  </nav>
+</header>
+<div class="doc-shell">
+<main class="doc-main">
+<h1>国际虚拟卡开通与币安入金实操备忘（半价 Plus 配套＋通用自办订阅卡）</h1>
+<nav class="toc"><b>本页目录</b><ol><li><a href="#h1">写在前面：这条路适合谁？</a></li><li><a href="#h2">动手之前：这条流程主要就两步准备</a></li><li><a href="#h3">一、第一步：注册虚拟卡平台并了解卡种（乐享Ⅱ卡）</a></li><li><a href="#h4">二、第二步：币安（Binance）注册与购买 USDT 详细教学</a></li><li><a href="#h5">三、第三步：将 USDT 充入 RooGoo 并正式开卡</a></li><li><a href="#h6">四、第四步：完成订阅与用卡规则</a></li></ol></nav>
+<hr>
+<h2 id="h1"><strong>写在前面：这条路适合谁？</strong></h2>
+<p>这篇有两种用法：<strong>一是给「Google AI Pro 黑五 5 折年付」、「日区 Gemini 订阅」或「Notion 会员验证」配一张国际卡</strong>——像 <a href="../google-black-friday/">黑五 5 折年付</a>、<a href="../index.html">日区 Gemini 学生认证</a> 都需要自己绑卡；<strong>二是当作一份通用的「自己办一张国际订阅卡」攻略</strong>——这张卡也能按全价付 Plus，或订阅 Claude、Cursor、Midjourney 这类海外 AI 工具，流程完全一样，办一次长期能用。</p>
+<p>手头如果有现成的海外实体卡或顺手的渠道，直接用自己的就行；如果手头没有合适的卡，可以参考下面这套 <strong>开卡、入金、绑卡验证的组合方案</strong>（虚拟卡平台 RooGoo + 币安准备 USDT）。</p>
+<hr>
+<h2 id="h2"><strong>动手之前：这条流程主要就两步准备</strong></h2>
+<p>针对虚拟卡的操作，主要就是这两个流程：<strong>① 开通虚拟卡平台 RooGoo 的注册</strong>（卡从这里开出来）；<strong>② 币安的充值认证通道</strong>——这张卡不能直接用支付宝、微信充值，要经币安把人民币换成美元额度转进卡里，它在这儿就是个充值通道。</p>
+<p>顺序上建议<strong>先注册币安、再注册卡</strong>：币安实名要审核，先备好，等卡开好走到充值那步，直接登录就能用，不用临时注册再等审核。不会操作注册的话也不用急，后面有币安的注册教学流程，跟着一步一步走就行。</p>
+<hr>
+<h2 id="h3"><strong>一、第一步：注册虚拟卡平台并了解卡种（乐享Ⅱ卡）</strong></h2>
+<p>这里使用的是持牌虚拟卡平台 <strong>RooGoo</strong>，实名通过后可以直接开出美国发行的美元 Visa 虚拟卡。</p>
+<h3><strong>1. 注册账号</strong></h3>
+<p>打开 RooGoo 官网注册账号；已经注册过的直接往下选卡。</p>
+<ul>
+<li><strong>网络与页面操作</strong>：<ol>
+<li>打开注册页时，国内网络一般可直接访问（打不开再开代理）；签发地区按实际情况选择即可。</li>
+<li>输入常用邮箱，点 <strong>「发送验证码」</strong> 去邮箱收验证码填入，设置好登录密码。</li>
+<li>勾选用户协议，点 <strong>「创建账号」</strong>。</li>
+<li>弹出「注册完成」提示后，点 <strong>「开始 RooGoo 之旅」</strong> 进入主页。</li>
+</ol>
+</li>
+</ul>
+<figure class="landscape"><img class="shot" width="920" height="592" loading="lazy" decoding="async" src="../img/roogoo-02-reg-done.webp" alt="注册完成进入主页提示"><figcaption>注册完成进入主页提示 <span class="lens">· 点图放大</span></figcaption></figure>
+<h3><strong>2. 卡片怎么选？日常 AI 订阅直接选「乐享Ⅱ卡」</strong></h3>
+<p>进入平台主页后，点 <strong>「免费申请卡片」</strong> 可以看到多种卡型（想看全系卡种费率与规则总览，可随时查阅 <a href="https://help.roogoo.com/zh-CN/collections/19554198-%E5%8D%A1%E7%89%87%E4%BB%8B%E7%BB%8D" target="_blank" rel="noopener">RooGoo 官方卡片介绍总览</a>）。申请页右上角还有一个<strong>绿色小房子图标（支持商家检索）</strong>，输入 <code>OpenAI</code>、<code>ChatGPT</code> 或 <code>Google</code> 就能直接查当前推荐的可用卡种。</p>
+<figure class="portrait"><img class="shot" width="1680" height="1770" loading="lazy" decoding="async" src="../img/roogoo-03-home.webp" alt="RooGoo 主页申请卡片入口"><figcaption>RooGoo 主页申请卡片入口 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1215" height="939" loading="lazy" decoding="async" src="../img/roogoo-04-apply-top.webp" alt="申请卡片页右上角支持商家检索入口"><figcaption>申请卡片页右上角支持商家检索入口 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1213" height="1001" loading="lazy" decoding="async" src="../img/roogoo-05-merchant-search.webp" alt="支持商家检索可按平台查询推荐卡种"><figcaption>支持商家检索可按平台查询推荐卡种 <span class="lens">· 点图放大</span></figcaption></figure>
+<p>日常订阅 Google AI、ChatGPT Plus、Claude、Cursor 等海外线上消费，直接选 <strong>「乐享Ⅱ卡（Enjoy-Ⅱ Card）」</strong> 就够了：</p>
+<ul>
+<li><strong>卡片属性</strong>：美国发行的 Visa 美元虚拟卡，有效期 5 年，支持 3DS 与 AVS 安全验证。</li>
+<li><strong>支持场景</strong>：支持 Google / Google Play、ChatGPT / OpenAI、App Store 及各类海外线上消费，也能绑进 Google Pay 或支付宝/微信做日常消费。</li>
+<li><strong>核心费率（以平台实时规则为准）</strong>：<ul>
+<li><strong>开卡与充值</strong>：USDT 充值 <strong>0 手续费</strong>。</li>
+<li><strong>拒付保证金</strong>：<strong>10 USD</strong>（可退押金，享固定年化 5% 收益；销卡满 1 个月无新账单自动退回平台资金账户）。</li>
+<li><strong>用卡费用</strong>：月管理费 <strong>0.5 USD / 月</strong>；消费手续费 <strong>2.6%</strong>，单笔最低 <strong>0.3 USD</strong>（0 元预授权验证同按最低 0.3 USD/笔收取；非美元区消费可能涉及汇率或跨境费用，建议余额多留几美元）。</li>
+</ul>
+</li>
+</ul>
+<p>卡内首充最低 10 美金，这笔钱是存进你自己卡里的余额，不续会员也能绑到日常消费花掉。<em>(注：早期办过老版乐享卡的朋友原卡不受影响，照常使用即可。)</em></p>
+<p><em>(注：点击「申请卡片」时，需要先给平台账户充入 USDT 并完成基础实名认证，下面第二步先带你在币安把开卡和消费要用的 USDT 准备好。)</em></p>
+<hr>
+<h2 id="h4"><strong>二、第二步：币安（Binance）注册与购买 USDT 详细教学</strong></h2>
+<p>虚拟卡平台不支持微信或支付宝直接充值，需要先在正规数字资产平台 <strong>币安</strong> 用人民币买成等值美元的稳定币 <strong>USDT</strong>，再转入虚拟卡账户。建议直接用币安官方通道，避免走不知名小渠道买到来源不明的资金。</p>
+<h3><strong>1. 注册币安账号（国内网络 +86 手机号可直接操作）</strong></h3>
+<p>开头注册过的直接登录，从实名往下看；还没注册的，用这个入口。</p>
+<ul>
+<li><strong>注册入口</strong>：打开币安官网注册页面。</li>
+<li><strong>国内环境与注册细节</strong>：<ol>
+<li><strong>网络</strong>：国内网络一般可直接打开注册链接，注册与实名认证阶段<strong>无需开启代理</strong>，直连速度更快、也更不容易触发异地 IP 风控。</li>
+<li><strong>手机号 / 邮箱</strong>：支持直接使用 <strong>+86 中国大陆手机号</strong> 或常用邮箱注册，按页面提示接收短信/邮箱验证码，设置登录密码即可完成注册。</li>
+</ol>
+</li>
+</ul>
+<figure class="portrait"><img class="shot" width="1100" height="1164" loading="lazy" decoding="async" src="../img/binance-01-register.webp" alt="币安欢迎页与创建账号入口"><figcaption>币安欢迎页与创建账号入口 <span class="lens">· 点图放大</span></figcaption></figure>
+<h3><strong>2. 下载安装币安 App（安卓与苹果区分操作）</strong></h3>
+<p>注册好账号后，建议下载官方手机客户端操作买币和提现，界面最完整：</p>
+<ul>
+<li><strong>安卓手机</strong>：注册完成后，直接在币安官网下载页面下载官方 APK 安装包安装。安装时如果手机系统提示「安全风险拦截」，在设置里允许安装来自此来源的应用即可。</li>
+<li><strong>苹果 iPhone（重点注意）</strong>：<ol>
+<li>中国大陆区 App Store 搜不到币安。</li>
+<li><strong>千万不要用美国区（US）Apple ID 下载</strong>（美区下载的是功能受限的 Binance.US，无法正常做 C2C 买币）。</li>
+<li>需要登录一个<strong>香港、台湾或新加坡</strong> 等地区的海外 Apple ID，打开 App Store 搜索「Binance」或「币安」下载正版应用。</li>
+</ol>
+</li>
+</ul>
+<h3><strong>3. 完成身份认证（KYC）</strong></h3>
+<p>打开币安 App 登录账号后，首页会自动弹出 <strong>「身份认证 / 去认证」</strong> 引导（也可点左上角头像 → 身份认证进入）：</p>
+<ol>
+<li>居住国家/地区选 <strong>「中国」</strong>。</li>
+<li>证件类型选 <strong>「身份证」</strong>，按界面提示拍摄本人大陆身份证正反面（注意光线清晰、四角完整、无反光）。</li>
+<li>跟着屏幕提示完成<strong>人脸活体检测</strong>（眨眼、点头等动作），提交后通常几分钟内就会审核通过。<strong>必须通过这一步，后面才能买币和提币。</strong></li>
+</ol>
+<figure class="portrait"><img class="shot" width="1100" height="1164" loading="lazy" decoding="async" src="../img/binance-02-kyc.webp" alt="币安身份认证入口与实名认证提示"><figcaption>币安身份认证入口与实名认证提示 <span class="lens">· 点图放大</span></figcaption></figure>
+<h3><strong>4. 通过 C2C 快捷买币（用人民币兑换 25 USDT 为例）</strong></h3>
+<ol>
+<li>在币安 App 首页，点击 <strong>「添加资金」</strong> 或 <strong>「C2C 买币」</strong>，新手直接选顶部的 <strong>「快捷买币」</strong>。</li>
+</ol>
+<figure class="portrait"><img class="shot" width="1100" height="1165" loading="lazy" decoding="async" src="../img/binance-03-c2c-entry.webp" alt="币安首页添加资金入口"><figcaption>币安首页添加资金入口 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="portrait"><img class="shot" width="1100" height="1165" loading="lazy" decoding="async" src="../img/binance-04-c2c-menu.webp" alt="C2C 买币入口位置"><figcaption>C2C 买币入口位置 <span class="lens">· 点图放大</span></figcaption></figure>
+<p>2. 购买币种选 <strong>USDT</strong>，输入购买金额：以订 Plus 半价号或小额订阅为例，按当前汇率买 <strong>25 USDT</strong> 大约 <strong>180 元人民币</strong> 左右（包含 10 USD 可退保证金 + 卡内 12–15 USD 首充余额及链上手续费）；如果是打算直接订 Google AI Pro 黑五 5 折年付，按对应年费多备约 15 USDT 即可。
+3. 选择支付方式（支付宝、微信或银行卡），点 <strong>「购买 USDT」</strong> 生成订单，系统会自动匹配认证商家。</p>
+<figure class="portrait"><img class="shot" width="1100" height="1164" loading="lazy" decoding="async" src="../img/binance-05-c2c-seller.webp" alt="C2C 快捷买币选卖家与支付方式界面"><figcaption>C2C 快捷买币选卖家与支付方式界面 <span class="lens">· 点图放大</span></figcaption></figure>
+<p>4. <strong>转账付款必守三条铁律（避免触发风控）</strong>：</p>
+<ul>
+<li><strong>付款人必须本人</strong>：你用来转账的支付宝、微信或银行卡实名姓名，必须和币安认证的身份证姓名<strong>完全一致</strong>，严禁让别人代付。</li>
+<li><strong>严禁填写任何备注</strong>：转账时不要在附言/备注栏写「买币」「USDT」「充值」「虚拟卡」等任何字眼，留空直接转。</li>
+<li><strong>转完务必点确认</strong>：转完账立刻回到币安订单页，点击 <strong>「我已付款，通知卖家」</strong>（如商家在聊天框要求提供付款截图，按提示上传即可），等待几分钟商家放币，USDT 就会进入你的币安 <strong>「资金账户」</strong>。</li>
+</ul>
+<figure class="portrait"><img class="shot" width="1100" height="1165" loading="lazy" decoding="async" src="../img/binance-06-pay-proof.webp" alt="订单付款确认与上传付款证明界面"><figcaption>订单付款确认与上传付款证明界面 <span class="lens">· 点图放大</span></figcaption></figure>
+<p><em>(※ 贴心提醒：新注册账号首次在 C2C 买币后，部分订单会触发 24 小时提现冷静期（T+1），期间资金安全在账户里，等满 24 小时后再进行下一步提币即可。)</em></p>
+<hr>
+<h2 id="h5"><strong>三、第三步：将 USDT 充入 RooGoo 并正式开卡</strong></h2>
+<h3><strong>1. 在 RooGoo 获取 USDT 充值地址</strong></h3>
+<ol>
+<li>登录 RooGoo 首页，点击 <strong>「充值」</strong>，币种选 <strong>USDT</strong>。</li>
+<li>充值网络优先选择 <strong>BSC (BEP20)</strong> 或 <strong>Polygon / Arbitrum</strong>（这几条链手续费极低，通常只要几分钱到几毛钱；<strong>不要选 ERC20</strong>，手续费太高）。</li>
+<li>选好网络后，复制页面生成的<strong>充币钱包地址</strong>。</li>
+</ol>
+<figure class="portrait"><img class="shot" width="1100" height="1164" loading="lazy" decoding="async" src="../img/binance-07-topup-address.webp" alt="RooGoo 充值页：选币种、选网络、复制充币地址"><figcaption>RooGoo 充值页：选币种、选网络、复制充币地址 <span class="lens">· 点图放大</span></figcaption></figure>
+<h3><strong>2. 在币安发起链上提现</strong></h3>
+<ol>
+<li>打开币安 App，点右下角 <strong>「资产」</strong> → 顶部切到 <strong>「资金账户」</strong> → 点 <strong>「提现」</strong> → 选 <strong>USDT</strong> → 选 <strong>「通过区块链转账」</strong>。</li>
+</ol>
+<figure class="portrait"><img class="shot" width="1100" height="1168" loading="lazy" decoding="async" src="../img/binance-08-withdraw-entry.webp" alt="币安资金账户与提现入口"><figcaption>币安资金账户与提现入口 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="portrait"><img class="shot" width="1100" height="1164" loading="lazy" decoding="async" src="../img/binance-09-withdraw-usdt.webp" alt="提现资产选择 USDT"><figcaption>提现资产选择 USDT <span class="lens">· 点图放大</span></figcaption></figure>
+<p>2. <strong>地址</strong>：粘贴刚才在 RooGoo 复制的充值地址。
+3. <strong>转账网络</strong>：<strong>必须选择和 RooGoo 页面完全一致的网络</strong>（例如两边都选 <code>BNB Smart Chain (BEP20)</code>，网络选错会导致资产无法到账）。</p>
+<figure class="portrait"><img class="shot" width="1100" height="1163" loading="lazy" decoding="async" src="../img/binance-10-withdraw-network.webp" alt="提现页：粘贴地址与选择提币网络"><figcaption>提现页：粘贴地址与选择提币网络 <span class="lens">· 点图放大</span></figcaption></figure>
+<p>4. <strong>提现金额</strong>：小额订阅示例输入 <strong>25.5 USDT</strong>（扣除约 0.1–0.3U 链上手续费后，确保到账 RooGoo 的金额不低于 25 USDT，用来覆盖 10U 可退保证金与卡内首充；订黑五 5 折年付则按年费需求提足即可）。</p>
+<figure class="portrait"><img class="shot" width="1100" height="1171" loading="lazy" decoding="async" src="../img/binance-11-withdraw-amount.webp" alt="输入提币数量与提交前核对"><figcaption>输入提币数量与提交前核对 <span class="lens">· 点图放大</span></figcaption></figure>
+<p>5. 点击提现，按提示完成邮箱 + 手机安全验证，等待 2–5 分钟区块链确认完成，资金就会显示在你的 RooGoo <strong>「平台账户余额」</strong> 中。</p>
+<figure class="portrait"><img class="shot" width="1100" height="1164" loading="lazy" decoding="async" src="../img/binance-12-withdraw-verify.webp" alt="提币安全验证与提交申请"><figcaption>提币安全验证与提交申请 <span class="lens">· 点图放大</span></figcaption></figure>
+<h3><strong>3. 完成 RooGoo 实名认证并领卡</strong></h3>
+<ol>
+<li>余额到账后，回到 RooGoo 首页点 <strong>「申请卡片」</strong> → 找到 <strong>「乐享Ⅱ卡（Enjoy-Ⅱ Card）」</strong> → 点 <strong>「申请卡片」</strong>。</li>
+<li>按弹窗提示完成<strong>持卡人信息实名认证</strong>：使用本人真实有效身份证原件拍照上传 + 实时人脸扫描（关闭美颜滤镜、避免反光，24 小时内最多可提交 3 次）。</li>
+</ol>
+<figure class="portrait"><img class="shot" width="1100" height="2389" loading="lazy" decoding="async" src="../img/roogoo-12-kyc-req.webp" alt="持卡人信息认证要求弹窗"><figcaption>持卡人信息认证要求弹窗 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="portrait"><img class="shot" width="1289" height="2800" loading="lazy" decoding="async" src="../img/roogoo-07-kyc.webp" alt="持卡人实名认证要求与上传提示"><figcaption>持卡人实名认证要求与上传提示 <span class="lens">· 点图放大</span></figcaption></figure>
+<ol start="3">
+<li>审核通过后即开卡成功！平台会同步锁定 <strong>10 USD 拒付保证金</strong>（销卡满 1 个月无新账单自动退回账户），另外卡内首充最低 <strong>10 USD</strong>（官方要求充值必须为整数），日常订阅建议往卡里划转 <strong>12–15 USD</strong>（订年付则按年费多留几美元手续费余量）足够应对扣款。</li>
+<li>进入 <strong>「我的卡片」</strong>，点击卡片上的小眼睛图标，通过验证码验证后即可查看完整<strong>16 位卡号、有效期（月/年）、CVV 安全码</strong> 以及<strong>默认美国账单地址</strong>（注意保密，切勿发给他人）。</li>
+</ol>
+<figure class="portrait"><img class="shot" width="842" height="1234" loading="lazy" decoding="async" src="../img/roogoo-08-card-detail.webp" alt="卡片详情与小眼睛查看卡号、CVV及账单地址界面"><figcaption>卡片详情与小眼睛查看卡号、CVV及账单地址界面 <span class="lens">· 点图放大</span></figcaption></figure>
+<hr>
+<h2 id="h6"><strong>四、第四步：完成订阅与用卡规则</strong></h2>
+<h3><strong>1. 支付页怎么填国家与账单地址？（最容易报错的一步）</strong></h3>
+<p>支付成不成主要看四样：<strong>节点干不干净、节点与支付页国家一不一致、账单地址格式对不对、卡里余额够不够</strong>；偶尔被拒换个干净节点或换个时间再试，别连着反复提交。</p>
+<ol>
+<li><strong>节点与国家保持一致</strong>：切换到干净的海外节点（如美国节点，或选定的低价区节点），打开浏览器<strong>无痕模式</strong> 登录要订阅的账号，确认页面显示的是目标优惠价。</li>
+<li><strong>国家/地区（Country）别选中国</strong>：虽然开卡平台是用大陆身份证实名的，但乐享Ⅱ卡本身是<strong>美国发行的 Visa 美元卡</strong>，不绑定国内住址。支付页的国家必须选<strong>你当前节点所在的国家</strong>：<ul>
+<li>挂<strong>美国节点</strong> 时：Country 选 <code>United States</code>，账单地址直接抄 RooGoo 卡片详情页提供的美国地址（或填一个真实格式的美国免税州如俄勒冈州 Oregon 地址，城市 <code>Portland</code>，邮编 <code>97201</code>）。</li>
+<li>挂<strong>菲律宾等低价区节点</strong> 时：Country 选 <code>Philippines</code>，在地图上找一个当地真实格式的酒店或商圈地址填进去即可（例如街道 <code>1226 Ayala Avenue, Makati</code>，城市 <code>Makati</code>，省 <code>Metro Manila</code>，邮编 <code>1226</code>）。</li>
+<li>挂<strong>日本节点</strong> 时：Country 选 <code>Japan</code>，同样填一个真实格式的当地地址（例如东京都港区、邮编 <code>105-0001</code> 一带），节点、国家、地址三者保持同一地区。</li>
+</ul>
+</li>
+<li><strong>填写卡片信息并提交</strong>：依次填入 16 位卡号、有效期（月/年）、CVV 安全码和持卡人拼音姓名，点订阅等待几秒即可开通成功。</li>
+</ol>
+<figure class="portrait"><img class="shot" width="842" height="1234" loading="lazy" decoding="async" src="../img/roogoo-13-billing-address.webp" alt="卡片详情页自带的美国账单地址，支付页可照抄"><figcaption>卡片详情页自带的美国账单地址，支付页可照抄 <span class="lens">· 点图放大</span></figcaption></figure>
+<h3><strong>2. 必须牢记的三条用卡习惯（防盗刷、防扣拒付费）</strong></h3>
+<ol>
+<li><strong>资金放平台余额，别全塞卡里</strong>：多余的 USDT 留在 RooGoo <strong>平台账户余额</strong> 里（平台余额还有活期收益），卡里平时只留当期扣款够用的金额即可，防止外网环境不干净导致卡号泄露被盗刷。</li>
+<li><strong>严防余额不足导致拒付罚金</strong>：<ul>
+<li>卡内余额低于 <strong>2 USD</strong> 会自动冻结，需重新充值至 10 USD 以上恢复。</li>
+<li>因卡内余额不足导致扣款失败，卡组织会扣除<strong>拒付费</strong>（每月前 3 次 <strong>0.5 USD/次</strong>，第 4 次起 <strong>1 USD/次</strong>），多次拒付容易触发销卡。</li>
+<li><strong>优惠或年付期满前要提前处理</strong>：限时优惠到期后通常会按原价续费。如果后续想继续用，记得在每月扣款日前 1–2 天往卡里补够整数美金；如果优惠期结束不想按原价续费，<strong>务必提前在支付平台取消自动续订并解绑卡片</strong>——哪怕销卡后 90 天内如果还有自动扣款请求打过来，平台依然会收拒付费，也会影响 10 USD 保证金退还。</li>
+</ul>
+</li>
+<li><strong>卡里剩的零钱怎么花</strong>：这张卡本质是标准国际 Visa 卡，首充的钱本来就存在自己账户里，不续会员也不会凭空少掉。除了续费 AI，平时能绑进 Google Pay、App Store、Google Play 或支持外卡的购物平台消费；<strong>也能绑进支付宝、微信，点外卖、买东西这类日常消费都能刷</strong>，不用担心浪费。<strong>说清一点边界：它是境外卡，只能正常消费，不能用来转账、发红包或扫个人收款码；部分消费会收一点手续费，具体以支付宝 / 微信当时对外卡的支持范围为准。</strong></li>
+</ol>
+<figure class="tall"><img class="shot" width="1100" height="3492" loading="lazy" decoding="async" src="../img/roogoo-14-risk-terms.webp" alt="用卡风险条款：卡片信息安全、拒付费与低余额风控"><figcaption>用卡风险条款：卡片信息安全、拒付费与低余额风控 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1290" height="1114" loading="lazy" decoding="async" src="../img/roogoo-09-wallet.webp" alt="卡片支持绑定多种主流移动支付与海外平台消费"><figcaption>卡片支持绑定多种主流移动支付与海外平台消费 <span class="lens">· 点图放大</span></figcaption></figure>
+</main>
+</div>
+<footer class="site-foot"><p>本页为个人整理的学习参考，操作步骤与权益以 Google 官方页面为准。</p></footer>
+</body>
+</html>

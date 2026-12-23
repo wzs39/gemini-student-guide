@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>Magpie（喜鹊）网关使用与配置：把各家 AI 订阅与免费接口统一接进所有工具</title>
+<style>
+:root{--doc-sans:"PingFang SC","Hiragino Sans GB","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FBFAF6;color:#111110;font:15px/1.78 var(--doc-sans);letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:#145E35;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:#0C3F23}
+a.raw-url{color:#145E35;text-decoration:none;border-bottom:1px solid rgba(20,94,53,.45);word-break:break-all}
+a.raw-url:hover{color:#0C3F23;border-bottom-color:#0C3F23}
+a.guide-link{color:#C4411C;font-weight:700;text-decoration:underline;text-decoration-color:rgba(196,65,28,.45);text-decoration-thickness:1.5px;text-underline-offset:3px;background:rgba(196,65,28,.07);padding:1px 5px;border-radius:5px;transition:background .15s,color .15s}
+a.guide-link:hover{color:#9F3213;background:rgba(196,65,28,.14);text-decoration-color:#9F3213}
+a.relay-action{display:inline-block;max-width:100%;box-sizing:border-box;padding:9px 16px;border-radius:999px;background:#B3441F;color:#FFFDF8;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+a.relay-action:hover,a.relay-action:focus-visible{background:#8E3417;color:#FFFDF8}
+main{max-width:820px;margin:0 auto;padding:34px 22px 60px}
+h1{font-family:var(--doc-sans);font-size:26px;font-weight:700;line-height:1.35;margin:8px 0 8px;letter-spacing:-.01em;color:#111110}
+.crumb{font-size:12px;color:#6B6559;margin:0 0 18px}
+.crumb a{color:#6B6559}
+.doc-tip{margin:8px 0 14px;padding:7px 12px;border-left:2.5px solid #D8D3C4;background:#F7F4EC;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.65;color:#4A463D}
+h2{font-family:var(--doc-sans);font-size:20px;font-weight:700;line-height:1.45;margin:34px 0 12px;padding-top:14px;border-top:1px solid #E6E1D3;scroll-margin-top:70px;color:#111110}
+h3{font-family:var(--doc-sans);font-size:16.5px;font-weight:700;line-height:1.5;margin:24px 0 8px;color:#111110}
+h1 strong,h2 strong,h3 strong,h4 strong{font-weight:inherit;color:inherit}
+strong{color:#0A0A09;font-weight:700}
+a strong,a b{color:inherit}
+p{margin:11px 0}
+ul,ol{padding-left:22px;margin:11px 0}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid #EDE9DE;margin:30px 0}
+img{max-width:100%;height:auto;display:block;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE}
+.table-wrap{overflow-x:auto;margin:18px 0}
+.table-wrap table,table{width:100%;border-collapse:collapse;margin:0;font-size:14px;line-height:1.68;display:block;overflow-x:auto}
+th,td{border:1px solid #E4E0D4;padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#F5F2E9;font-weight:650;white-space:nowrap}
+tr:nth-child(even) td{background:#FCFBF7}
+/* 窄屏：宽表横向拖动会把右侧「快速直达入口」藏到屏幕外，改成每行一张卡片，入口直接可见 */
+@media(max-width:640px){
+body{font-size:15.5px;line-height:1.78}
+main{padding:20px 16px 48px}
+h1{font-size:23px}
+h2{font-size:19px;margin:30px 0 11px}
+h3{font-size:16.5px}
+.toc{font-size:13.5px;padding:12px 14px}
+blockquote,.callout{font-size:14.5px}
+.table-wrap{overflow:visible}
+.table-wrap table,table{display:block;overflow:visible;border:0;margin:14px 0;font-size:14.5px}
+thead{display:none}
+tbody,tr,td{display:block;width:auto}
+tr{border:1px solid #E4E0D4;border-radius:12px;background:#fff;margin:0 0 12px;padding:4px 0;box-shadow:0 1px 2px rgba(22,21,15,.04)}
+td{border:0;border-top:1px dashed #EDE9DE;padding:7px 13px 8px;background:transparent!important}
+tr td:first-child{border-top:0;padding:11px 13px 4px;font-size:16.5px;font-weight:700;line-height:1.5}
+td::before{content:attr(data-label);display:block;font-size:11px;color:#8A8577;letter-spacing:.06em;margin-bottom:2px;font-weight:400}
+tr td:first-child::before{display:none}
+td[data-cta]{background:#F5F2E9!important;border-top:0;border-radius:9px;margin:9px 10px;padding:11px 12px;font-weight:600}
+td[data-cta]::before{display:none}
+td p:first-child{margin-top:0}
+td p:last-child{margin-bottom:0}
+}
+blockquote{margin:16px 0;padding:9px 15px;border-left:3.5px solid #C4BDA8;background:#F5F2E9;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.75;color:#26241F}
+blockquote p{margin:6px 0}
+:not(pre)>code{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",Consolas,ui-monospace,monospace;font-size:.92em;font-weight:500;color:#1A1815;background:#EFEBE0;padding:1px 6px;border-radius:5px}
+pre{font-family:Consolas,"Cascadia Mono","SFMono-Regular","Microsoft YaHei UI",monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#1A1815;background:#F1EEE2;border:1px solid #E4E0D4;padding:13px 15px;border-radius:10px;overflow-x:auto}
+pre code{font-family:inherit;font-size:inherit;background:none;padding:0;border-radius:0;font-weight:400}
+.callout{display:block;background:#F5F2E9;border:1px solid #E4E0D4;border-radius:12px;padding:12px 16px;margin:18px 0;font-size:14.5px;line-height:1.75;color:#1E1C18}
+.callout .em{margin-right:6px;vertical-align:text-bottom;color:#9E3218}
+.callout p:first-of-type{margin-top:4px}
+.callout.callout-alert { background: #FDF3EF; border-color: rgba(179,68,31,.38); border-left: 4px solid #B3441F; }
+.next-card{position:relative;cursor:pointer;margin:16px 0 20px;padding:18px 20px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:1.5px solid rgba(196,65,28,.32);border-left:5px solid #C4411C;box-shadow:0 10px 24px -16px rgba(196,65,28,.40);transition:transform .18s ease,box-shadow .18s ease}
+.next-card:hover{transform:translateY(-1px)}
+.next-card-body{flex:1;min-width:0}
+.next-card-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.03em;margin-bottom:7px;background:#FDE0CF;color:#9E3112}
+.next-card-title{display:block;font-size:16.5px;font-weight:800;line-height:1.4;color:#111110;margin:0 0 4px}
+.next-card-desc{font-size:13.5px;line-height:1.62;color:#424039;margin:0}
+.next-card-btn{position:static;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:800;text-decoration:none!important;white-space:nowrap;background:#C4411C;color:#FFFDF8;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:background .15s,box-shadow .15s}
+.next-card-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.next-card-desc a { position: relative; z-index: 2; }
+.next-card:hover .next-card-btn,.next-card-btn:focus-visible{background:#9F3213;color:#fff}
+details{background:#F7F4EC;border:1px solid #E4E0D4;border-radius:12px;padding:12px 18px;margin:20px 0;scroll-margin-top:76px;transition:all .2s ease}
+details[open]{background:#FFFDF7;border-color:#C8C2B3;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+summary{font-weight:600;font-size:14.5px;color:#16150F;cursor:pointer;outline:none;user-select:none;display:flex;align-items:center;gap:6px;line-height:1.6}
+summary:hover{color:#B84224}
+details[open] summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed #E4E0D4}
+.details-close{margin-top:14px;padding:8px 12px;background:rgba(184,66,36,.06);color:#B84224;border-radius:6px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s ease}
+.details-close:hover{background:#B84224;color:#fff}
+details.pro-fold{background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:2px solid rgba(196,65,28,.42);border-left:6px solid #C4411C;border-radius:14px;padding:18px 22px;margin:24px 0;box-shadow:0 10px 26px -16px rgba(196,65,28,.45)}
+details.pro-fold:hover{border-color:#C4411C}
+details.pro-fold[open]{background:#FFFDF7;border-color:rgba(196,65,28,.45)}
+details.pro-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:2px 0;list-style:none}
+details.pro-fold>summary::-webkit-details-marker{display:none}
+.pro-fold-head{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.pro-fold-title{font-size:17.5px;font-weight:800;color:#16150F;line-height:1.4}
+.pro-fold-sub{font-size:13.5px;font-weight:500;color:#5C5449;line-height:1.5}
+.pro-fold-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;background:#C4411C;color:#FFFDF8;font-size:14.5px;font-weight:800;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:transform .15s,background .15s}
+details.pro-fold>summary:hover .pro-fold-btn{background:#9F3213;transform:translateY(-1px)}
+.pro-fold-btn::after{content:"点击展开查看 ▾"}
+details.pro-fold[open] .pro-fold-btn{background:#16150F;box-shadow:none}
+details.pro-fold[open] .pro-fold-btn::after{content:"点击收起 ▴"}
+@media (max-width:640px){details.pro-fold{padding:15px 16px}.pro-fold-title{font-size:16px}.pro-fold-btn{width:100%;justify-content:center}}
+.trial-hint{margin:0 0 12px;font-size:13.5px;line-height:1.7}
+.trial-url{background:#F1EEE2;border:1px solid #E4E0D4;border-radius:8px;padding:12px 14px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
+.toc{background:#fff;border:1px solid #E4E0D4;border-radius:12px;padding:14px 17px;margin:22px 0 8px;font-size:13.5px;line-height:1.7}
+.toc b{display:block;font-size:12.5px;color:#5C574B;font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:4px 0}
+.toc a{text-decoration:none}
+.idx{list-style:none;padding:0;margin:22px 0}
+.idx li{border:1px solid #E4E0D4;border-radius:14px;background:#fff;padding:14px 16px;margin:10px 0}
+.idx a{display:block;text-decoration:none}
+.idx b{display:block;font-size:16px;color:#16150F;margin-bottom:2px}
+.idx span{display:block;font-size:13.5px;color:#5C584E;line-height:1.65}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding-top:24px;border-top:1px solid #EDE9DE}
+.cta a{display:inline-block;padding:10px 18px;border-radius:999px;font-size:14px;text-decoration:none;border:1px solid #16150F;color:#16150F;background:#fff;transition:background .18s,color .18s,border-color .18s}
+.cta a:hover{background:#F5F2E9}
+.cta a.solid{background:#16150F;color:#F6F2E6}
+.cta a.solid:hover{background:#1F4D2E;border-color:#1F4D2E}
+.auto-rel{margin:36px 0 0;padding:20px 22px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.auto-rel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.auto-rel-h b{font-family:var(--doc-sans);font-size:17px;color:#111110;letter-spacing:-.01em}
+.auto-rel-h span{font-size:12px;color:#7C776B}
+.auto-rel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+@media(max-width:640px){.auto-rel{padding:16px 14px}.auto-rel-list{grid-template-columns:1fr}}
+.auto-rel-list li{margin:0}
+.auto-rel-list a{display:flex;flex-direction:column;gap:3px;height:100%;padding:13px 15px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;text-decoration:none;color:#16150F;transition:border-color .18s,transform .18s,box-shadow .18s}
+.auto-rel-list a:hover{border-color:#1F4D2E;transform:translateY(-1px);box-shadow:0 8px 20px -14px rgba(22,21,15,.28)}
+.auto-rel-list .rel-tg{align-self:flex-start;font-size:10.5px;font-weight:700;color:#1F4D2E;background:#EBF3ED;border-radius:999px;padding:1px 8px;margin-bottom:2px}
+.auto-rel-list strong{font-size:14.5px;line-height:1.4;color:#16150F}
+.auto-rel-list small{font-size:12.5px;color:#5C584E;line-height:1.55}
+footer{border-top:1px solid #E4E0D4;padding:26px 22px 40px;text-align:center;font-size:12.5px;color:#7C776B;line-height:2}
+footer a{color:#5C584E}
+/* 回到顶部：教程正文长，往下翻一段才出现（2026-11-11 补齐，与主站同款交互） */
+.to-top{position:fixed;right:20px;bottom:24px;z-index:50;width:46px;height:46px;border-radius:50%;
+  border:1px solid #D8D3C4;background:#16150F;color:#FBFAF6;font-size:20px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;
+  transform:translateY(8px);transition:opacity .2s,transform .2s;box-shadow:0 10px 24px -12px rgba(22,21,15,.4)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:#1F4D2E}
+@media(max-width:560px){.to-top{right:16px;bottom:18px;width:44px;height:44px}}
+/* ===== 2026-11-19 图片与灯箱定稿 + 2026-11-29 清晰度/15px/1240px 同步 =====
+   电脑正文栏放宽到 1240px、表格恢复撑满宽度；竖图 300px、横图 600px、长图限高、超长图折叠、点图放大；
+   手机保留满幅图片与原卡片结构，仅同步清晰字体与微调字号。 */
+@media(min-width:641px){
+main{max-width:1240px;padding:34px 28px 60px}
+.table-wrap table,table{display:table;width:100%;border-collapse:collapse}
+figure{margin:22px auto;padding:0;width:600px;max-width:100%}
+figure.portrait{width:300px}
+figure.landscape{width:600px}
+figure .shot{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border-radius:10px;border:1px solid #EDE9DE;transition:box-shadow .18s ease}
+figure .shot:hover{box-shadow:0 6px 22px -12px rgba(22,21,15,.35)}
+figcaption{display:block;width:100%;margin:8px auto 0;font-size:13px;line-height:1.65;color:#7C776B;text-align:center}
+figcaption .lens{color:#1F4D2E;border-bottom:1px solid rgba(31,77,46,.3);cursor:zoom-in}
+figure.tall .shot{height:78vh;max-height:760px;object-fit:contain;object-position:top center;background:#fff}
+figure.tall::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+figure.huge .shot{display:none}
+figure.huge .huge-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;margin:0 auto;background:#F5F2E9;border:1px dashed #C8C2B3;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#4A473F}
+figure.huge .huge-note b{color:#16150F;font-weight:600}
+figure.huge .huge-note .open{background:#fff;border:1px solid #16150F;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+figure.huge figcaption{display:none}
+figure.huge.open .shot{display:block;height:78vh;max-height:760px;object-fit:contain;object-position:top center;margin-top:12px;cursor:zoom-in}
+figure.huge.open figcaption{display:block}
+figure.huge.open::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(16,15,10,.92);display:none;overflow:auto;padding:28px 16px 48px;text-align:center}
+.lb.show{display:block}
+.lb .lbbar{position:sticky;top:0;z-index:2;max-width:1400px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#F6F2E6;font-size:13px;background:rgba(16,15,10,.85);padding:8px 14px;border-radius:8px}
+.lb .lbbar .x{cursor:pointer;border:1px solid rgba(246,242,230,.5);border-radius:999px;padding:2px 12px}
+.lb img{display:block;max-width:none;width:auto;height:auto;margin:0 auto;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.5);cursor:zoom-out}
+.lb .cap{max-width:1200px;margin:14px auto 0;color:#D8D3C4;font-size:13px;line-height:1.7}
+}
+/* 手机：figure 只按满幅展示，图注/折叠条/灯箱一律不出现 */
+@media(max-width:640px){
+.next-card{flex-direction:column;align-items:stretch;gap:12px;padding:15px 16px}
+.next-card-btn{width:100%;padding:11px 16px}
+figure{margin:0;padding:0;width:auto}
+figure .shot{width:auto;max-width:100%;height:auto;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE;cursor:default}
+figcaption,.huge-note,figure.tall::after,figure.huge.open::after{display:none!important}
+figure.tall .shot,figure.huge.open .shot{height:auto;max-height:none;object-fit:fill}
+.lb{display:none!important}
+}
+
+.stb-topbar {
+  position: sticky; top: 0; z-index: 70;
+  width: 100%;
+  background: rgba(247, 242, 232, 0.86);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border-bottom: 1px solid rgba(23, 20, 16, 0.09);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: #171410;
+  line-height: 1.5;
+}
+.stb-topbar a { color: inherit; text-decoration: none; }
+.stb-in { max-width: 1200px; margin: 0 auto; padding: 9px 22px; display: flex; align-items: center; gap: 10px; box-sizing: border-box; }
+.stb-brand { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.stb-logo {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(145deg, #FFFDF8 0%, #F1DFC7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 5px 12px -7px rgba(179, 68, 31, 0.45);
+}
+.stb-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; color: #171410; }
+.stb-nav { display: flex; align-items: center; gap: 3px; margin-left: 8px; overflow-x: auto; scrollbar-width: none; }
+.stb-nav::-webkit-scrollbar { display: none; }
+.stb-nav a {
+  padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+  color: #5B5346; white-space: nowrap;
+  transition: background 0.16s, color 0.16s;
+}
+.stb-nav a:hover { background: rgba(179, 68, 31, 0.08); color: #B3441F; }
+.stb-nav a.on { background: rgba(179, 68, 31, 0.13); color: #9E3218; font-weight: 700; }
+.stb-nav a.stb-pools { color: #7A6F60; background: rgba(255, 253, 248, 0.46); border: 1px solid rgba(201, 161, 113, 0.24); }
+.stb-nav a.stb-pools.on { color: #9E3218; background: rgba(179, 68, 31, 0.10); border-color: rgba(179, 68, 31, 0.28); font-weight: 700; }
+.stb-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; flex: none; }
+.stb-topbar .stb-shop {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, #FFF8E9, #F7E5C9); border: 1px solid rgba(201, 161, 113, 0.74);
+  color: #9E3218; font-size: 12px; font-weight: 650; white-space: nowrap;
+  box-shadow: inset 0 1px rgba(255,255,255,0.8);
+  transition: background 0.16s, border-color 0.16s, transform 0.16s;
+}
+.stb-topbar .stb-shop:hover { border-color: #BA5938; background: #FFEFDA; color: #8E3417; transform: translateY(-1px); }
+.stb-rss {
+  display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: #5B5346;
+  background: rgba(255, 253, 248, 0.78); border: 1px solid rgba(23, 20, 16, 0.16);
+  white-space: nowrap; transition: background 0.16s, color 0.16s;
+}
+.stb-rss:hover { background: #fff; color: #B3441F; }
+.stb-start {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; color: #fff !important;
+  background: linear-gradient(135deg, #B84224, #9E3218); white-space: nowrap;
+  transition: filter 0.16s, transform 0.16s;
+}
+.stb-start:hover { filter: brightness(1.06); }
+.stb-start.on { background: linear-gradient(135deg, #9E3218, #7E2410); box-shadow: 0 0 0 3px rgba(179, 68, 31, 0.22); }
+@media (max-width: 720px) {
+  .stb-in { padding: 8px 14px; flex-wrap: wrap; gap: 6px 8px; }
+  .stb-nav { order: 3; width: 100%; margin-left: 0; padding-top: 5px; border-top: 1px solid rgba(23, 20, 16, 0.09); }
+  .stb-rss { display: none; }
+  .stb-topbar .stb-shop { padding: 5px 10px; gap: 4px; }
+}
+@media (max-width: 380px) {
+  .stb-actions { gap: 5px; }
+  .stb-topbar .stb-shop { padding: 5px 8px; font-size: 11.5px; }
+}
+@media (max-width: 340px) {
+  .stb-shop svg { display: none; }
+}
+
+.rails-wrap{display:flex;flex-direction:column;gap:16px;margin:28px 0 0}
+.rail-box{padding:16px 18px 14px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.rail-box.paid{background:linear-gradient(135deg,#FDF8F0,#F6EBDD);border-color:rgba(179,68,31,.24)}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 11px}
+.rail-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rail-title b{font-family:Georgia,"Songti SC",serif;font-size:16.5px;color:#16150F}
+.rail-cnt{font-size:11.5px;color:#7C776B}
+.rail-ctrl{display:flex;align-items:center;gap:6px}
+.rail-btn{width:28px;height:28px;border-radius:999px;border:1px solid rgba(23,20,16,.16);background:#FFFDF8;color:#16150F;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.rail-btn:hover{border-color:#B3441F;color:#B3441F;background:#fff}
+.rail-all{font-size:12.5px;font-weight:700;color:#1F4D2E;text-decoration:none;margin-left:4px;white-space:nowrap}
+.rail-box.paid .rail-all{color:#B3441F}
+.rail-all:hover{text-decoration:underline}
+
+.rail-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:rgba(23,20,16,.18) transparent}
+.rail-track::-webkit-scrollbar{height:5px}
+.rail-track::-webkit-scrollbar-thumb{background:rgba(23,20,16,.18);border-radius:999px}
+.rail-track::-webkit-scrollbar-track{background:transparent}
+
+.rcard{flex:0 0 226px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:13px 14px;border-radius:12px;background:#FFFDF9;border:1px solid rgba(23,20,16,.10);text-decoration:none;color:#16150F;transition:border-color .16s,transform .16s,box-shadow .16s}
+.rcard:hover{border-color:#1F4D2E;transform:translateY(-2px);box-shadow:0 8px 18px -14px rgba(22,21,15,.35);color:#16150F;text-decoration:none}
+.rail-box.paid .rcard{border-color:rgba(179,68,31,.15)}
+.rail-box.paid .rcard:hover{border-color:#B3441F;box-shadow:0 8px 18px -14px rgba(179,68,31,.42)}
+
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rc-tag{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:999px;color:#1F4D2E;background:#EBF3ED;white-space:nowrap}
+.rail-box.paid .rc-tag{color:#7C5329;background:rgba(201,161,113,.22)}
+.rc-pin{font-size:10.5px;font-weight:700;color:#B3441F}
+.rc-price{font-family:Georgia,serif;font-size:12.5px;font-weight:700;color:#B3441F;background:rgba(179,68,31,.10);border:1px solid rgba(179,68,31,.20);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.rcard strong{font-size:14.5px;line-height:1.35;color:#16150F;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.rcard small{font-size:12.2px;line-height:1.5;color:#5C584E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.rc-go{margin-top:auto;padding-top:2px;font-size:12px;font-weight:700;color:#1F4D2E}
+.rail-box.paid .rc-go{color:#B3441F}
+
+.rcard.more-end{flex:0 0 156px;justify-content:center;align-items:center;text-align:center;background:rgba(255,253,248,.65);border-style:dashed;color:#5C584E}
+.rcard.more-end strong{font-size:13.5px}
+
+.site-strip{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.site-strip-lbl{font-size:12px;font-weight:700;color:#7C776B}
+.site-strip-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.site-strip-links a{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:#16150F;text-decoration:none;padding:5px 11px;border-radius:999px;background:#F6F3EA;border:1px solid rgba(23,20,16,.10);transition:all .15s}
+.site-strip-links a:hover{border-color:#B3441F;color:#B3441F;background:#FFFDF8;text-decoration:none}
+.site-strip-links a.hot{background:#B3441F;color:#fff;border-color:#B3441F}
+.site-strip-links a.hot:hover{background:#8E3417;color:#fff}
+
+.contact-tail{margin:24px 0 0;padding-top:16px;border-top:1px dashed #DFDACE}
+.contact-tail h3{margin-top:0}
+
+@media(max-width:640px){
+  .rail-box{padding:14px 12px 12px}
+  .rail-btn{display:none}
+  .rcard{flex:0 0 210px}
+}
+.deal-guide-card{margin:16px 0 0;padding:15px 18px;border-radius:14px;background:linear-gradient(135deg,#F2F7F3,#E8F1EB);border:1px solid rgba(31,77,46,.22)}
+.dg-head{font-size:14.5px;font-weight:700;color:#163822;margin:0 0 6px}
+.dg-desc{font-size:13px;line-height:1.6;color:#3E5445;margin:0 0 11px}
+.dg-actions{display:flex;flex-wrap:wrap;gap:8px}
+.dg-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;background:#1F4D2E;color:#fff;border:1px solid #1F4D2E;transition:background .15s}
+.dg-btn:hover{background:#153820;color:#fff;text-decoration:none}
+.dg-pool{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;text-decoration:none;background:#fff;color:#1F4D2E;border:1px solid rgba(31,77,46,.32);transition:all .15s}
+.dg-pool:hover{border-color:#1F4D2E;background:#F6FBF7;color:#153820;text-decoration:none}
+
+html, body { overflow-x: clip; }
+body { background: #F7F2E8 !important; color: #171410; }
+.doc-shell {
+  max-width: none; margin: 0 auto; padding: 26px 24px 0;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,930px) minmax(224px,1fr); gap: 0; align-items: start;
+}
+main.doc-main {
+  grid-column: 2;
+  margin: 0 !important; max-width: none !important; width: 100%; min-width: 0;
+  background: rgba(255,253,248,.88); border: 1px solid rgba(255,255,255,.90); border-radius: 20px;
+  padding: 26px 34px 44px !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.96) inset, 0 3px 8px rgba(60,38,20,.05), 0 24px 46px -30px rgba(60,38,20,.38);
+}
+main.doc-main pre, main.doc-main .table-wrap, main.doc-main table { max-width: 100%; }
+main.doc-main pre { overflow-x: auto; }
+main.doc-main img { max-width: 100%; height: auto; }
+.diy-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; margin: 18px 0 24px; }
+.diy-col {
+  min-width: 0; background: #FFFDF8; border: 1px solid #E4E0D4; border-radius: 14px;
+  padding: 18px 18px 14px; box-shadow: 0 2px 10px -8px rgba(60, 38, 20, .22);
+}
+.diy-col-b { background: #FFFDF6; border-color: #E2CEB5; }
+.diy-col-badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; margin-bottom: 4px;
+  background: #FDE0CF; color: #9E3218; font-size: 11.5px; font-weight: 700; line-height: 1.5;
+}
+.diy-col h3 { margin: 4px 0 8px; }
+.diy-col h4 { margin: 16px 0 6px; line-height: 1.5; }
+.diy-col blockquote, .diy-col p { margin: 8px 0; }
+.diy-col blockquote p { margin: 0; }
+.diy-col pre { margin: 10px 0; white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+.diy-col figure, .diy-col figure.portrait { width: 100%; max-width: 280px; margin: 12px auto; }
+.crumb { margin: 0 0 14px; font-size: 12.5px; color: #8D8476; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.crumb a { color: #5B5346; text-decoration: none; font-weight: 600; }
+.crumb a:hover { color: #9E3218; }
+.doc-hub-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap;
+  margin: 0 0 16px; padding: 9px 13px; border-radius: 12px;
+  background: rgba(247,242,232,.62);
+  border: 1px solid rgba(23,20,16,.09);
+}
+.doc-hub-kicker { display: inline-block; font-size: 11px; font-weight: 650; color: #9E3218; letter-spacing: .03em; margin-bottom: 1px; }
+.doc-hub-info p { margin: 0; font-size: 12px; color: #5B5346; line-height: 1.45; }
+.doc-hub-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: none; }
+.doc-hub-primary, .doc-hub-home {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; text-decoration: none !important; white-space: nowrap; transition: all .18s;
+}
+.doc-hub-primary {
+  background: rgba(179,68,31,.09); color: #9E3218 !important; border: 1px solid rgba(179,68,31,.20);
+}
+.doc-hub-primary:hover { background: #9E3218; color: #fff !important; border-color: #9E3218; }
+.doc-hub-home { background: rgba(255,253,248,.86); color: #3F3930 !important; border: 1px solid rgba(23,20,16,.13); }
+.doc-hub-home:hover { border-color: #9E3218; color: #9E3218 !important; }
+
+.doc-side {
+  grid-column: 3; justify-self: start; width: 200px; margin-left: 24px;
+  position: sticky; top: 76px; min-width: 0; opacity: .72; transition: opacity .2s ease;
+}
+.doc-side:hover, .doc-side:focus-within { opacity: 1; }
+.doc-side-panel {
+  overflow: hidden; padding: 11px 12px; border-radius: 12px;
+  background: rgba(255,253,248,.34); border: 1px solid rgba(23,20,16,.065);
+  box-shadow: none;
+}
+.doc-side h2 {
+  border: 0 !important; padding: 0 !important; margin: 0 0 6px !important;
+  font: 600 11px/1.4 system-ui, sans-serif !important;
+  color: #9A9184 !important; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.doc-side h2 span { font: 500 10.5px/1.4 system-ui, sans-serif; color: #9A9184; background: none; padding: 0; }
+.doc-sib-list { display: flex; flex-direction: column; gap: 1px; width: 100%; min-width: 0; margin: 0; }
+.doc-sib-item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  width: 100%; min-width: 0; overflow: hidden; box-sizing: border-box;
+  padding: 4px 5px; border-radius: 6px; text-decoration: none !important; color: #5B5346 !important;
+  background: transparent; border: 0; font-size: 11.5px; transition: background .16s, color .16s;
+}
+.doc-sib-item:hover { background: rgba(179,68,31,.05); color: #9E3218 !important; }
+.doc-sib-item b {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11.5px; font-weight: 500; line-height: 1.35;
+}
+.doc-sib-item em { font-style: normal; flex: none; font-size: 10.5px; font-weight: 500; color: #9A9184; background: none; padding: 0; white-space: nowrap; }
+.doc-side-more {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 5px;
+  font-size: 11.5px; font-weight: 600; color: #A64829 !important; text-decoration: none !important;
+}
+.doc-side-more:hover { text-decoration: underline !important; }
+.doc-side-divider { margin: 8px 0; border-top: 1px solid rgba(23,20,16,.07); }
+.doc-side-actions { display: grid; gap: 5px; }
+.doc-side-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%;
+  padding: 5px 8px; border-radius: 8px; text-decoration: none !important; font-size: 11.5px; font-weight: 550;
+  background: rgba(255,253,248,.50); border: 1px solid rgba(23,20,16,.09); color: #5B5346 !important;
+  transition: border-color .16s, color .16s, background .16s;
+}
+.doc-side-btn:hover { border-color: rgba(179,68,31,.35); color: #9E3218 !important; background: #FFFDF8; }
+.doc-side-links {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px;
+  margin-top: 7px; font-size: 11px; color: #9A9184;
+}
+.doc-side-links a { color: #6E6557 !important; text-decoration: none !important; font-weight: 500; }
+.doc-side-links a:hover { color: #9E3218 !important; }
+@media (min-width:1600px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) minmax(0,1060px) minmax(244px,1fr); }
+  .doc-side { width: 208px; margin-left: 36px; }
+}
+@media (max-width:1320px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) 200px; gap: 24px; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 2; width: 100%; margin-left: 0; }
+}
+@media (max-width:1080px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 20px 16px 0; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 1; width: auto; margin-left: 0; position: static; opacity: 1; }
+}
+@media (max-width: 860px) {
+  .diy-split { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width:640px) {
+  .doc-shell { padding: 14px 12px 0; }
+  main.doc-main { padding: 18px 15px 30px !important; border-radius: 16px; }
+  .doc-hub-bar { padding: 9px 12px; }
+  .doc-hub-actions { width: 100%; }
+  .doc-hub-primary, .doc-hub-home { flex: 1 1 auto; justify-content: center; }
+  .diy-col figure, .diy-col figure.portrait { max-width: none; margin: 0; }
+}
+.rail-title b,.hp-entry h3,.mp-entry h3{font-family:var(--doc-sans)!important}
+/* ---- 独立页面补充样式 ---- */
+body{margin:0;background:#f7f6f2}
+.site-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:900px;margin:0 auto;padding:16px 20px 0}
+.site-brand{font-weight:700;color:#145E35;text-decoration:none;font-size:15px}
+.site-nav{display:flex;gap:14px;flex-wrap:wrap}
+.site-nav a{font-size:13px;color:#5C584E;text-decoration:none}
+.site-nav a:hover{color:#C4411C}
+.doc-shell{display:block;max-width:900px;margin:0 auto;padding:20px 20px 60px}
+main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;padding:34px 40px 40px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+main.doc-main .crumb{font-size:12px;color:#6B6559}
+main.doc-main .next-card,main.doc-main .doc-hub-bar,main.doc-main .doc-tip{display:none}
+.site-foot{max-width:900px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:#7C776B;line-height:1.8}
+@media(max-width:700px){main.doc-main{padding:20px 16px 26px}}
+
+</style>
+</head>
+<body>
+<header class="site-top">
+  <a class="site-brand" href="../index.html">Gemini 学生认证与谷歌专区指南</a>
+  <nav class="site-nav">
+    <a href="../google/">谷歌专区目录</a>
+    <a href="../index.html">学生认证主攻略</a>
+    <a href="../gemini-student-unlock/">优惠不可用解锁</a>
+  </nav>
+</header>
+<div class="doc-shell">
+<main class="doc-main">
+<h1>Magpie（喜鹊）网关使用与配置：把各家 AI 订阅与免费接口统一接进所有工具</h1>
+<nav class="toc"><b>本页目录</b><ol><li><a href="#h1">先搞懂：它能把哪些东西接进来</a></li><li><a href="#h2">动手前准备</a></li><li><a href="#h3">第 1 步：下载安装与开机自启</a></li><li><a href="#h4">第 2 步：认一下窗口里的五个常用页签</a></li><li><a href="#h5">第 3 步：逛插件市场，装上你要接的平台</a></li><li><a href="#h6">第 4 步：登录账号与登录后必看配置</a></li><li><a href="#h7">第 5 步：把官方 API Key 和免费公益站也插进来</a></li><li><a href="#h8">第 6 步：把模型接进干活的工具（随时可还原）</a></li><li><a href="#h9">第 7 步：真刀真枪测一次工具调用（必须做）</a></li><li><a href="#h10">进阶玩法：把多平台额度真正用顺</a></li><li><a href="#h11">常见报错与卡点排查表</a></li><li><a href="#h12">必须知道的风险与边界</a></li><li><a href="#h13">命令行速查（习惯终端的看这里，跳过不影响使用）</a></li><li><a href="#h14">想让 AI 帮你配？把这篇丢给它</a></li></ol></nav>
+<p>🐧 <strong>交流一群</strong>：<strong>249729644</strong> ｜ <strong>交流二群</strong>：<strong>374054786</strong></p>
+<hr>
+<div class="callout"><p><svg class="em" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.5V11m0-6v.1"/></svg><strong>先说清楚为什么统一用喜鹊（Magpie）：</strong></p>
+<p>之前的 WorkBuddy 单平台反代工具（<code>workbuddy2api-panel</code>）已经停更，站里相关旧入口也已清理。现在统一改用 <strong>Magpie（喜鹊）</strong>——它本身一直在持续更新，最大的好处是不挑平台，不管你手里是 <strong>WorkBuddy、Qoder、千问办公、ZCode、Antigravity、百度搭子</strong>，还是 <strong>ChatGPT / Claude / Copilot</strong>、各家 <strong>官方 API Key</strong> 或 <strong>免费公益站</strong>，都能收进这一个本地总机里，再统一接给你平时干活的客户端。</p>
+<p><strong>也要提前了解边界</strong>：喜鹊本体是开源网关，但各家订阅插件主要依赖社区维护，如果上游平台改了接口或收紧风控，偶尔需要更新插件或等社区修复；刚领免费会员的千问办公也建议按下面的提示使用。</p>
+<p><strong>特别提醒：强烈不建议把谷歌账号 / Antigravity（反重力）挂进喜鹊或其他反代网关，谷歌对非官方客户端调用风控极严、非常容易封号；谷歌号请直接用官方桌面反重力，喜鹊更适合聚合 WorkBuddy、Qoder、千问办公、ZCode、官方 API Key 与免费公益站。</strong></p>
+</div>
+<p>手头的 AI 工具多了之后，最烦的就是额度分散在各家客户端里——这边还有一点、那边也领了一点，写代码或跑 Agent 时总不能来回切换客户端。Magpie（喜鹊）就是装在你自己电脑上的一个本地总机，把分散的订阅和接口收进同一个入口，外面的 <strong>Claude Code、Codex、ZCode、OpenCode、Cursor、Cline、VS Code、Cherry Studio、OpenClaw</strong> 等工具就能直接共用这批模型。</p>
+<p><strong>全程在它的窗口里点鼠标就能配完：装插件、登账号、选模型、配路由组自动兜底、接进客户端，不用手敲代码。</strong>（习惯命令行或想让 AI 代配的，文末也附了现成速查。）</p>
+<hr>
+<h2 id="h1">先搞懂：它能把哪些东西接进来</h2>
+<p>可以把 Magpie 想成装在你电脑上的一个<strong>总机</strong>：左边接进你已有的各家账号和接口，右边对外只露一个本机地址 <code>http://127.0.0.1:3425/v1</code>（Anthropic Messages 格式则是 <code>http://127.0.0.1:3425/v1/messages</code>）。各路工具只管连这个总机，流式输出、工具调用和额度兜底都由总机在中间处理好。</p>
+<p>左边的「线路」支持<strong>四种接法</strong>，互相不冲突，可以同时并存：</p>
+<ol>
+<li><strong>内置直连订阅</strong>：如果你本机已经登录过 <strong>Claude Code、Codex（ChatGPT）、GitHub Copilot、Cursor、Grok</strong> 等官方工具，喜鹊可以直接识别并读取本机登录态，也可以在喜鹊里直接加多个账号轮着用。</li>
+<li><strong>订阅插件（重点）</strong>：在插件市场里搜工具名装插件，登录自己的账号就能接入。<strong>WorkBuddy（国内 / 海外）、Qoder（国内 / 国际）、千问办公、ZCode、Antigravity</strong>（⚠️ 谷歌风控极严，不建议反代谷歌/反重力，极易封号）都有现成插件，还能装 GitHub 上的社区插件（比如百度搭子 DuMate、千问办公独立插件）。</li>
+<li><strong>官方 API Key</strong>：手头有 <strong>DeepSeek、智谱 GLM、Kimi、MiniMax、阶跃星辰、阿里云百炼、火山方舟、OpenRouter</strong> 这类官方 Key 或 Coding Plan，在预设里选对应厂商贴上 Key 就能用。</li>
+<li><strong>自定义兼容接口（公益站 / 本地模型）</strong>：你在站里领到的免费公益站（比如 <strong>武汉白鹿</strong>）或者本机跑的 Ollama / LM Studio，只要是标准的 OpenAI / Anthropic 格式，都能作为自定义线路插进总机统一调度。</li>
+</ol>
+<p>Magpie 本身是开源工具（官网 <a href="https://usemagpie.ai" target="_blank" rel="noopener">usemagpie.ai</a>），Windows、macOS、Linux 都能跑。总机默认只监听你自己的本机回环地址，不往公网暴露。</p>
+<blockquote>
+<p>想快速把本机地址 <code>http://127.0.0.1:3425/v1</code> 填进各路客户端，在客户端的「自定义模型 / 自定义供应商」里按 OpenAI 兼容格式填这个地址即可（纯本地零上传）。</p>
+</blockquote>
+<hr>
+<h2 id="h2">动手前准备</h2>
+<ol>
+<li><strong>一台电脑</strong>：本文以 Windows 为例，macOS 和 Linux 界面和流程基本一致。</li>
+<li><strong>你已经有的账号、订阅或 API Key</strong>：比如 WorkBuddy、Qoder、千问办公、ZCode 或公益站 Key。还没有 Qoder 国内账号的朋友，可以先走这个入口注册：<a href="https://qoder.cn/activities?referral_code=jNZH8R3Hw5S6lOE7G3JSh4LaUcXKTjg3" target="_blank" rel="noopener">Qoder 注册入口</a>（文内演示用国内版 <code>qoder.cn</code>；如果想配合千问办公或公益站，也可看站里的 <strong>千问办公领会员攻略</strong> 和 <strong>武汉白鹿攻略</strong>）。</li>
+<li><strong>网络环境</strong>：下载程序和从插件市场拉取插件可能需要国外源，如果直连转圈，先把系统代理备在旁边；插件页里也有国内镜像开关，后面会讲。</li>
+</ol>
+<hr>
+<h2 id="h3">第 1 步：下载安装与开机自启</h2>
+<ol>
+<li>打开官网 <a href="https://usemagpie.ai" target="_blank" rel="noopener">usemagpie.ai</a> 下载对应系统的安装包或压缩包；也可以去 <a href="https://github.com/yetone/magpie-releases/releases" target="_blank" rel="noopener">GitHub Releases</a> 拿最新版本。</li>
+<li>解压到一个固定的英文目录（例如 <code>E:\Tools\magpie</code>），以后尽量别来回挪位置，目录里能看到 <code>magpie.exe</code> 就齐了。</li>
+<li>Windows 第一次双击可能会弹 SmartScreen 提示未签名，点「更多信息 → 仍要运行」即可。</li>
+<li><strong>建议打开开机自启</strong>：在设置里打开开机启动（或者终端运行一次 <code>magpie autostart on</code>；也可以把 <code>magpie.exe</code> 快捷方式放进 <code>shell:startup</code> 启动文件夹），这样每次开机总机都在后台待命，不用每次干活前现找程序。</li>
+</ol>
+<p>做到啥样算成：窗口正常打开，桌面右下角托盘里出现 magpie 图标（把窗口点叉关掉时，它默认缩在托盘继续跑总机）。</p>
+<hr>
+<h2 id="h4">第 2 步：认一下窗口里的五个常用页签</h2>
+<p>点托盘里的 magpie 图标就能随时呼出窗口，主要就用这几个地方：</p>
+<ul>
+<li><strong>Agents（工具列表）</strong>：自动扫描你电脑里装了哪些编程客户端和桌面 AI 工具（像 Claude Code、Codex、ZCode、OpenCode、VS Code、Cursor、Cherry Studio、OpenClaw 等），点一下就能切换模型，也能随时一键点回工具原本的默认配置。</li>
+<li><strong>Providers（线路）</strong>：你接进来的所有订阅、插件账号、官方 Key 和自定义公益站都在这里管理，登录、勾选模型、测试连通性都在这。</li>
+<li><strong>Routing（路由组）</strong>：把好几家线路编成一个「自动兜底组」（比如先用免费额度，用完或报错自动切下一家），客户端只选这一个组名就行。</li>
+<li><strong>Usage（用量与签到）</strong>：查看各条线路、各个账号的请求量、剩余额度，以及配置插件的每日自动签到。</li>
+<li><strong>Settings → Plugins（插件）</strong>：逛插件市场、开启国内镜像、管理 GitHub 社区插件、切换同一线路的默认服务插件。</li>
+</ul>
+<hr>
+<h2 id="h5">第 3 步：逛插件市场，装上你要接的平台</h2>
+<p>这一步把「各家客户端账号」接进总机，全程点鼠标就能装完：</p>
+<ol>
+<li>打开 <strong>Settings（设置）→ Plugins（插件）</strong>，切到 <strong>Discover（发现）</strong> 页签。</li>
+<li>在搜索框里<strong>搜工具名字</strong>：<ul>
+<li>接 WorkBuddy 搜 <code>workbuddy</code>（一个插件同时带国内版 WorkBuddy 和海外版 WorkBuddy AI）</li>
+<li>接 Qoder / 千问办公 搜 <code>qoder</code>（带 Qoder 国际版、Qoder CN、Qoder Teams 和千问办公）</li>
+<li>接 ZCode 搜 <code>zcode</code></li>
+<li>接 Antigravity 搜 <code>antigravity</code>（⚠️ 高风险不建议：谷歌对反重力反代查得极严、很容易封号，谷歌号请直接用官方桌面端）</li>
+</ul>
+</li>
+<li>找到对应插件点 <strong>Install（安装）</strong>。如果搜索转圈或下载很慢，在插件页把 <strong>Mirrors in China（国内镜像）</strong> 开关打开再试。</li>
+<li><strong>想装 GitHub 上的独立社区插件？</strong> 有些更新更快或专攻某个国内工具的插件不在官方精选里，可以在 Discover 页签的 <strong>Unofficial（非官方 / GitHub）</strong> 里找，或者直接用命令行贴一句仓库地址装，比如：<ul>
+<li>千问办公独立插件：<code>magpie plugin add github:harwinvoid/magpie-plugin-qwenwork</code></li>
+<li>百度搭子 DuMate 插件：<code>magpie plugin add github:R227BOUT/magpie-dumate</code></li>
+</ul>
+</li>
+<li><strong>装了两个插件都支持同一家平台怎么办？</strong> 比如同时装了 <code>qoder</code> 插件和 <code>qwenwork</code> 独立插件，它们都会显示在 <strong>Installed（已安装）</strong> 列表里，页面会标出当前由哪一个在服务 <code>qwenwork</code>；想换另一个提供请求服务，直接在另一个插件那一行点 <strong>Use for qwenwork</strong> 即可，不用卸载谁。</li>
+</ol>
+<p>做到啥样算成：切回 <strong>Installed</strong> 页签，能看到你刚装的插件状态是开启的。</p>
+<hr>
+<h2 id="h6">第 4 步：登录账号与登录后必看配置</h2>
+<p>插件装好后，接着把你自己的账号登进去：</p>
+<ol>
+<li>点左侧的 <strong>Add provider（添加线路）→ From plugins（来自插件）</strong>，这里会列出已装插件支持登录的全部线路。</li>
+<li><strong>一定分清国内版和国际版</strong>：<ul>
+<li>Qoder 国内账号选 <strong>Qoder CN</strong>（<code>qoder.cn</code>），海外账号选 <strong>Qoder</strong>；</li>
+<li>WorkBuddy 国内账号选 <strong>WorkBuddy</strong>，海外账号选 <strong>WorkBuddy AI</strong>；
+两边的账号系统不互通，选错了会提示登不上或模型列表为空。</li>
+</ul>
+</li>
+<li><strong>选择登录方式</strong>（不同插件会提供其中 1～3 种）：<ul>
+<li><strong>浏览器授权（最省事）</strong>：点一下自动弹出官方登录页面，登录并点同意授权就行，不用自己去抠 token。</li>
+<li><strong>PAT（个人访问令牌）</strong>：不方便弹浏览器时选这个，比如 Qoder 去 <code>qoder.cn/account/integrations</code> 生成一个令牌贴进来（最长有效期一年）。</li>
+<li><strong>API Key</strong>：部分插件支持直接贴官方后台生成的 Key（比如 WorkBuddy 后台生成的 Key）。</li>
+</ul>
+</li>
+<li><strong>同平台有多个号可以都登上去</strong>：登完一个后可以继续点添加账号，在账号卡片上还能起个别名（Alias）区分主号小号，后面在用量页一眼能看出哪个号快用完了。</li>
+</ol>
+<h3>登完建议顺手检查这三件事</h3>
+<ol>
+<li><strong>勾选想露出的模型</strong>：点开线路设置可以看到这个账号带出来的全部模型，默认全部显示；平时不用的模型可以把勾去掉，免得客户端下拉列表太长。每个账号实际有哪些模型以你这里实查到的列表为准。</li>
+<li><strong>插件自带的小开关（Plugin options）</strong>：部分插件自带保护开关。比如 <strong>WorkBuddy</strong> 线路设置里有「<strong>只用免费模型</strong>」开关，打开后只列当前不消耗付费额度的模型，其余请求会直接拦下来，防止不小心把积分烧光。</li>
+<li><strong>每日自动签到</strong>：去 <strong>Settings → Usage → Plugins（插件签到）</strong> 打开对应插件的自动签到开关；平时想手动补签一次，在 <strong>Usage</strong> 页对应账号卡片上点 <strong>Check in now（立即签到）</strong> 就行。<ul>
+<li><strong>WorkBuddy 国内版</strong>：建议把自动签到打开，方便每天领活跃额度或保活。</li>
+<li><strong>Qoder</strong>：官方自 2026 年 11 月 19 日起把每日 100 Credits 改成了只对试用期、付费订阅和会员卡账号开放，纯免费体验版签了也领不到，免费号就不用开这个开关了。</li>
+<li>如果某天签到提示需要人工过验证码，插件不会强行替你绕过，去官方客户端手点一次即可。</li>
+</ul>
+</li>
+</ol>
+<div class="callout"><p><svg class="em" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 15 14H1L8 2Zm0 4v3m0 2v.1"/></svg><strong>两个平台的防风控提醒：</strong></p>
+<ul>
+<li><strong>千问办公</strong>：刚领完免费会员的前一周，建议每天主要还是打开官方电脑端用一用、发句对话或跑自动任务，账号稳住后再结合喜鹊当补充，避免只走第三方接口导致会员被回收（详情看 <strong>千问办公攻略</strong>）。</li>
+<li><strong>Google Antigravity（反重力）</strong>：<strong>强烈不建议把谷歌账号 / Antigravity（反重力）挂进喜鹊或其他第三方反代</strong>，谷歌对非官方客户端协议转发风控极严、非常容易直接封号（哪怕小号也极易中招），平时请直接使用官方桌面端（配置看 <a href="../antigravity/" target="_blank" rel="noopener" class="guide-link"><strong>反重力配置攻略</strong></a>）。</li>
+</ul>
+</div>
+<hr>
+<h2 id="h7">第 5 步：把官方 API Key 和免费公益站也插进来</h2>
+<p>除了上面的客户端订阅，你手里如果有单独的 API Key 或站里领的公益站，顺手一起接进来更好用：</p>
+<ul>
+<li><strong>官方 API Key / 订阅套餐</strong>：点 <strong>Add provider</strong>，直接在厂商列表里找对应名字（如 DeepSeek、Zhipu GLM、Moonshot / Kimi Code、MiniMax、StepFun、阿里云百炼 / Qwen Token Plan、火山方舟、OpenRouter 等），把 Key 贴进去就能用，还支持在同一个厂商下挂多把 Key 轮询。</li>
+<li><strong>免费公益站或本地模型</strong>：点 <strong>Add provider → Custom（自定义）</strong>，选 OpenAI 兼容或 Anthropic 兼容，起个名字，把公益站给的接口地址（比如带 <code>/v1</code> 的 Base URL）、API Key 和模型名填进去保存即可。像站里介绍的 <strong>武汉白鹿</strong> 这类免费接口，都可以照这样接进喜鹊，不用在各个客户端里反复改配置。</li>
+</ul>
+<hr>
+<h2 id="h8">第 6 步：把模型接进干活的工具（随时可还原）</h2>
+<p>线路都接进总机后，让平时干活的客户端用上它们，有两条路：</p>
+<h3>路 A：在 Agents 页一键接管（推荐）</h3>
+<p>打开 <strong>Agents（工具列表）</strong> 页，找到你电脑上装的工具（如 Claude Code、Codex、ZCode、OpenCode、Cursor、VS Code、OpenClaw 等），点它的模型栏，在列表里直接选你要用的模型（格式通常是 <code>线路名/模型名</code>，比如 <code>qoder-cn/xxx</code>、<code>workbuddy/xxx</code>，或者是后面第 7 步建的路由组 <code>group/xxx</code>）。</p>
+<p>喜鹊会自动把对应客户端的配置文件改成走本机网关，只动模型和入口，不乱删你原来的设置。<strong>如果哪天不想走喜鹊了，在 Agents 页直接点恢复默认（或者命令行跑 <code>magpie &lt;工具名&gt; default</code>），就能把客户端无损退回原来的直连配置。</strong></p>
+<h3>路 B：自己在工具里填三件套</h3>
+<p>如果某个小众客户端不在 Agents 自动列表里，打开那个工具的「自定义模型 / 自定义供应商」设置，照下表填就行：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">要填的项</th>
+<th align="left">填什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left" data-label="要填的项">接口格式</td>
+<td align="left" data-label="填什么">支持 OpenAI 的选 <strong>Chat completions</strong>（或 OpenAI Compatible）；走 Claude 协议的工具选 <strong>Anthropic Messages</strong></td>
+</tr>
+<tr>
+<td align="left" data-label="要填的项">接口地址（Base URL）</td>
+<td align="left" data-label="填什么">OpenAI 格式填 <code>http://127.0.0.1:3425/v1</code>（注意末尾 <code>/v1</code>）；Anthropic 格式填 <code>http://127.0.0.1:3425/v1/messages</code></td>
+</tr>
+<tr>
+<td align="left" data-label="要填的项">API Key</td>
+<td align="left" data-label="填什么">随便填一串字符（比如 <code>magpie</code>），总机默认只认本机请求</td>
+</tr>
+<tr>
+<td align="left" data-label="要填的项">模型 ID</td>
+<td align="left" data-label="填什么">去喜鹊的 <strong>Providers</strong> 或 <strong>Routing</strong> 里对照抄写，形如 <code>workbuddy/xxx</code>、<code>qoder-cn/xxx</code> 或 <code>group/xxx</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>改完配置一定要彻底退出目标客户端再重开</strong>：很多桌面工具（比如 ZCode）点右上角关闭只是缩到系统托盘，必须去托盘图标上右键选退出、再重新打开，新配置才会读进去。</p>
+<hr>
+<h2 id="h9">第 7 步：真刀真枪测一次工具调用（必须做）</h2>
+<p>很多配置表面上能回一句「你好」，一到真写代码、改文件就报错。接完以后务必做一次真测试：</p>
+<p>在你的编程客户端里新开一个对话，选刚才接进去的模型或路由组，给它发一个带工具调用的小任务，比如：</p>
+<blockquote>
+<p>「在当前目录新建一个临时测试文件，里面写一句 hello，再把内容读出来给我看，最后把这个测试文件删掉。」</p>
+</blockquote>
+<p>做到啥样算成：建文件、读文件、删文件三步全部顺利完成，没有报错或参数被拒。到这里整条链路就彻底跑通了。</p>
+<hr>
+<h2 id="h10">进阶玩法：把多平台额度真正用顺</h2>
+<p>单个平台用顺之后，喜鹊还有几个很实用的功能，能明显减少平时来回切模型的心智负担：</p>
+<h3>1. 用「路由组（Routing Groups）」自动兜底轮换</h3>
+<p>家里有一堆免费额度和订阅时，最怕正干着活突然报 429 额度用完。可以在 <strong>Routing（路由）</strong> 页新建一个路由组（比如叫 <code>日常编码</code> 或 <code>主力兜底</code>），把几个线路里同档位的模型按顺序拖进去，客户端那边只需要选 <strong><code>group/你的组名</code></strong>（注意是 <code>group/</code> 开头），后面一条线路挂了或额度耗尽，喜鹊会自动顺延试下一条。</p>
+<p>新建路由组时，挑下面这几种最常用的策略就够了：</p>
+<ul>
+<li><strong><code>order</code>（按顺序兜底）</strong>：永远先用排第一的，额度耗尽、限流或报错再自动切到下一个。</li>
+<li><strong><code>expiring</code>（快过期的优先）</strong>：优先消耗快到期的免费额度或签到额度，都用完了才动主力付费线路，很适合配合白嫖额度。</li>
+<li><strong><code>smart</code>（智能选订阅）</strong>：在还有余量的订阅账号里，优先挑离额度重置时间最近的那一个，尽量不浪费周期。</li>
+<li><strong><code>fast</code>（测速优先）</strong>：把同一模型配了多家线路时，自动挑最近首字响应和生成速度最快的那一条。</li>
+</ul>
+<p>另外建议把会话粘性 <strong>Stays</strong> 保持默认的 <strong><code>auto</code></strong> 或选 <strong><code>session</code></strong>，这样一个完整对话里尽量走同一条线路和同一个账号，不容易每问一句就换节点导致上下文缓存失效。</p>
+<h3>2. 用「档案（Profiles）」一键整套切换</h3>
+<p>如果你平时有两套用法——比如白天干正事用主力付费/稳妥线路，晚上折腾测试全切到免费公益站——可以在配好一套所有工具的模型搭配后，存成一个档案（命令行是 <code>magpie save 名字</code>，切回用 <code>magpie use 名字</code>），下次不用一个个客户端重新点。</p>
+<h3>3. 定期更新与换电脑一键迁移</h3>
+<ul>
+<li><strong>保持插件和本体更新</strong>：上游平台经常改接口或上新模型，偶尔点一下检查更新（或跑 <code>magpie update</code> 和 <code>magpie plugin update</code>），很多奇怪报错更新完就好了。</li>
+<li><strong>换电脑备份迁移</strong>：换机前不用一个个重新填 Key，终端跑一句 <code>magpie backup</code> 就能把所有线路、Key、设置、路由组和用量记录加密打成一个备份包；如果连已登录的插件授权态也想一起带走，可以加上 <code>--sign-ins</code> 参数（注意保管好密码，别把备份包随手发网盘）。新电脑上用 <code>magpie restore 文件路径</code> 即可还原。</li>
+</ul>
+<hr>
+<h2 id="h11">常见报错与卡点排查表</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">遇到了什么情况</th>
+<th align="left">多半是什么原因</th>
+<th align="left">怎么处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left" data-label="遇到了什么情况">插件市场打不开、安装一直转圈</td>
+<td align="left" data-label="多半是什么原因">国外插件源网络不通</td>
+<td align="left" data-label="怎么处理">去 <strong>Settings → Plugins</strong> 打开 <strong>Mirrors in China（国内镜像）</strong> 开关，或挂系统代理再试</td>
+</tr>
+<tr>
+<td align="left" data-label="遇到了什么情况">装了两个插件都带同一条线路，不知哪个在生效</td>
+<td align="left" data-label="多半是什么原因">社区插件和综合插件覆盖了同一个 provider id</td>
+<td align="left" data-label="怎么处理">去 <strong>Plugins → Installed</strong> 查看当前标注，在想用的那个插件行点 <strong>Use for <code>&lt;线路名&gt;</code></strong> 切换</td>
+</tr>
+<tr>
+<td align="left" data-label="遇到了什么情况">工具里连不上网关、报 Connection refused</td>
+<td align="left" data-label="多半是什么原因">喜鹊没有在后台运行</td>
+<td align="left" data-label="怎么处理">检查桌面右下角托盘有没有 magpie 图标；没有就重新打开，建议开启开机自启</td>
+</tr>
+<tr>
+<td align="left" data-label="遇到了什么情况">本机请求报 502、超时或卡住几十秒</td>
+<td align="left" data-label="多半是什么原因">客户端或代理软件把 <code>127.0.0.1</code> 的本地请求拐跑了</td>
+<td align="left" data-label="怎么处理">在代理软件里把 <code>127.0.0.1</code> 和 <code>localhost</code> 加进绕过列表（不走代理），并在客户端里清掉多余的代理地址</td>
+</tr>
+<tr>
+<td align="left" data-label="遇到了什么情况">登录一直卡住、或模型列表是空的</td>
+<td align="left" data-label="多半是什么原因">浏览器没点完授权，或国内/国际版本选反了</td>
+<td align="left" data-label="怎么处理">回 <strong>Add provider → From plugins</strong> 确认国内版/国际版没选错，重新走一次授权登录</td>
+</tr>
+<tr>
+<td align="left" data-label="遇到了什么情况">报 401 登录过期</td>
+<td align="left" data-label="多半是什么原因">上游账号会话或令牌过期</td>
+<td align="left" data-label="怎么处理">在 Providers 里对这条线路重新登录一次；Qoder 用 PAT 的检查令牌是否到期</td>
+</tr>
+<tr>
+<td align="left" data-label="遇到了什么情况">报 429 或额度不足</td>
+<td align="left" data-label="多半是什么原因">当前账号/Key 达到并发或额度上限</td>
+<td align="left" data-label="怎么处理">稍等冷却，或者直接用第 7 步的 <strong>Routing 路由组</strong> 自动顺延到下一条线路</td>
+</tr>
+<tr>
+<td align="left" data-label="遇到了什么情况">工具里找不到刚接的模型、或报 404</td>
+<td align="left" data-label="多半是什么原因">地址少了 <code>/v1</code>、协议格式选错、或者改完没彻底重启</td>
+<td align="left" data-label="怎么处理">核对 OpenAI 走 <code>/v1</code>、Claude 协议走 <code>/v1/messages</code>；ZCode 等软件记得去托盘右键彻底退出重开</td>
+</tr>
+<tr>
+<td align="left" data-label="遇到了什么情况">陪聊正常，一改文件/调工具就报错</td>
+<td align="left" data-label="多半是什么原因">插件版本旧，或者某些公益站本身不支持工具调用</td>
+<td align="left" data-label="怎么处理">先跑一次插件更新再测；公益站不支持函数调用的就只拿来聊天或换线路</td>
+</tr>
+<tr>
+<td align="left" data-label="遇到了什么情况">想恢复客户端原本直连设置、不再走喜鹊</td>
+<td align="left" data-label="多半是什么原因">Agents 页把客户端接管了</td>
+<td align="left" data-label="怎么处理">在喜鹊 <strong>Agents</strong> 页把该工具点回默认，或终端运行 <code>magpie &lt;工具名&gt; default</code> 即可无损还原</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h12">必须知道的风险与边界</h2>
+<ol>
+<li><strong>只用自己的账号</strong>：虽然社区插件和网关用起来很顺手，但属于非官方聚合通道，不要拿去批量扫号、倒卖或高频恶意刷接口，容易连累账号一起受限。</li>
+<li><strong>凭证都在本地，别外传</strong>：你的登录态和 Key 存在用户目录的 <code>.config/magpie</code> 文件夹下（如 <code>plugin-auth.json</code>、<code>providers.json</code>），平时不要把这个目录同步到公开网盘，截图发群问问题时也记得把 Key 打码。</li>
+<li><strong>默认只监听本机</strong>：平时保持默认的 <code>127.0.0.1:3425</code> 最安全；如果确实需要在局域网或远程服务器上使用，按官方文档配合网关密钥和 HTTPS / TLS 加密再开，不要直接裸奔暴露到公网。</li>
+</ol>
+<hr>
+<h2 id="h13">命令行速查（习惯终端的看这里，跳过不影响使用）</h2>
+<p>所有窗口里的点击操作都有对应的命令行写法，在安装目录里用 <code>magpie</code> 执行即可：</p>
+<pre><code class="language-bash">magpie autostart on                              # 开启开机自启
+magpie plugin                                    # 查看已装插件、当前由谁服务及登录状态
+magpie plugin add workbuddy                      # 安装插件（支持 qoder / zcode / antigravity 等）
+magpie plugin add github:harwinvoid/magpie-plugin-qwenwork  # 安装 GitHub 社区插件
+magpie plugin use &lt;插件名&gt; &lt;线路名&gt;              # 多插件同线路时切换服务插件
+magpie plugin login qoder-cn                     # 登录指定线路
+magpie plugin update                             # 一键更新全部社区插件
+magpie models                                    # 列出所有可用模型 id（含 group/xxx）
+magpie group add &quot;主力兜底&quot; models=workbuddy/xxx,qoder-cn/xxx routing=order stays=session
+magpie claude group/主力兜底                     # 一键让 Claude Code 用上这个路由组
+magpie claude default                            # 一键把 Claude Code 还原回原直连配置
+magpie quota                                     # 查看各订阅账号当前余量
+magpie backup --sign-ins magpie-bak.enc          # 加密备份全部配置（含登录态）
+magpie update                                    # 检查并升级喜鹊本体到最新版本
+</code></pre>
+<hr>
+<h2 id="h14">想让 AI 帮你配？把这篇丢给它</h2>
+<p>如果不想自己一步步点，可以直接把下面这段规则连同这篇页面一起发给手头的 AI（如 Claude Code、Codex、ZCode 等），让它照着检查配置：</p>
+<pre><code class="language-yaml">goal: 装好并配置 Magpie（喜鹊）本地网关，接入多平台插件/API Key/公益站，可选建路由组兜底，接进目标工具并通过工具调用实测
+magpie_site: https://usemagpie.ai
+releases: https://github.com/yetone/magpie-releases/releases
+gateway_openai: http://127.0.0.1:3425/v1
+gateway_anthropic: http://127.0.0.1:3425/v1/messages
+gateway_key: 任意值均可（本机回环监听，如 magpie）
+plugin_install: 界面 Settings→Plugins→Discover 搜索安装，或命令行 magpie plugin add &lt;workbuddy|qoder|zcode|antigravity|github:owner/repo&gt;
+plugin_conflict: 若两插件同服务一线路，使用界面 Use for &lt;provider&gt; 或 magpie plugin use &lt;plugin&gt; &lt;provider&gt;
+plugin_login: Add provider→From plugins 登录并区分国内/国际版，命令行 magpie plugin login &lt;provider&gt;，状态以 magpie plugin 回读为准
+routing_group: 多个模型兜底用 Routing 页或 magpie group add，客户端选 group/&lt;id&gt;
+model_id_rule: 格式为 provider/model 或 group/&lt;id&gt;，必须以 magpie models 实查为准
+agent_revert: 随时可用 Agents 页恢复默认或 magpie &lt;agent&gt; default 还原原直连配置
+config_dir: ~/.config/magpie（含 plugin-auth.json、providers.json，严禁外发）
+verify_rule: 必须用真实 agent 任务建文件、写内容、读内容、删文件验证，纯聊天通过不算数
+danger: 不暴露公网；不泄露凭证；不要拿主力 Google 账号挂 Antigravity 插件；只用自己的账号
+</code></pre>
+<p><strong>AI 代操作清单：</strong></p>
+<ol>
+<li>先确认本机喜鹊是否在运行：带任意 key 请求 <code>http://127.0.0.1:3425/v1/models</code> 能返回 JSON 再往下走。</li>
+<li>检查 <code>magpie plugin</code> 和 <code>magpie models</code> 的真实输出，装好需要的插件并引导用户完成登录，确认国内/国际版无误。</li>
+<li>需要多平台兜底时建好路由组（<code>group/&lt;id&gt;</code>），优先在 Agents 页直接配置目标工具；手动填表的盯紧协议格式与 <code>/v1</code> 后缀。</li>
+<li>改完彻底退出目标工具重开（注意托盘驻留进程），跑一次建、读、删文件的工具调用实测。</li>
+<li>汇报结果时对所有 Key 和路径凭证打码。</li>
+</ol>
+</main>
+</div>
+<footer class="site-foot"><p>本页为个人整理的学习参考，操作步骤与权益以 Google 官方页面为准。</p></footer>
+</body>
+</html>

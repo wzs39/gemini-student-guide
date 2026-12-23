@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>谷歌新号防风控与 Antigravity（反重力）登录避坑、排错及申诉指南</title>
+<style>
+:root{--doc-sans:"PingFang SC","Hiragino Sans GB","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FBFAF6;color:#111110;font:15px/1.78 var(--doc-sans);letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:#145E35;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:#0C3F23}
+a.raw-url{color:#145E35;text-decoration:none;border-bottom:1px solid rgba(20,94,53,.45);word-break:break-all}
+a.raw-url:hover{color:#0C3F23;border-bottom-color:#0C3F23}
+a.guide-link{color:#C4411C;font-weight:700;text-decoration:underline;text-decoration-color:rgba(196,65,28,.45);text-decoration-thickness:1.5px;text-underline-offset:3px;background:rgba(196,65,28,.07);padding:1px 5px;border-radius:5px;transition:background .15s,color .15s}
+a.guide-link:hover{color:#9F3213;background:rgba(196,65,28,.14);text-decoration-color:#9F3213}
+a.relay-action{display:inline-block;max-width:100%;box-sizing:border-box;padding:9px 16px;border-radius:999px;background:#B3441F;color:#FFFDF8;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+a.relay-action:hover,a.relay-action:focus-visible{background:#8E3417;color:#FFFDF8}
+main{max-width:820px;margin:0 auto;padding:34px 22px 60px}
+h1{font-family:var(--doc-sans);font-size:26px;font-weight:700;line-height:1.35;margin:8px 0 8px;letter-spacing:-.01em;color:#111110}
+.crumb{font-size:12px;color:#6B6559;margin:0 0 18px}
+.crumb a{color:#6B6559}
+.doc-tip{margin:8px 0 14px;padding:7px 12px;border-left:2.5px solid #D8D3C4;background:#F7F4EC;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.65;color:#4A463D}
+h2{font-family:var(--doc-sans);font-size:20px;font-weight:700;line-height:1.45;margin:34px 0 12px;padding-top:14px;border-top:1px solid #E6E1D3;scroll-margin-top:70px;color:#111110}
+h3{font-family:var(--doc-sans);font-size:16.5px;font-weight:700;line-height:1.5;margin:24px 0 8px;color:#111110}
+h1 strong,h2 strong,h3 strong,h4 strong{font-weight:inherit;color:inherit}
+strong{color:#0A0A09;font-weight:700}
+a strong,a b{color:inherit}
+p{margin:11px 0}
+ul,ol{padding-left:22px;margin:11px 0}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid #EDE9DE;margin:30px 0}
+img{max-width:100%;height:auto;display:block;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE}
+.table-wrap{overflow-x:auto;margin:18px 0}
+.table-wrap table,table{width:100%;border-collapse:collapse;margin:0;font-size:14px;line-height:1.68;display:block;overflow-x:auto}
+th,td{border:1px solid #E4E0D4;padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#F5F2E9;font-weight:650;white-space:nowrap}
+tr:nth-child(even) td{background:#FCFBF7}
+/* 窄屏：宽表横向拖动会把右侧「快速直达入口」藏到屏幕外，改成每行一张卡片，入口直接可见 */
+@media(max-width:640px){
+body{font-size:15.5px;line-height:1.78}
+main{padding:20px 16px 48px}
+h1{font-size:23px}
+h2{font-size:19px;margin:30px 0 11px}
+h3{font-size:16.5px}
+.toc{font-size:13.5px;padding:12px 14px}
+blockquote,.callout{font-size:14.5px}
+.table-wrap{overflow:visible}
+.table-wrap table,table{display:block;overflow:visible;border:0;margin:14px 0;font-size:14.5px}
+thead{display:none}
+tbody,tr,td{display:block;width:auto}
+tr{border:1px solid #E4E0D4;border-radius:12px;background:#fff;margin:0 0 12px;padding:4px 0;box-shadow:0 1px 2px rgba(22,21,15,.04)}
+td{border:0;border-top:1px dashed #EDE9DE;padding:7px 13px 8px;background:transparent!important}
+tr td:first-child{border-top:0;padding:11px 13px 4px;font-size:16.5px;font-weight:700;line-height:1.5}
+td::before{content:attr(data-label);display:block;font-size:11px;color:#8A8577;letter-spacing:.06em;margin-bottom:2px;font-weight:400}
+tr td:first-child::before{display:none}
+td[data-cta]{background:#F5F2E9!important;border-top:0;border-radius:9px;margin:9px 10px;padding:11px 12px;font-weight:600}
+td[data-cta]::before{display:none}
+td p:first-child{margin-top:0}
+td p:last-child{margin-bottom:0}
+}
+blockquote{margin:16px 0;padding:9px 15px;border-left:3.5px solid #C4BDA8;background:#F5F2E9;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.75;color:#26241F}
+blockquote p{margin:6px 0}
+:not(pre)>code{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",Consolas,ui-monospace,monospace;font-size:.92em;font-weight:500;color:#1A1815;background:#EFEBE0;padding:1px 6px;border-radius:5px}
+pre{font-family:Consolas,"Cascadia Mono","SFMono-Regular","Microsoft YaHei UI",monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#1A1815;background:#F1EEE2;border:1px solid #E4E0D4;padding:13px 15px;border-radius:10px;overflow-x:auto}
+pre code{font-family:inherit;font-size:inherit;background:none;padding:0;border-radius:0;font-weight:400}
+.callout{display:block;background:#F5F2E9;border:1px solid #E4E0D4;border-radius:12px;padding:12px 16px;margin:18px 0;font-size:14.5px;line-height:1.75;color:#1E1C18}
+.callout .em{margin-right:6px;vertical-align:text-bottom;color:#9E3218}
+.callout p:first-of-type{margin-top:4px}
+.callout.callout-alert { background: #FDF3EF; border-color: rgba(179,68,31,.38); border-left: 4px solid #B3441F; }
+.next-card{position:relative;cursor:pointer;margin:16px 0 20px;padding:18px 20px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:1.5px solid rgba(196,65,28,.32);border-left:5px solid #C4411C;box-shadow:0 10px 24px -16px rgba(196,65,28,.40);transition:transform .18s ease,box-shadow .18s ease}
+.next-card:hover{transform:translateY(-1px)}
+.next-card-body{flex:1;min-width:0}
+.next-card-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.03em;margin-bottom:7px;background:#FDE0CF;color:#9E3112}
+.next-card-title{display:block;font-size:16.5px;font-weight:800;line-height:1.4;color:#111110;margin:0 0 4px}
+.next-card-desc{font-size:13.5px;line-height:1.62;color:#424039;margin:0}
+.next-card-btn{position:static;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:800;text-decoration:none!important;white-space:nowrap;background:#C4411C;color:#FFFDF8;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:background .15s,box-shadow .15s}
+.next-card-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.next-card-desc a { position: relative; z-index: 2; }
+.next-card:hover .next-card-btn,.next-card-btn:focus-visible{background:#9F3213;color:#fff}
+details{background:#F7F4EC;border:1px solid #E4E0D4;border-radius:12px;padding:12px 18px;margin:20px 0;scroll-margin-top:76px;transition:all .2s ease}
+details[open]{background:#FFFDF7;border-color:#C8C2B3;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+summary{font-weight:600;font-size:14.5px;color:#16150F;cursor:pointer;outline:none;user-select:none;display:flex;align-items:center;gap:6px;line-height:1.6}
+summary:hover{color:#B84224}
+details[open] summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed #E4E0D4}
+.details-close{margin-top:14px;padding:8px 12px;background:rgba(184,66,36,.06);color:#B84224;border-radius:6px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s ease}
+.details-close:hover{background:#B84224;color:#fff}
+details.pro-fold{background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:2px solid rgba(196,65,28,.42);border-left:6px solid #C4411C;border-radius:14px;padding:18px 22px;margin:24px 0;box-shadow:0 10px 26px -16px rgba(196,65,28,.45)}
+details.pro-fold:hover{border-color:#C4411C}
+details.pro-fold[open]{background:#FFFDF7;border-color:rgba(196,65,28,.45)}
+details.pro-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:2px 0;list-style:none}
+details.pro-fold>summary::-webkit-details-marker{display:none}
+.pro-fold-head{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.pro-fold-title{font-size:17.5px;font-weight:800;color:#16150F;line-height:1.4}
+.pro-fold-sub{font-size:13.5px;font-weight:500;color:#5C5449;line-height:1.5}
+.pro-fold-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;background:#C4411C;color:#FFFDF8;font-size:14.5px;font-weight:800;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:transform .15s,background .15s}
+details.pro-fold>summary:hover .pro-fold-btn{background:#9F3213;transform:translateY(-1px)}
+.pro-fold-btn::after{content:"点击展开查看 ▾"}
+details.pro-fold[open] .pro-fold-btn{background:#16150F;box-shadow:none}
+details.pro-fold[open] .pro-fold-btn::after{content:"点击收起 ▴"}
+@media (max-width:640px){details.pro-fold{padding:15px 16px}.pro-fold-title{font-size:16px}.pro-fold-btn{width:100%;justify-content:center}}
+.trial-hint{margin:0 0 12px;font-size:13.5px;line-height:1.7}
+.trial-url{background:#F1EEE2;border:1px solid #E4E0D4;border-radius:8px;padding:12px 14px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
+.toc{background:#fff;border:1px solid #E4E0D4;border-radius:12px;padding:14px 17px;margin:22px 0 8px;font-size:13.5px;line-height:1.7}
+.toc b{display:block;font-size:12.5px;color:#5C574B;font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:4px 0}
+.toc a{text-decoration:none}
+.idx{list-style:none;padding:0;margin:22px 0}
+.idx li{border:1px solid #E4E0D4;border-radius:14px;background:#fff;padding:14px 16px;margin:10px 0}
+.idx a{display:block;text-decoration:none}
+.idx b{display:block;font-size:16px;color:#16150F;margin-bottom:2px}
+.idx span{display:block;font-size:13.5px;color:#5C584E;line-height:1.65}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding-top:24px;border-top:1px solid #EDE9DE}
+.cta a{display:inline-block;padding:10px 18px;border-radius:999px;font-size:14px;text-decoration:none;border:1px solid #16150F;color:#16150F;background:#fff;transition:background .18s,color .18s,border-color .18s}
+.cta a:hover{background:#F5F2E9}
+.cta a.solid{background:#16150F;color:#F6F2E6}
+.cta a.solid:hover{background:#1F4D2E;border-color:#1F4D2E}
+.auto-rel{margin:36px 0 0;padding:20px 22px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.auto-rel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.auto-rel-h b{font-family:var(--doc-sans);font-size:17px;color:#111110;letter-spacing:-.01em}
+.auto-rel-h span{font-size:12px;color:#7C776B}
+.auto-rel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+@media(max-width:640px){.auto-rel{padding:16px 14px}.auto-rel-list{grid-template-columns:1fr}}
+.auto-rel-list li{margin:0}
+.auto-rel-list a{display:flex;flex-direction:column;gap:3px;height:100%;padding:13px 15px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;text-decoration:none;color:#16150F;transition:border-color .18s,transform .18s,box-shadow .18s}
+.auto-rel-list a:hover{border-color:#1F4D2E;transform:translateY(-1px);box-shadow:0 8px 20px -14px rgba(22,21,15,.28)}
+.auto-rel-list .rel-tg{align-self:flex-start;font-size:10.5px;font-weight:700;color:#1F4D2E;background:#EBF3ED;border-radius:999px;padding:1px 8px;margin-bottom:2px}
+.auto-rel-list strong{font-size:14.5px;line-height:1.4;color:#16150F}
+.auto-rel-list small{font-size:12.5px;color:#5C584E;line-height:1.55}
+footer{border-top:1px solid #E4E0D4;padding:26px 22px 40px;text-align:center;font-size:12.5px;color:#7C776B;line-height:2}
+footer a{color:#5C584E}
+/* 回到顶部：教程正文长，往下翻一段才出现（2026-11-11 补齐，与主站同款交互） */
+.to-top{position:fixed;right:20px;bottom:24px;z-index:50;width:46px;height:46px;border-radius:50%;
+  border:1px solid #D8D3C4;background:#16150F;color:#FBFAF6;font-size:20px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;
+  transform:translateY(8px);transition:opacity .2s,transform .2s;box-shadow:0 10px 24px -12px rgba(22,21,15,.4)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:#1F4D2E}
+@media(max-width:560px){.to-top{right:16px;bottom:18px;width:44px;height:44px}}
+/* ===== 2026-11-19 图片与灯箱定稿 + 2026-11-29 清晰度/15px/1240px 同步 =====
+   电脑正文栏放宽到 1240px、表格恢复撑满宽度；竖图 300px、横图 600px、长图限高、超长图折叠、点图放大；
+   手机保留满幅图片与原卡片结构，仅同步清晰字体与微调字号。 */
+@media(min-width:641px){
+main{max-width:1240px;padding:34px 28px 60px}
+.table-wrap table,table{display:table;width:100%;border-collapse:collapse}
+figure{margin:22px auto;padding:0;width:600px;max-width:100%}
+figure.portrait{width:300px}
+figure.landscape{width:600px}
+figure .shot{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border-radius:10px;border:1px solid #EDE9DE;transition:box-shadow .18s ease}
+figure .shot:hover{box-shadow:0 6px 22px -12px rgba(22,21,15,.35)}
+figcaption{display:block;width:100%;margin:8px auto 0;font-size:13px;line-height:1.65;color:#7C776B;text-align:center}
+figcaption .lens{color:#1F4D2E;border-bottom:1px solid rgba(31,77,46,.3);cursor:zoom-in}
+figure.tall .shot{height:78vh;max-height:760px;object-fit:contain;object-position:top center;background:#fff}
+figure.tall::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+figure.huge .shot{display:none}
+figure.huge .huge-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;margin:0 auto;background:#F5F2E9;border:1px dashed #C8C2B3;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#4A473F}
+figure.huge .huge-note b{color:#16150F;font-weight:600}
+figure.huge .huge-note .open{background:#fff;border:1px solid #16150F;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+figure.huge figcaption{display:none}
+figure.huge.open .shot{display:block;height:78vh;max-height:760px;object-fit:contain;object-position:top center;margin-top:12px;cursor:zoom-in}
+figure.huge.open figcaption{display:block}
+figure.huge.open::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(16,15,10,.92);display:none;overflow:auto;padding:28px 16px 48px;text-align:center}
+.lb.show{display:block}
+.lb .lbbar{position:sticky;top:0;z-index:2;max-width:1400px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#F6F2E6;font-size:13px;background:rgba(16,15,10,.85);padding:8px 14px;border-radius:8px}
+.lb .lbbar .x{cursor:pointer;border:1px solid rgba(246,242,230,.5);border-radius:999px;padding:2px 12px}
+.lb img{display:block;max-width:none;width:auto;height:auto;margin:0 auto;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.5);cursor:zoom-out}
+.lb .cap{max-width:1200px;margin:14px auto 0;color:#D8D3C4;font-size:13px;line-height:1.7}
+}
+/* 手机：figure 只按满幅展示，图注/折叠条/灯箱一律不出现 */
+@media(max-width:640px){
+.next-card{flex-direction:column;align-items:stretch;gap:12px;padding:15px 16px}
+.next-card-btn{width:100%;padding:11px 16px}
+figure{margin:0;padding:0;width:auto}
+figure .shot{width:auto;max-width:100%;height:auto;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE;cursor:default}
+figcaption,.huge-note,figure.tall::after,figure.huge.open::after{display:none!important}
+figure.tall .shot,figure.huge.open .shot{height:auto;max-height:none;object-fit:fill}
+.lb{display:none!important}
+}
+
+.stb-topbar {
+  position: sticky; top: 0; z-index: 70;
+  width: 100%;
+  background: rgba(247, 242, 232, 0.86);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border-bottom: 1px solid rgba(23, 20, 16, 0.09);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: #171410;
+  line-height: 1.5;
+}
+.stb-topbar a { color: inherit; text-decoration: none; }
+.stb-in { max-width: 1200px; margin: 0 auto; padding: 9px 22px; display: flex; align-items: center; gap: 10px; box-sizing: border-box; }
+.stb-brand { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.stb-logo {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(145deg, #FFFDF8 0%, #F1DFC7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 5px 12px -7px rgba(179, 68, 31, 0.45);
+}
+.stb-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; color: #171410; }
+.stb-nav { display: flex; align-items: center; gap: 3px; margin-left: 8px; overflow-x: auto; scrollbar-width: none; }
+.stb-nav::-webkit-scrollbar { display: none; }
+.stb-nav a {
+  padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+  color: #5B5346; white-space: nowrap;
+  transition: background 0.16s, color 0.16s;
+}
+.stb-nav a:hover { background: rgba(179, 68, 31, 0.08); color: #B3441F; }
+.stb-nav a.on { background: rgba(179, 68, 31, 0.13); color: #9E3218; font-weight: 700; }
+.stb-nav a.stb-pools { color: #7A6F60; background: rgba(255, 253, 248, 0.46); border: 1px solid rgba(201, 161, 113, 0.24); }
+.stb-nav a.stb-pools.on { color: #9E3218; background: rgba(179, 68, 31, 0.10); border-color: rgba(179, 68, 31, 0.28); font-weight: 700; }
+.stb-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; flex: none; }
+.stb-topbar .stb-shop {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, #FFF8E9, #F7E5C9); border: 1px solid rgba(201, 161, 113, 0.74);
+  color: #9E3218; font-size: 12px; font-weight: 650; white-space: nowrap;
+  box-shadow: inset 0 1px rgba(255,255,255,0.8);
+  transition: background 0.16s, border-color 0.16s, transform 0.16s;
+}
+.stb-topbar .stb-shop:hover { border-color: #BA5938; background: #FFEFDA; color: #8E3417; transform: translateY(-1px); }
+.stb-rss {
+  display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: #5B5346;
+  background: rgba(255, 253, 248, 0.78); border: 1px solid rgba(23, 20, 16, 0.16);
+  white-space: nowrap; transition: background 0.16s, color 0.16s;
+}
+.stb-rss:hover { background: #fff; color: #B3441F; }
+.stb-start {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; color: #fff !important;
+  background: linear-gradient(135deg, #B84224, #9E3218); white-space: nowrap;
+  transition: filter 0.16s, transform 0.16s;
+}
+.stb-start:hover { filter: brightness(1.06); }
+.stb-start.on { background: linear-gradient(135deg, #9E3218, #7E2410); box-shadow: 0 0 0 3px rgba(179, 68, 31, 0.22); }
+@media (max-width: 720px) {
+  .stb-in { padding: 8px 14px; flex-wrap: wrap; gap: 6px 8px; }
+  .stb-nav { order: 3; width: 100%; margin-left: 0; padding-top: 5px; border-top: 1px solid rgba(23, 20, 16, 0.09); }
+  .stb-rss { display: none; }
+  .stb-topbar .stb-shop { padding: 5px 10px; gap: 4px; }
+}
+@media (max-width: 380px) {
+  .stb-actions { gap: 5px; }
+  .stb-topbar .stb-shop { padding: 5px 8px; font-size: 11.5px; }
+}
+@media (max-width: 340px) {
+  .stb-shop svg { display: none; }
+}
+
+.rails-wrap{display:flex;flex-direction:column;gap:16px;margin:28px 0 0}
+.rail-box{padding:16px 18px 14px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.rail-box.paid{background:linear-gradient(135deg,#FDF8F0,#F6EBDD);border-color:rgba(179,68,31,.24)}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 11px}
+.rail-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rail-title b{font-family:Georgia,"Songti SC",serif;font-size:16.5px;color:#16150F}
+.rail-cnt{font-size:11.5px;color:#7C776B}
+.rail-ctrl{display:flex;align-items:center;gap:6px}
+.rail-btn{width:28px;height:28px;border-radius:999px;border:1px solid rgba(23,20,16,.16);background:#FFFDF8;color:#16150F;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.rail-btn:hover{border-color:#B3441F;color:#B3441F;background:#fff}
+.rail-all{font-size:12.5px;font-weight:700;color:#1F4D2E;text-decoration:none;margin-left:4px;white-space:nowrap}
+.rail-box.paid .rail-all{color:#B3441F}
+.rail-all:hover{text-decoration:underline}
+
+.rail-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:rgba(23,20,16,.18) transparent}
+.rail-track::-webkit-scrollbar{height:5px}
+.rail-track::-webkit-scrollbar-thumb{background:rgba(23,20,16,.18);border-radius:999px}
+.rail-track::-webkit-scrollbar-track{background:transparent}
+
+.rcard{flex:0 0 226px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:13px 14px;border-radius:12px;background:#FFFDF9;border:1px solid rgba(23,20,16,.10);text-decoration:none;color:#16150F;transition:border-color .16s,transform .16s,box-shadow .16s}
+.rcard:hover{border-color:#1F4D2E;transform:translateY(-2px);box-shadow:0 8px 18px -14px rgba(22,21,15,.35);color:#16150F;text-decoration:none}
+.rail-box.paid .rcard{border-color:rgba(179,68,31,.15)}
+.rail-box.paid .rcard:hover{border-color:#B3441F;box-shadow:0 8px 18px -14px rgba(179,68,31,.42)}
+
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rc-tag{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:999px;color:#1F4D2E;background:#EBF3ED;white-space:nowrap}
+.rail-box.paid .rc-tag{color:#7C5329;background:rgba(201,161,113,.22)}
+.rc-pin{font-size:10.5px;font-weight:700;color:#B3441F}
+.rc-price{font-family:Georgia,serif;font-size:12.5px;font-weight:700;color:#B3441F;background:rgba(179,68,31,.10);border:1px solid rgba(179,68,31,.20);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.rcard strong{font-size:14.5px;line-height:1.35;color:#16150F;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.rcard small{font-size:12.2px;line-height:1.5;color:#5C584E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.rc-go{margin-top:auto;padding-top:2px;font-size:12px;font-weight:700;color:#1F4D2E}
+.rail-box.paid .rc-go{color:#B3441F}
+
+.rcard.more-end{flex:0 0 156px;justify-content:center;align-items:center;text-align:center;background:rgba(255,253,248,.65);border-style:dashed;color:#5C584E}
+.rcard.more-end strong{font-size:13.5px}
+
+.site-strip{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.site-strip-lbl{font-size:12px;font-weight:700;color:#7C776B}
+.site-strip-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.site-strip-links a{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:#16150F;text-decoration:none;padding:5px 11px;border-radius:999px;background:#F6F3EA;border:1px solid rgba(23,20,16,.10);transition:all .15s}
+.site-strip-links a:hover{border-color:#B3441F;color:#B3441F;background:#FFFDF8;text-decoration:none}
+.site-strip-links a.hot{background:#B3441F;color:#fff;border-color:#B3441F}
+.site-strip-links a.hot:hover{background:#8E3417;color:#fff}
+
+.contact-tail{margin:24px 0 0;padding-top:16px;border-top:1px dashed #DFDACE}
+.contact-tail h3{margin-top:0}
+
+@media(max-width:640px){
+  .rail-box{padding:14px 12px 12px}
+  .rail-btn{display:none}
+  .rcard{flex:0 0 210px}
+}
+.deal-guide-card{margin:16px 0 0;padding:15px 18px;border-radius:14px;background:linear-gradient(135deg,#F2F7F3,#E8F1EB);border:1px solid rgba(31,77,46,.22)}
+.dg-head{font-size:14.5px;font-weight:700;color:#163822;margin:0 0 6px}
+.dg-desc{font-size:13px;line-height:1.6;color:#3E5445;margin:0 0 11px}
+.dg-actions{display:flex;flex-wrap:wrap;gap:8px}
+.dg-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;background:#1F4D2E;color:#fff;border:1px solid #1F4D2E;transition:background .15s}
+.dg-btn:hover{background:#153820;color:#fff;text-decoration:none}
+.dg-pool{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;text-decoration:none;background:#fff;color:#1F4D2E;border:1px solid rgba(31,77,46,.32);transition:all .15s}
+.dg-pool:hover{border-color:#1F4D2E;background:#F6FBF7;color:#153820;text-decoration:none}
+
+html, body { overflow-x: clip; }
+body { background: #F7F2E8 !important; color: #171410; }
+.doc-shell {
+  max-width: none; margin: 0 auto; padding: 26px 24px 0;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,930px) minmax(224px,1fr); gap: 0; align-items: start;
+}
+main.doc-main {
+  grid-column: 2;
+  margin: 0 !important; max-width: none !important; width: 100%; min-width: 0;
+  background: rgba(255,253,248,.88); border: 1px solid rgba(255,255,255,.90); border-radius: 20px;
+  padding: 26px 34px 44px !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.96) inset, 0 3px 8px rgba(60,38,20,.05), 0 24px 46px -30px rgba(60,38,20,.38);
+}
+main.doc-main pre, main.doc-main .table-wrap, main.doc-main table { max-width: 100%; }
+main.doc-main pre { overflow-x: auto; }
+main.doc-main img { max-width: 100%; height: auto; }
+.diy-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; margin: 18px 0 24px; }
+.diy-col {
+  min-width: 0; background: #FFFDF8; border: 1px solid #E4E0D4; border-radius: 14px;
+  padding: 18px 18px 14px; box-shadow: 0 2px 10px -8px rgba(60, 38, 20, .22);
+}
+.diy-col-b { background: #FFFDF6; border-color: #E2CEB5; }
+.diy-col-badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; margin-bottom: 4px;
+  background: #FDE0CF; color: #9E3218; font-size: 11.5px; font-weight: 700; line-height: 1.5;
+}
+.diy-col h3 { margin: 4px 0 8px; }
+.diy-col h4 { margin: 16px 0 6px; line-height: 1.5; }
+.diy-col blockquote, .diy-col p { margin: 8px 0; }
+.diy-col blockquote p { margin: 0; }
+.diy-col pre { margin: 10px 0; white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+.diy-col figure, .diy-col figure.portrait { width: 100%; max-width: 280px; margin: 12px auto; }
+.crumb { margin: 0 0 14px; font-size: 12.5px; color: #8D8476; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.crumb a { color: #5B5346; text-decoration: none; font-weight: 600; }
+.crumb a:hover { color: #9E3218; }
+.doc-hub-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap;
+  margin: 0 0 16px; padding: 9px 13px; border-radius: 12px;
+  background: rgba(247,242,232,.62);
+  border: 1px solid rgba(23,20,16,.09);
+}
+.doc-hub-kicker { display: inline-block; font-size: 11px; font-weight: 650; color: #9E3218; letter-spacing: .03em; margin-bottom: 1px; }
+.doc-hub-info p { margin: 0; font-size: 12px; color: #5B5346; line-height: 1.45; }
+.doc-hub-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: none; }
+.doc-hub-primary, .doc-hub-home {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; text-decoration: none !important; white-space: nowrap; transition: all .18s;
+}
+.doc-hub-primary {
+  background: rgba(179,68,31,.09); color: #9E3218 !important; border: 1px solid rgba(179,68,31,.20);
+}
+.doc-hub-primary:hover { background: #9E3218; color: #fff !important; border-color: #9E3218; }
+.doc-hub-home { background: rgba(255,253,248,.86); color: #3F3930 !important; border: 1px solid rgba(23,20,16,.13); }
+.doc-hub-home:hover { border-color: #9E3218; color: #9E3218 !important; }
+
+.doc-side {
+  grid-column: 3; justify-self: start; width: 200px; margin-left: 24px;
+  position: sticky; top: 76px; min-width: 0; opacity: .72; transition: opacity .2s ease;
+}
+.doc-side:hover, .doc-side:focus-within { opacity: 1; }
+.doc-side-panel {
+  overflow: hidden; padding: 11px 12px; border-radius: 12px;
+  background: rgba(255,253,248,.34); border: 1px solid rgba(23,20,16,.065);
+  box-shadow: none;
+}
+.doc-side h2 {
+  border: 0 !important; padding: 0 !important; margin: 0 0 6px !important;
+  font: 600 11px/1.4 system-ui, sans-serif !important;
+  color: #9A9184 !important; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.doc-side h2 span { font: 500 10.5px/1.4 system-ui, sans-serif; color: #9A9184; background: none; padding: 0; }
+.doc-sib-list { display: flex; flex-direction: column; gap: 1px; width: 100%; min-width: 0; margin: 0; }
+.doc-sib-item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  width: 100%; min-width: 0; overflow: hidden; box-sizing: border-box;
+  padding: 4px 5px; border-radius: 6px; text-decoration: none !important; color: #5B5346 !important;
+  background: transparent; border: 0; font-size: 11.5px; transition: background .16s, color .16s;
+}
+.doc-sib-item:hover { background: rgba(179,68,31,.05); color: #9E3218 !important; }
+.doc-sib-item b {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11.5px; font-weight: 500; line-height: 1.35;
+}
+.doc-sib-item em { font-style: normal; flex: none; font-size: 10.5px; font-weight: 500; color: #9A9184; background: none; padding: 0; white-space: nowrap; }
+.doc-side-more {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 5px;
+  font-size: 11.5px; font-weight: 600; color: #A64829 !important; text-decoration: none !important;
+}
+.doc-side-more:hover { text-decoration: underline !important; }
+.doc-side-divider { margin: 8px 0; border-top: 1px solid rgba(23,20,16,.07); }
+.doc-side-actions { display: grid; gap: 5px; }
+.doc-side-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%;
+  padding: 5px 8px; border-radius: 8px; text-decoration: none !important; font-size: 11.5px; font-weight: 550;
+  background: rgba(255,253,248,.50); border: 1px solid rgba(23,20,16,.09); color: #5B5346 !important;
+  transition: border-color .16s, color .16s, background .16s;
+}
+.doc-side-btn:hover { border-color: rgba(179,68,31,.35); color: #9E3218 !important; background: #FFFDF8; }
+.doc-side-links {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px;
+  margin-top: 7px; font-size: 11px; color: #9A9184;
+}
+.doc-side-links a { color: #6E6557 !important; text-decoration: none !important; font-weight: 500; }
+.doc-side-links a:hover { color: #9E3218 !important; }
+@media (min-width:1600px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) minmax(0,1060px) minmax(244px,1fr); }
+  .doc-side { width: 208px; margin-left: 36px; }
+}
+@media (max-width:1320px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) 200px; gap: 24px; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 2; width: 100%; margin-left: 0; }
+}
+@media (max-width:1080px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 20px 16px 0; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 1; width: auto; margin-left: 0; position: static; opacity: 1; }
+}
+@media (max-width: 860px) {
+  .diy-split { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width:640px) {
+  .doc-shell { padding: 14px 12px 0; }
+  main.doc-main { padding: 18px 15px 30px !important; border-radius: 16px; }
+  .doc-hub-bar { padding: 9px 12px; }
+  .doc-hub-actions { width: 100%; }
+  .doc-hub-primary, .doc-hub-home { flex: 1 1 auto; justify-content: center; }
+  .diy-col figure, .diy-col figure.portrait { max-width: none; margin: 0; }
+}
+.rail-title b,.hp-entry h3,.mp-entry h3{font-family:var(--doc-sans)!important}
+/* ---- 独立页面补充样式 ---- */
+body{margin:0;background:#f7f6f2}
+.site-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:900px;margin:0 auto;padding:16px 20px 0}
+.site-brand{font-weight:700;color:#145E35;text-decoration:none;font-size:15px}
+.site-nav{display:flex;gap:14px;flex-wrap:wrap}
+.site-nav a{font-size:13px;color:#5C584E;text-decoration:none}
+.site-nav a:hover{color:#C4411C}
+.doc-shell{display:block;max-width:900px;margin:0 auto;padding:20px 20px 60px}
+main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;padding:34px 40px 40px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+main.doc-main .crumb{font-size:12px;color:#6B6559}
+main.doc-main .next-card,main.doc-main .doc-hub-bar,main.doc-main .doc-tip{display:none}
+.site-foot{max-width:900px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:#7C776B;line-height:1.8}
+@media(max-width:700px){main.doc-main{padding:20px 16px 26px}}
+
+</style>
+</head>
+<body>
+<header class="site-top">
+  <a class="site-brand" href="../index.html">Gemini 学生认证与谷歌专区指南</a>
+  <nav class="site-nav">
+    <a href="../google/">谷歌专区目录</a>
+    <a href="../index.html">学生认证主攻略</a>
+    <a href="../gemini-student-unlock/">优惠不可用解锁</a>
+  </nav>
+</header>
+<div class="doc-shell">
+<main class="doc-main">
+<h1>谷歌新号防风控与 Antigravity（反重力）登录避坑、排错及申诉指南</h1>
+<nav class="toc"><b>本页目录</b><ol><li><a href="#h1">一、拿到新号先准备什么：节点、手机和电脑的顺序</a></li><li><a href="#h2">二、安全接管节奏：统一稳登满 7 天再动安全信息</a></li><li><a href="#h3">三、登录反重力最常卡的「身份验证 / 扫码」怎么一次过</a></li><li><a href="#h4">四、常见 5 类报错对号入座</a></li><li><a href="#h5">五、提示服务封禁（disabled）或账号风控了，怎么申诉？</a></li></ol></nav>
+<hr>
+<p>不管是刚自己新注册的谷歌号，还是刚入手的成品 Pro 号，准备走学生认证或登 Antigravity（反重力），很多人其实不是卡在工具不会用，而是<strong>上号顺序乱了、节点和代理模式没开对，或者碰到弹窗验证直接硬扫，结果把号送进了风控</strong>。</p>
+<p>这篇不展开几十个冷门后台入口，只按一个人拿到号之后「<strong>先备环境 → 稳住账号 → 过扫码验证 → 排常见报错 → 撞封禁怎么申诉</strong>」的真实顺序捋一遍，照着走能省掉绝大多数折腾。</p>
+<div class="callout"><p><svg class="em" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.5V11m0-6v.1"/></svg><strong>【一分钟先看清顺序】</strong></p>
+<ol>
+<li><strong>先备环境与手机</strong>：电脑代理开好 <strong>TUN（虚拟网卡）＋ 全局模式</strong>，节点固定美/日/新/台；<strong>先在手机装好 Google App 并登录同一个号</strong>，再在电脑 Chrome 正常窗口登录；</li>
+<li><strong>统一稳登满 7 天再接管</strong>：不管自注册号还是成品号，前 7 天<strong>只正常登录使用、不改任何安全项</strong>（不动密码、不换 2FA、不急着踢旧设备），稳登满 7 天后再按顺序一次接管成自己的；</li>
+<li><strong>弹扫码验证别直接跳网页，新号可能要连验两遍</strong>：点完「开始验证」看到二维码，<strong>优先用已经登录同号的手机 Google App 直接扫码</strong>，避开网页提示「设备认证过多」的坑；近期不少新号第一次验证完切回客户端仍会显示未登录，按提示再点一次登录走完第二遍验证即可，不是封号；</li>
+<li><strong>遇报错先看症状，被封先申诉</strong>：地区不支持、无额度（<code>#3501</code>）、<code>Retry</code> 多数能对号排查；真提示服务被封禁（<code>disabled</code>），首次被封还有一次去官方表单申诉复活的机会。</li>
+<li><strong>切忌反代谷歌 / 反重力</strong>：<strong>强烈不建议</strong> 把谷歌账号或 Antigravity 挂进任何第三方反代或本地网关转发，谷歌对此风控极严、<strong>非常容易封号</strong>，日常请只用官方桌面端或官方网页版。</li>
+</ol>
+</div>
+<hr>
+<h2 id="h1">一、拿到新号先准备什么：节点、手机和电脑的顺序</h2>
+<p>上号前先把三件事排对顺序，后面很多风控弹窗压根不会出来。</p>
+<h3>1. 节点和电脑代理模式先调好</h3>
+<ul>
+<li><strong>固定一条干净海外节点</strong>：优先选美国（US）、日本（JP）、新加坡（SG）或台湾（TW）。<strong>Antigravity（反重力）官方今日（2026-12-03）已发文支持香港地区登录</strong>，单纯登反重力不必特意避开香港；但如果同时要打开网页版 Gemini，选美/日/新/台节点更省事。登录和养号期间<strong>不要在多个国家之间来回切换</strong>。</li>
+<li><strong>电脑代理必须打开「TUN（虚拟网卡）＋ 全局模式」</strong>：Antigravity 底层的语言服务进程经常不走普通系统代理；如果只开了系统代理或规则分流，极易出现浏览器显示登录成功但客户端卡死、或者发消息一直报错 <code>Retry</code>。动手前顺手确认这两个开关都已打开。</li>
+</ul>
+<figure class="landscape"><img class="shot" width="1024" height="544" loading="lazy" decoding="async" src="../img/ag-guide-09-tun-global.webp" alt="代理软件开启虚拟网卡模式 TUN 与全局代理模式"><figcaption>代理软件开启虚拟网卡模式 TUN 与全局代理模式 <span class="lens">· 点图放大</span></figcaption></figure>
+<h3>2. 先在手机装好 Google App 登录同号（非常关键）</h3>
+<p>拿到账号后，建议<strong>先用自己的手机下载并打开官方 Google App</strong>（安卓手机需要先在系统设置里开启 Google 基础服务并挂好代理），把这一个账号登录上去并保持在线，不要退出。</p>
+<figure class="portrait"><img class="shot" width="465" height="1024" loading="lazy" decoding="async" src="../img/ag-guide-02-mobile-google-app.webp" alt="手机端 Google App 登录界面示意"><figcaption>手机端 Google App 登录界面示意 <span class="lens">· 点图放大</span></figcaption></figure>
+<p>这一步有一举两得的作用：</p>
+<ul>
+<li><strong>防改安全项时卡在原号主手机</strong>：Google 对敏感操作经常弹出「在手机上点击确认」；如果自己手机没提前挂着这个号，确认弹窗就会发到原号主的设备上；</li>
+<li><strong>为下一步过反重力扫码提前铺路</strong>：等会儿登反重力触发扫码验证时，手机里已经有同号在线的 Google App，可以直接拿来扫。</li>
+</ul>
+<h3>3. 电脑端用正常浏览器登录，别用无痕窗口</h3>
+<p>打开电脑上的 Chrome（建议单独建一个正常的浏览器个人资料，<strong>不要用无痕/隐私窗口</strong>，无痕窗口一关 Cookie 就清空，对 Google 来说每次都是陌生设备），访问 <a href="https://accounts.google.com/" target="_blank" rel="noopener">accounts.google.com</a> 登录账号。</p>
+<p>如果遇到 <strong>2FA 两步验证</strong>，把发货给的 16 位或 32 位密钥贴进任意 2FA 工具（纯本地不上传，备选 <code>2fa.cn</code> 或 <code>2fa.run</code>）算出 6 位动态数字填进去；如果提示确认辅助邮箱，选「确认您的辅助邮箱地址」直接输入完整邮箱（不要点发验证码到辅邮）。更细的发货格式拆解，可以对照 <a href="../google-login-guide/">谷歌账号登录与 7 天养号详解</a>。</p>
+<hr>
+<h2 id="h2">二、安全接管节奏：统一稳登满 7 天再动安全信息</h2>
+<p>很多人刚拿到号，总想着第 1 天就赶紧把密码、2FA、辅助邮箱、旧设备全改掉才踏实。实际操作下来，<strong>这恰恰是最容易把号改废的一步</strong>——按照 Google 的风控机制，只要账号登上一台新手机或新电脑，系统就会自动进入大约 <strong>7 天的新设备安全保护期</strong>。这期间哪怕你是号主本人，一改密码、踢设备或换 2FA，也很容易当场弹窗「无法验证您的身份」，甚至直接锁号。</p>
+<p>为了避免前面刚把环境配顺、一改设置就撞进风控，<strong>所有新设备都建议统一按「先稳登满 7 天，再按顺序接管」走</strong>：</p>
+<h3>1. 前 7 天怎么用最稳（只登不改）</h3>
+<ol>
+<li><strong>保持设备在线不退出</strong>：手机上的 Google App 和电脑上的 Chrome 正常配置文件（非无痕模式）、Antigravity 客户端保持稳定登录状态满 <strong>7 天</strong>，不要反复退出重登或清缓存；</li>
+<li><strong>模拟正常日活</strong>：这 7 天里每天正常收发一两封邮件、打开 Gemini 网页或反重力客户端日常问几句，固定同一条海外节点；</li>
+<li><strong>这 7 天内不要碰的事</strong>：不改登录密码、不换 2FA 密钥、不改辅助邮箱、不急着点「退出所有其他设备」。</li>
+</ol>
+<h3>2. 稳登满 7 天后，按这 5 步顺序一次接管</h3>
+<p>确认同一台手机和电脑稳定登录满一周、没有异常弹窗后，进入 Google 账号的「安全性与登录（Security and sign-in）」，按下面顺序依次改完（每改完一项看一眼生效状态，别一分钟内猛点全部）：</p>
+<ol>
+<li><strong>更换辅助邮箱并绑定手机号</strong>：把 <strong>辅助邮箱（Recovery email）</strong> 换成你自己能长期收信的邮箱，并按需绑定 <strong>手机号（Recovery phone）</strong>；</li>
+</ol>
+<figure class="landscape"><img class="shot" width="1024" height="629" loading="lazy" decoding="async" src="../img/ag-guide-03-recovery-items.webp" alt="安全性页面修改 Recovery phone 与 Recovery email"><figcaption>安全性页面修改 Recovery phone 与 Recovery email <span class="lens">· 点图放大</span></figcaption></figure>
+<ol start="2">
+<li><strong>给当前电脑建一个通行密钥（Passkey）</strong>：在「通行密钥与安全密钥（Passkeys and security keys）」里为自己常用电脑新建一个 Passkey，留一条免密验证的保底入口；</li>
+</ol>
+<figure class="landscape"><img class="shot" width="1024" height="619" loading="lazy" decoding="async" src="../img/ag-guide-04-passkeys.webp" alt="安全性页面设置电脑 Passkey 通行密钥"><figcaption>安全性页面设置电脑 Passkey 通行密钥 <span class="lens">· 点图放大</span></figcaption></figure>
+<p>3. <strong>清理陌生旧设备与旧 Passkey</strong>：进入「您的设备 → 管理所有设备（Manage all devices）」把不是自己的设备逐个 <code>Sign out</code>；再到通行密钥列表里把原号主旧设备留下的密钥（比如旧手机自动创建的 Android Passkey）移除，<strong>注意保留自己刚建好的本机通行密钥</strong>；
+4. <strong>更换 2FA 并重置备用码</strong>：把原有的两步验证器换成你自己的（如 Google Authenticator 或 2FAS），并<strong>重新生成保存 10 组新的备用验证码</strong>（让旧备用码全部作废）。<strong>改完务必回头核对两处开关</strong>：顶部 <code>2-Step Verification</code> 必须显示绿色 <code>On</code>，下面 <code>Authenticator</code> 状态显示 <code>Added</code>（且下方待添加列表里没有卡住的未完成项），避免删旧验证器时误关总开关导致下次登不进；</p>
+<figure class="landscape"><img class="shot" width="1024" height="750" loading="lazy" decoding="async" src="../img/ag-guide-06-2fa-on.webp" alt="核对两步验证顶部为绿色 On 且 Authenticator 显示 Added"><figcaption>核对两步验证顶部为绿色 On 且 Authenticator 显示 Added <span class="lens">· 点图放大</span></figcaption></figure>
+<blockquote>
+<p>💡 <strong>改完 2FA 的常见波动</strong>：修改 2FA 属于高敏操作，改完之后如果再走浏览器重新授权登录，Google 通常会触发约 <strong>7 天的正常短期风控</strong>（验证页暂时不给 2FA 选项，属于正常现象，不是封号）。所以改 2FA 前，建议先让反重力客户端保持已登录在线状态。</p>
+</blockquote>
+<ol start="5">
+<li><strong>最后修改登录密码并检查邮件转发</strong>：前面四步全部确认无误后，最后再修改账号登录密码；顺便去 Gmail 网页版右上角「设置 → 查看所有设置 → 转发和 POP/IMAP」看一眼，确认没有陌生邮箱的自动转发规则，整套接管就完成了。</li>
+</ol>
+<hr>
+<h2 id="h3">三、登录反重力最常卡的「身份验证 / 扫码」怎么一次过</h2>
+<p>账号登进反重力客户端后，很多新号或新环境在<strong>刚进对话框发第一条消息</strong> 时，会弹出一条错误提示，让你点击左下/右侧按钮做二次验证（<code>Complete verification</code>）。</p>
+<figure class="landscape"><img class="shot" width="1024" height="462" loading="lazy" decoding="async" src="../img/ag-guide-07-verify-prompt.webp" alt="发消息弹出 Error Verification Required 与 Complete verification 按钮"><figcaption>发消息弹出 Error Verification Required 与 Complete verification 按钮 <span class="lens">· 点图放大</span></figcaption></figure>
+<p>点击 <strong>开始验证（Complete verification）</strong> 后，浏览器会跳出一个验证二维码。<strong>看到二维码先停一下，别急着随便拿扫码工具去扫。</strong></p>
+<figure class="landscape"><img class="shot" width="1024" height="465" loading="lazy" decoding="async" src="../img/ag-guide-08-verify-qrcode.webp" alt="浏览器弹出扫描二维码验证页面"><figcaption>浏览器弹出扫描二维码验证页面 <span class="lens">· 点图放大</span></figcaption></figure>
+<h3>提前避坑：为什么直接用网页扫码很容易报「设备认证过多」？</h3>
+<p>实测中很常见的一个坑是：直接拿微信或手机普通扫码功能去扫电脑屏幕上的二维码，跳转手机网页验证时，经常直接弹出「设备认证过多」或者卡死报错，白白浪费掉验证机会。</p>
+<p>动手扫码前，先核对两件前提：</p>
+<ol>
+<li>电脑代理确认开了 <strong>TUN（虚拟网卡）＋ 全局模式</strong>；</li>
+<li>手机和电脑尽量连接<strong>同一个代理节点</strong>（比如两边同连一条美国或日本节点）。</li>
+</ol>
+<h3>按实测成功率排序的 5 种过验证方法</h3>
+<ol>
+<li><strong>首选方法（亲测顺滑）：直接用手机 Google App 扫码</strong>
+既然第一步已经在手机下载并登录好了 <strong>Google App</strong>，遇到这个二维码时，<strong>直接打开手机上的 Google App 扫码</strong>（利用内置扫码或跳转机制走官方 App 通道）。按新号实测经验，这样可以绕开手机网页端「设备认证过多」的拦截，直接完成验证放行，不用再折腾网页短信。</li>
+</ol>
+<figure class="landscape"><img class="shot" width="1024" height="593" loading="lazy" decoding="async" src="../img/ag-guide-10-verify-success.webp" alt="浏览器提示身份验证成功并列出已授权的 Antigravity"><figcaption>浏览器提示身份验证成功并列出已授权的 Antigravity <span class="lens">· 点图放大</span></figcaption></figure>
+<ol start="2">
+<li><strong>备选 A（近期实测有效）：手机 Chrome 浏览器 ＋ 同号同节点</strong>
+如果手机 Google App 扫码提示要继续发短信，或者手头没装 Google App，可以改用手机上的 <strong>Chrome 浏览器</strong> 登录与电脑<strong>同一个 Google 账号</strong>，保持手机和电脑连<strong>同一个代理节点</strong> 后扫码，不少环境也能直接通过且不弹短信。</li>
+<li><strong>备选 B（仅限 iPhone / iPad）：原生相机扫二维码跳转 YouTube App</strong>
+苹果设备如果在 App Store 装了官方 <strong>YouTube App</strong> 并提前登录了同一个 Google 账号，开好代理后直接用 <strong>iPhone 系统自带相机</strong> 对准电脑二维码扫描（不要用第三方扫码），点弹窗拉起 YouTube App，往往能免短信直接完成安全确认。</li>
+<li><strong>兜底做法（确实弹出要求发验证短信时）</strong>：
+遇到必须由手机号主动往外发一条验证短信的情况，按这三步检查：<ul>
+<li>确认你的 <code>+86</code> 手机号找运营商（移动/联通/电信）开通了「国际及港澳台长途/短信功能」（很多手机卡默认关着，发不出去不是号的问题）；</li>
+<li>手机和电脑同时挂<strong>纯净香港或台湾节点</strong>，让跳出来的短信目标号码落成 <code>+852</code>（或 <code>00852</code>）香港长号，国内运营商通常能送到；</li>
+<li>跳转到手机自带短信编辑界面后，<strong>仔细看收件号码前面有没有多出两个斜杠 <code>//</code>，把多余的 <code>//</code> 删掉再发</strong>，短信正文保持原样不动。</li>
+</ul>
+</li>
+<li><strong>应急备选（强制扫码降级收短信插件）：Google QR SMS Helper</strong>
+如果前面几种扫码方式和发国际短信都卡住了，还可以尝试开源浏览器扩展 <a href="https://github.com/havenicec/google-qr-sms-helper" target="_blank" rel="noopener"><strong>Google QR SMS Helper</strong></a>（支持 Chrome / Edge / Brave），把强制扫码页降级回「输入手机号接收 6 位短信验证码」：<ul>
+<li><strong>安装扩展</strong>：在 GitHub Releases 页面下载扩展压缩包并解压 → 浏览器打开 <code>chrome://extensions/</code> → 打开右上角「开发者模式」→ 点「加载已解压的扩展程序」选中解压目录；</li>
+<li><strong>必须从 Google Cloud Console 触发</strong>：不要直接在 Antigravity 跳转出来的二维码页面点降级（容易被多层重定向拦回）；先在浏览器打开 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener"><strong>console.cloud.google.com</strong></a> 登录需要验证的账号 → 点击右上角 <code>&gt;_</code> 终端图标激活 Cloud Shell → 弹出提示后点蓝色 <strong>Verify</strong>；</li>
+<li><strong>一键降级收码</strong>：等二维码页加载出来后，点击右下角扩展悬浮窗的 <strong>「一键降级到短信选择框」</strong>（会自动切换为 iPad Mini 环境），页面跳转后选「短信（SMS）」填入没用过的手机号接收 <code>G-xxxxxx</code> 6 位验证码即可。</li>
+</ul>
+<blockquote>
+<p><strong>局限提醒</strong>：近期 Google 收紧风控后，这条路子稳定性不如前面几种扫码（部分账号可能依然走不通，或隔天重登时再次要求验证），仅建议前面方法实在过不去时拿来应急。</p>
+</blockquote>
+</li>
+</ol>
+<blockquote>
+<p><strong>几条已经基本失效的旧路子，省得白折腾</strong>：社区近期实测「两个不同 Google 账号互扫」失败率非常高，而在线接码平台 <strong>Hero SMS</strong> 已取消主动发短信能力（只收不发无法应对扫码发信），不必在这些路子上反复耗时间。</p>
+</blockquote>
+<p>验证成功后，浏览器会显示「身份验证已成功完成」，把网页关掉回到 Antigravity 客户端，重新发消息就能正常对话。</p>
+<h3>近期新变化：验证完一遍客户端还是显示「未登录」怎么办？（需连续验证两次 / 循环登录排查）</h3>
+<p>近期不少新号登录 Antigravity 时会遇到一个新现象：<strong>以前扫一次码或过一次验证就直接登进去了，但现在第一遍在浏览器看到验证成功，切回桌面客户端却依然显示未登录，或者再次要求重新验证。</strong> 结合近期实测与 Google 开发者社区（<code>discuss.ai.google.dev</code>）反馈，按下面顺序处理即可：</p>
+<ol>
+<li><strong>先走完第二遍验证（最常见，不是封号）</strong>
+近期 Google 对新号和首次授权设备收紧了二次校验：第一遍往往只是放行了账号安全确认，客户端尚未拿到最终会话。看到客户端仍显示未登录时，<strong>不要慌也不要急着清号或切国家节点</strong>，直接再点一次登录、按原路径完整走完第二遍验证，大多数新号走完第二遍就能正常进界面。</li>
+<li><strong>如果连验两遍仍反复退回未登录（按下面 4 步破除登录死循环）</strong><ul>
+<li><strong>① 默认浏览器只保留这 1 个 Google 账号（最高频原因）</strong>：如果系统默认浏览器同时登录了多个 Google 账号，点击验证回调时很容易串到另一个账号，导致客户端校验不匹配并静默退回未登录。把浏览器里其他无关 Google 账号全部退出（或临时将 Chrome 设为默认浏览器、只保留当前目标账号在线）后再重登。</li>
+<li><strong>② 核对代理已开「TUN ＋ 全局」，避免本地回调断流</strong>：浏览器走代理、但桌面客户端的本地回环端口（<code>127.0.0.1</code>）或后台服务走了直连时，Google 检测到浏览器与客户端 IP/地区不一致会直接作废这次登录态。务必确认代理开启了 <strong>TUN（虚拟网卡）＋ 全局模式</strong>。</li>
+<li><strong>③ 撤销旧授权、等 3～5 分钟再重连</strong>：打开 <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener"><strong>第三方应用授权管理（myaccount.google.com/connections）</strong></a> 找到 <strong>Antigravity</strong> 点击撤销授权（Remove Access）→ 彻底关闭 Antigravity 客户端并等待 <strong>3～5 分钟</strong> 让后端标记刷新 → 重新打开客户端重新走登录流程。</li>
+<li><strong>④ 官方社区兜底做法：借 Gemini CLI 先打通一次登录态</strong>：如果桌面端仍然卡在授权回调死循环，可以在电脑终端用 <strong>Google Gemini CLI</strong> 登录<strong>同一个 Google 账号</strong>，按终端提示完成验证并随便发一句测试对话；等 CLI 正常返回回复后，彻底重启 Antigravity 桌面客户端再点登录，通常可以直接同步到已生效的账号会话。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="h4">四、常见 5 类报错对号入座</h2>
+<p>跑起来之后如果还是遇到拦路报错，先别急着判封号，对照下面这张表按症状查一遍。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th align="left">报错现象</th>
+<th align="left">背后常见原因</th>
+<th align="left">怎么处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left" data-label="报错现象">浏览器显示验证成功，但客户端仍显示未登录 / 要再验一次</td>
+<td align="left" data-label="背后常见原因">近期新号常见需连续验证两遍；或浏览器多账号串号 / 代理未开 TUN 导致本地回调失败</td>
+<td align="left" data-label="怎么处理">先按提示完整走完第二遍验证；若仍死循环，退掉浏览器其他 Google 号、确认 TUN+全局或撤销旧授权重连（见第三节）</td>
+</tr>
+<tr>
+<td align="left" data-label="报错现象">网页显示认证成功，客户端却报 <code>ineligible</code> 或 <code>Further action is required</code></td>
+<td align="left" data-label="背后常见原因">账号底层归属地区在不支持区域</td>
+<td align="left" data-label="怎么处理">先核查并申请修改 Google 账号地区（优先试日区），详见下方第 1 条</td>
+</tr>
+<tr>
+<td align="left" data-label="报错现象">网页是 Pro，反重力里却是 Free / 没额度 / 高阶模型全灰</td>
+<td align="left" data-label="背后常见原因">未做 18+ 年龄验证，或属于受限版渠道 / 被清算</td>
+<td align="left" data-label="怎么处理">看 <code>Settings → Plan</code>，补做年龄验证并区分 Pro 渠道版本，详见下方第 2 条</td>
+</tr>
+<tr>
+<td align="left" data-label="报错现象">报错没有许可证（末尾 <code>#3501</code>）/ <code>loadCodeAssist</code> 超时 / <code>No models</code></td>
+<td align="left" data-label="背后常见原因">Free 号无额度、账号在国区或节点断流</td>
+<td align="left" data-label="怎么处理">点 <code>View Usage</code> 查配额；直接 <code>No models</code> 可换节点彻底退出重登</td>
+</tr>
+<tr>
+<td align="left" data-label="报错现象">发消息反复在底部弹蓝色 <code>Retry</code> 按钮</td>
+<td align="left" data-label="背后常见原因">代理链路不稳、节点不兼容长连接</td>
+<td align="left" data-label="怎么处理">确认 TUN + 全局，换美/日/新/台节点后<strong>新建对话</strong> 重测</td>
+</tr>
+<tr>
+<td align="left" data-label="报错现象">能正常用 Claude，一选 Gemini 就报错</td>
+<td align="left" data-label="背后常见原因">代理开启了不兼容的 IPv6 通路</td>
+<td align="left" data-label="怎么处理">打开代理软件设置，把 <strong>IPv6</strong> 开关关掉再试</td>
+</tr>
+</tbody></table></div>
+<h3>1. 地区不支持：<code>ineligible</code> 或 <code>Further action is required</code></h3>
+<p>明明网页上已经提示 <code>You have successfully authenticated.</code>，切回桌面客户端却被拦下来，提示 <code>Sorry, this account is ineligible to use Antigravity</code> 或 <code>Further action is required to use Antigravity</code>——这两种报错本质上等价，都是账号底层关联的国家/地区不在支持列表内。</p>
+<figure class="landscape"><img class="shot" width="1024" height="637" loading="lazy" decoding="async" src="../img/ag-guide-11-err-ineligible.webp" alt="Antigravity 客户端提示当前地区不可用报错"><figcaption>Antigravity 客户端提示当前地区不可用报错 <span class="lens">· 点图放大</span></figcaption></figure>
+<ul>
+<li><strong>正规排查路径</strong>：<strong>地区改址不用提前直接操作</strong>——反重力官方已发文支持香港登录，建议拿到号后先直接登录；如果登录之后依然提示地区不符合，再打开 <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Google 服务条款页面</a> 看一眼页面显示的当前账号关联地区（例如仍在中国大陆或受限区），去 <a href="https://policies.google.com/country-association-form" target="_blank" rel="noopener">Google 官方地区变更申请表</a> 提交改区申请（社区实测申诉改<strong>日本区</strong> 比硬申诉美区容易通过得多），或者对照站内 <a href="../google-region/" target="_blank" rel="noopener" class="guide-link"><strong>Google 账号改区与定位修改备忘</strong></a> 排查付款资料是否残留旧地区。</li>
+<li><strong>关于网传客户端补丁的提醒</strong>：网上能搜到一些第三方修改客户端本地校验的「反重力补丁」，但这类未开源第三方可执行程序有安全风险，也容易随客户端自动更新失效；另外 Free 免费号就算绕进界面，没有额度依然用不了。普通自用优先把账号地区和节点配顺更省心。</li>
+</ul>
+<h3>2. 网页是 Pro，反重力里却是 Free 或高阶模型不可用</h3>
+<p>不要只看网页版 Gemini 的会员标，打开 Antigravity 左下角 <strong>Settings</strong>，直接看顶部的 <strong>Plan</strong> 一栏是不是 <code>Your Plan: Google AI Pro</code>。</p>
+<figure class="landscape"><img class="shot" width="1024" height="573" loading="lazy" decoding="async" src="../img/ag-guide-14-pro-plan.webp" alt="在 Antigravity 设置页查看 Your Plan 是否为 Google AI Pro"><figcaption>在 Antigravity 设置页查看 Your Plan 是否为 Google AI Pro <span class="lens">· 点图放大</span></figcaption></figure>
+<p>常见分三种情况：</p>
+<ul>
+<li><strong>刚开 Pro 权限没同步</strong>：去 <a href="https://myaccount.google.com/age-verification" target="_blank" rel="noopener">myaccount.google.com/age-verification</a> 完成一次 18 岁以上年龄验证（显示 <code>Your age is verified</code> 后），彻底退出并重登一次反重力，一般就会同步过来。</li>
+</ul>
+<figure class="landscape"><img class="shot" width="1024" height="658" loading="lazy" decoding="async" src="../img/ag-guide-15-age-verified.webp" alt="Google 年龄验证通过页面显示 Your age is verified"><figcaption>Google 年龄验证通过页面显示 Your age is verified <span class="lens">· 点图放大</span></figcaption></figure>
+<ul>
+<li><strong>同样显示 <code>Google AI Pro</code>，但高阶旗舰模型全灰</strong>：Google 后端按充值渠道区分了两档权益——真实付费（正价月付/黑五折年付/付费学生折扣）和 Pixel/小米渠道才给全模型；而印度 Jio 赠号或美区 0 刀免费学生版虽然也有完整的 5 小时/周 Pro 级大额度、日常跑 Gemini 3.8 Flash 和已下放模型很耐造，但顶级旗舰模型会灰显不可用，<strong>这种情况做年龄验证也解不开</strong>。</li>
+<li><strong>昨天还是 Pro，今天突然变成 Free</strong>：多半是早先走漏洞或低价灰产通道领的 Pro 被官方批量清算收回了，通常无法通过设置恢复。</li>
+</ul>
+<h3>3. 报没有许可证（<code>#3501</code>）/ <code>loadCodeAssist</code> 超时 / <code>No models</code></h3>
+<p>遇到 <code>You do not have a valid license of this product... (#3501)</code> 或者模型加载超时、EOF 报错，先点左下角模型选择框旁边的 <strong>View Usage</strong> 看一眼：</p>
+<figure class="landscape"><img class="shot" width="1024" height="264" loading="lazy" decoding="async" src="../img/ag-guide-12-license-3501.webp" alt="Antigravity 弹出 #3501 无许可证报错卡片"><figcaption>Antigravity 弹出 #3501 无许可证报错卡片 <span class="lens">· 点图放大</span></figcaption></figure>
+<ul>
+<li><strong>能刷出模型或报错，但 <code>View Usage</code> 显示 <code>No quota information available</code></strong>：在普通 Free 免费号上，这大多意味着账号当前没有分配到免费额度（部分有过退款或异常账单记录的号即便充了 Pro 也有一定概率恢复不了，充会员前可先留意）。如果确认自己号本来有资格却报 <code>#3501</code>，重点查一下账号归属地区是不是还在国区，有人通过提交改日区申请直接解决了 <code>#3501</code>。</li>
+<li><strong>整个模型列表都没了、直接显示 <code>No models</code></strong>：这种先别急着换号，确认开着 <strong>TUN ＋ 全局</strong>，换一条支持地区的干净节点，然后彻底退出客户端与当前登录态重新登一遍，有不小概率能把模型列表和额度刷回来。</li>
+</ul>
+<h3>4. 发消息弹 <code>Retry</code> / 一用 Gemini 就报错</h3>
+<ul>
+<li><strong>弹 <code>Retry</code></strong>：绝大多数不是封号，而是代理链路断流。确认打开 TUN 和全局后，换一条美国/日本/新加坡/台湾节点（就算当前已是日本节点，不同线路质量也差很多），<strong>切换节点后点 <code>+ New Conversation</code> 新开一个对话再测</strong>，别只对着旧报错窗口反复点重试。如果节点大面积超时飘红，先去代理软件「订阅」页点一下更新订阅。</li>
+<li><strong>能用 Claude，一切 Gemini 就报错</strong>：这通常是代理开启了 IPv6、而当前节点链路不兼容 Google Gemini 的 IPv6 通路。进代理软件的设置里把 <strong>IPv6 开关关掉</strong> 再重开对话就行。</li>
+</ul>
+<hr>
+<h2 id="h5">五、提示服务封禁（<code>disabled</code>）或账号风控了，怎么申诉？</h2>
+<h3>1. 识别服务封禁报错与 5 个常见诱因</h3>
+<p>如果客户端直接弹出下面这句提示，说明当前账号的 Antigravity 服务已经被官方封禁：</p>
+<blockquote>
+<p><code>This service has been disabled in this account for violation of Terms of Service.</code></p>
+</blockquote>
+<figure class="landscape"><img class="shot" width="1024" height="328" loading="lazy" decoding="async" src="../img/ag-guide-17-service-disabled.webp" alt="Antigravity 提示服务因违反条款已被封禁"><figcaption>Antigravity 提示服务因违反条款已被封禁 <span class="lens">· 点图放大</span></figcaption></figure>
+<p>结合社区实测排查，真正导致反重力被封禁或账号撞硬风控的，主要集中在下面这 <strong>5 个原因</strong>（极少单纯因为日常用正常节点导致）：</p>
+<ol>
+<li><strong>跑反代或套壳逆向调用</strong>：用第三方脚本或 OAuth 反代工具把额度接出去高频刷调用；</li>
+<li><strong>买到脚本批量注册的号</strong>：原号本身是自动化脚本批产出来的，后续被官方集中清算；</li>
+<li><strong>新设备到手后操之过急</strong>：刚上号就一口气连改密码、同时批量踢出全部旧设备；</li>
+<li><strong>拿同一个号四处注册杂七杂八的网站</strong>：频繁用这一个 Google 账号去授权登录各类不知名海外平台；</li>
+<li><strong>同时在线的设备数超过上限</strong>。</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>网页显 Pro 不等于反重力没被封</strong>：就算账号曾经跑过反代导致反重力服务被封禁，<strong>这个号在浏览器网页端的 Gemini 往往依然显示 Pro 标记，网页聊天也完全正常</strong>。所以判断反重力是否能正常使用，不能只看网页版，要以实际登进 Antigravity 客户端能发消息正常回复为准。</p>
+</blockquote>
+<h3>2. 首次被封如何申诉复活（通常只有一次机会）</h3>
+<p>遇到 <code>disabled</code> 先别直接把号扔掉——社区里已经有不少人通过官方表单申诉成功把号救了回来。不过复活机会基本只有一次，解封后正常在官方客户端里用就好，二次被封基本就救不回来了。</p>
+<ul>
+<li><strong>官方申诉表单入口</strong>：<a href="https://forms.gle/hGzM9MEUv2azZsrb9" target="_blank" rel="noopener"><strong>Google Antigravity 服务封禁申诉表单</strong></a></li>
+<li><strong>填写思路</strong>：用简洁诚恳的英文说明情况即可，重点讲清自己是个人日常写代码/学习使用，没有使用第三方反代工具或进行商业转售。</li>
+</ul>
+<figure class="landscape"><img class="shot" width="1024" height="959" loading="lazy" decoding="async" src="../img/ag-guide-18-appeal-form.webp" alt="Google Antigravity 官方服务封禁申诉表单页面"><figcaption>Google Antigravity 官方服务封禁申诉表单页面 <span class="lens">· 点图放大</span></figcaption></figure>
+<p>可以直接参考下面这段简短模板，按自己的真实情况微调后填进说明栏：</p>
+<pre><code class="language-text">Hi Google Team,
+I use Antigravity only for my personal daily coding and learning. I have never used any third-party OAuth reverse-proxy tools or resold the service. My account may have been flagged by mistake during recent device/network changes. Could you please review and restore access for this account? Thank you!
+</code></pre>
+<h3>3. 普通 Google 账号被临时锁控/连弹风控怎么处理？</h3>
+<p>如果还没进反重力，只是 Google 账号本身在网页端连续弹风控、既没给备选验证又过不去：</p>
+<ul>
+<li><strong>立刻停手</strong>：不要短时间内连续点十几次登录或换五六个国家 IP 硬撞，这会不断刷新风控计时；</li>
+<li><strong>静置冷却</strong>：保持手机或电脑上正常浏览器的 Cookie 不清理，让账号和网络静置冷却 <strong>24 小时</strong>；</li>
+<li><strong>换干净固定节点恢复</strong>：冷却后连一条稳定的美国、日本或新加坡节点，用常用普通浏览器（不要用无痕模式）重新登录养稳。</li>
+</ul>
+<hr>
+<p>如果想把反重力界面配成中文、看 AI 思考过程中文翻译或者接入 Codex，可以接着看 <a href="../antigravity/">Google Antigravity 完整配置攻略</a>；需要查 39 个谷歌官方后台直达地址或改区细节，可以翻 <a href="../google-account/">最全谷歌账号使用入口与指南</a> 和 <a href="../google-region/">Google 账号改区备忘</a>。</p>
+</main>
+</div>
+<footer class="site-foot"><p>本页为个人整理的学习参考，操作步骤与权益以 Google 官方页面为准。</p></footer>
+</body>
+</html>

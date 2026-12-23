@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>Google Antigravity（反重力）完整配置攻略：皮肤汉化、思考翻译与指挥 Codex</title>
+<style>
+:root{--doc-sans:"PingFang SC","Hiragino Sans GB","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FBFAF6;color:#111110;font:15px/1.78 var(--doc-sans);letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:#145E35;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:#0C3F23}
+a.raw-url{color:#145E35;text-decoration:none;border-bottom:1px solid rgba(20,94,53,.45);word-break:break-all}
+a.raw-url:hover{color:#0C3F23;border-bottom-color:#0C3F23}
+a.guide-link{color:#C4411C;font-weight:700;text-decoration:underline;text-decoration-color:rgba(196,65,28,.45);text-decoration-thickness:1.5px;text-underline-offset:3px;background:rgba(196,65,28,.07);padding:1px 5px;border-radius:5px;transition:background .15s,color .15s}
+a.guide-link:hover{color:#9F3213;background:rgba(196,65,28,.14);text-decoration-color:#9F3213}
+a.relay-action{display:inline-block;max-width:100%;box-sizing:border-box;padding:9px 16px;border-radius:999px;background:#B3441F;color:#FFFDF8;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+a.relay-action:hover,a.relay-action:focus-visible{background:#8E3417;color:#FFFDF8}
+main{max-width:820px;margin:0 auto;padding:34px 22px 60px}
+h1{font-family:var(--doc-sans);font-size:26px;font-weight:700;line-height:1.35;margin:8px 0 8px;letter-spacing:-.01em;color:#111110}
+.crumb{font-size:12px;color:#6B6559;margin:0 0 18px}
+.crumb a{color:#6B6559}
+.doc-tip{margin:8px 0 14px;padding:7px 12px;border-left:2.5px solid #D8D3C4;background:#F7F4EC;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.65;color:#4A463D}
+h2{font-family:var(--doc-sans);font-size:20px;font-weight:700;line-height:1.45;margin:34px 0 12px;padding-top:14px;border-top:1px solid #E6E1D3;scroll-margin-top:70px;color:#111110}
+h3{font-family:var(--doc-sans);font-size:16.5px;font-weight:700;line-height:1.5;margin:24px 0 8px;color:#111110}
+h1 strong,h2 strong,h3 strong,h4 strong{font-weight:inherit;color:inherit}
+strong{color:#0A0A09;font-weight:700}
+a strong,a b{color:inherit}
+p{margin:11px 0}
+ul,ol{padding-left:22px;margin:11px 0}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid #EDE9DE;margin:30px 0}
+img{max-width:100%;height:auto;display:block;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE}
+.table-wrap{overflow-x:auto;margin:18px 0}
+.table-wrap table,table{width:100%;border-collapse:collapse;margin:0;font-size:14px;line-height:1.68;display:block;overflow-x:auto}
+th,td{border:1px solid #E4E0D4;padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#F5F2E9;font-weight:650;white-space:nowrap}
+tr:nth-child(even) td{background:#FCFBF7}
+/* 窄屏：宽表横向拖动会把右侧「快速直达入口」藏到屏幕外，改成每行一张卡片，入口直接可见 */
+@media(max-width:640px){
+body{font-size:15.5px;line-height:1.78}
+main{padding:20px 16px 48px}
+h1{font-size:23px}
+h2{font-size:19px;margin:30px 0 11px}
+h3{font-size:16.5px}
+.toc{font-size:13.5px;padding:12px 14px}
+blockquote,.callout{font-size:14.5px}
+.table-wrap{overflow:visible}
+.table-wrap table,table{display:block;overflow:visible;border:0;margin:14px 0;font-size:14.5px}
+thead{display:none}
+tbody,tr,td{display:block;width:auto}
+tr{border:1px solid #E4E0D4;border-radius:12px;background:#fff;margin:0 0 12px;padding:4px 0;box-shadow:0 1px 2px rgba(22,21,15,.04)}
+td{border:0;border-top:1px dashed #EDE9DE;padding:7px 13px 8px;background:transparent!important}
+tr td:first-child{border-top:0;padding:11px 13px 4px;font-size:16.5px;font-weight:700;line-height:1.5}
+td::before{content:attr(data-label);display:block;font-size:11px;color:#8A8577;letter-spacing:.06em;margin-bottom:2px;font-weight:400}
+tr td:first-child::before{display:none}
+td[data-cta]{background:#F5F2E9!important;border-top:0;border-radius:9px;margin:9px 10px;padding:11px 12px;font-weight:600}
+td[data-cta]::before{display:none}
+td p:first-child{margin-top:0}
+td p:last-child{margin-bottom:0}
+}
+blockquote{margin:16px 0;padding:9px 15px;border-left:3.5px solid #C4BDA8;background:#F5F2E9;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.75;color:#26241F}
+blockquote p{margin:6px 0}
+:not(pre)>code{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",Consolas,ui-monospace,monospace;font-size:.92em;font-weight:500;color:#1A1815;background:#EFEBE0;padding:1px 6px;border-radius:5px}
+pre{font-family:Consolas,"Cascadia Mono","SFMono-Regular","Microsoft YaHei UI",monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#1A1815;background:#F1EEE2;border:1px solid #E4E0D4;padding:13px 15px;border-radius:10px;overflow-x:auto}
+pre code{font-family:inherit;font-size:inherit;background:none;padding:0;border-radius:0;font-weight:400}
+.callout{display:block;background:#F5F2E9;border:1px solid #E4E0D4;border-radius:12px;padding:12px 16px;margin:18px 0;font-size:14.5px;line-height:1.75;color:#1E1C18}
+.callout .em{margin-right:6px;vertical-align:text-bottom;color:#9E3218}
+.callout p:first-of-type{margin-top:4px}
+.callout.callout-alert { background: #FDF3EF; border-color: rgba(179,68,31,.38); border-left: 4px solid #B3441F; }
+.next-card{position:relative;cursor:pointer;margin:16px 0 20px;padding:18px 20px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:1.5px solid rgba(196,65,28,.32);border-left:5px solid #C4411C;box-shadow:0 10px 24px -16px rgba(196,65,28,.40);transition:transform .18s ease,box-shadow .18s ease}
+.next-card:hover{transform:translateY(-1px)}
+.next-card-body{flex:1;min-width:0}
+.next-card-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.03em;margin-bottom:7px;background:#FDE0CF;color:#9E3112}
+.next-card-title{display:block;font-size:16.5px;font-weight:800;line-height:1.4;color:#111110;margin:0 0 4px}
+.next-card-desc{font-size:13.5px;line-height:1.62;color:#424039;margin:0}
+.next-card-btn{position:static;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:800;text-decoration:none!important;white-space:nowrap;background:#C4411C;color:#FFFDF8;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:background .15s,box-shadow .15s}
+.next-card-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.next-card-desc a { position: relative; z-index: 2; }
+.next-card:hover .next-card-btn,.next-card-btn:focus-visible{background:#9F3213;color:#fff}
+details{background:#F7F4EC;border:1px solid #E4E0D4;border-radius:12px;padding:12px 18px;margin:20px 0;scroll-margin-top:76px;transition:all .2s ease}
+details[open]{background:#FFFDF7;border-color:#C8C2B3;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+summary{font-weight:600;font-size:14.5px;color:#16150F;cursor:pointer;outline:none;user-select:none;display:flex;align-items:center;gap:6px;line-height:1.6}
+summary:hover{color:#B84224}
+details[open] summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed #E4E0D4}
+.details-close{margin-top:14px;padding:8px 12px;background:rgba(184,66,36,.06);color:#B84224;border-radius:6px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s ease}
+.details-close:hover{background:#B84224;color:#fff}
+details.pro-fold{background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:2px solid rgba(196,65,28,.42);border-left:6px solid #C4411C;border-radius:14px;padding:18px 22px;margin:24px 0;box-shadow:0 10px 26px -16px rgba(196,65,28,.45)}
+details.pro-fold:hover{border-color:#C4411C}
+details.pro-fold[open]{background:#FFFDF7;border-color:rgba(196,65,28,.45)}
+details.pro-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:2px 0;list-style:none}
+details.pro-fold>summary::-webkit-details-marker{display:none}
+.pro-fold-head{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.pro-fold-title{font-size:17.5px;font-weight:800;color:#16150F;line-height:1.4}
+.pro-fold-sub{font-size:13.5px;font-weight:500;color:#5C5449;line-height:1.5}
+.pro-fold-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;background:#C4411C;color:#FFFDF8;font-size:14.5px;font-weight:800;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:transform .15s,background .15s}
+details.pro-fold>summary:hover .pro-fold-btn{background:#9F3213;transform:translateY(-1px)}
+.pro-fold-btn::after{content:"点击展开查看 ▾"}
+details.pro-fold[open] .pro-fold-btn{background:#16150F;box-shadow:none}
+details.pro-fold[open] .pro-fold-btn::after{content:"点击收起 ▴"}
+@media (max-width:640px){details.pro-fold{padding:15px 16px}.pro-fold-title{font-size:16px}.pro-fold-btn{width:100%;justify-content:center}}
+.trial-hint{margin:0 0 12px;font-size:13.5px;line-height:1.7}
+.trial-url{background:#F1EEE2;border:1px solid #E4E0D4;border-radius:8px;padding:12px 14px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
+.toc{background:#fff;border:1px solid #E4E0D4;border-radius:12px;padding:14px 17px;margin:22px 0 8px;font-size:13.5px;line-height:1.7}
+.toc b{display:block;font-size:12.5px;color:#5C574B;font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:4px 0}
+.toc a{text-decoration:none}
+.idx{list-style:none;padding:0;margin:22px 0}
+.idx li{border:1px solid #E4E0D4;border-radius:14px;background:#fff;padding:14px 16px;margin:10px 0}
+.idx a{display:block;text-decoration:none}
+.idx b{display:block;font-size:16px;color:#16150F;margin-bottom:2px}
+.idx span{display:block;font-size:13.5px;color:#5C584E;line-height:1.65}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding-top:24px;border-top:1px solid #EDE9DE}
+.cta a{display:inline-block;padding:10px 18px;border-radius:999px;font-size:14px;text-decoration:none;border:1px solid #16150F;color:#16150F;background:#fff;transition:background .18s,color .18s,border-color .18s}
+.cta a:hover{background:#F5F2E9}
+.cta a.solid{background:#16150F;color:#F6F2E6}
+.cta a.solid:hover{background:#1F4D2E;border-color:#1F4D2E}
+.auto-rel{margin:36px 0 0;padding:20px 22px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.auto-rel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.auto-rel-h b{font-family:var(--doc-sans);font-size:17px;color:#111110;letter-spacing:-.01em}
+.auto-rel-h span{font-size:12px;color:#7C776B}
+.auto-rel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+@media(max-width:640px){.auto-rel{padding:16px 14px}.auto-rel-list{grid-template-columns:1fr}}
+.auto-rel-list li{margin:0}
+.auto-rel-list a{display:flex;flex-direction:column;gap:3px;height:100%;padding:13px 15px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;text-decoration:none;color:#16150F;transition:border-color .18s,transform .18s,box-shadow .18s}
+.auto-rel-list a:hover{border-color:#1F4D2E;transform:translateY(-1px);box-shadow:0 8px 20px -14px rgba(22,21,15,.28)}
+.auto-rel-list .rel-tg{align-self:flex-start;font-size:10.5px;font-weight:700;color:#1F4D2E;background:#EBF3ED;border-radius:999px;padding:1px 8px;margin-bottom:2px}
+.auto-rel-list strong{font-size:14.5px;line-height:1.4;color:#16150F}
+.auto-rel-list small{font-size:12.5px;color:#5C584E;line-height:1.55}
+footer{border-top:1px solid #E4E0D4;padding:26px 22px 40px;text-align:center;font-size:12.5px;color:#7C776B;line-height:2}
+footer a{color:#5C584E}
+/* 回到顶部：教程正文长，往下翻一段才出现（2026-11-11 补齐，与主站同款交互） */
+.to-top{position:fixed;right:20px;bottom:24px;z-index:50;width:46px;height:46px;border-radius:50%;
+  border:1px solid #D8D3C4;background:#16150F;color:#FBFAF6;font-size:20px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;
+  transform:translateY(8px);transition:opacity .2s,transform .2s;box-shadow:0 10px 24px -12px rgba(22,21,15,.4)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:#1F4D2E}
+@media(max-width:560px){.to-top{right:16px;bottom:18px;width:44px;height:44px}}
+/* ===== 2026-11-19 图片与灯箱定稿 + 2026-11-29 清晰度/15px/1240px 同步 =====
+   电脑正文栏放宽到 1240px、表格恢复撑满宽度；竖图 300px、横图 600px、长图限高、超长图折叠、点图放大；
+   手机保留满幅图片与原卡片结构，仅同步清晰字体与微调字号。 */
+@media(min-width:641px){
+main{max-width:1240px;padding:34px 28px 60px}
+.table-wrap table,table{display:table;width:100%;border-collapse:collapse}
+figure{margin:22px auto;padding:0;width:600px;max-width:100%}
+figure.portrait{width:300px}
+figure.landscape{width:600px}
+figure .shot{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border-radius:10px;border:1px solid #EDE9DE;transition:box-shadow .18s ease}
+figure .shot:hover{box-shadow:0 6px 22px -12px rgba(22,21,15,.35)}
+figcaption{display:block;width:100%;margin:8px auto 0;font-size:13px;line-height:1.65;color:#7C776B;text-align:center}
+figcaption .lens{color:#1F4D2E;border-bottom:1px solid rgba(31,77,46,.3);cursor:zoom-in}
+figure.tall .shot{height:78vh;max-height:760px;object-fit:contain;object-position:top center;background:#fff}
+figure.tall::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+figure.huge .shot{display:none}
+figure.huge .huge-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;margin:0 auto;background:#F5F2E9;border:1px dashed #C8C2B3;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#4A473F}
+figure.huge .huge-note b{color:#16150F;font-weight:600}
+figure.huge .huge-note .open{background:#fff;border:1px solid #16150F;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+figure.huge figcaption{display:none}
+figure.huge.open .shot{display:block;height:78vh;max-height:760px;object-fit:contain;object-position:top center;margin-top:12px;cursor:zoom-in}
+figure.huge.open figcaption{display:block}
+figure.huge.open::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(16,15,10,.92);display:none;overflow:auto;padding:28px 16px 48px;text-align:center}
+.lb.show{display:block}
+.lb .lbbar{position:sticky;top:0;z-index:2;max-width:1400px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#F6F2E6;font-size:13px;background:rgba(16,15,10,.85);padding:8px 14px;border-radius:8px}
+.lb .lbbar .x{cursor:pointer;border:1px solid rgba(246,242,230,.5);border-radius:999px;padding:2px 12px}
+.lb img{display:block;max-width:none;width:auto;height:auto;margin:0 auto;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.5);cursor:zoom-out}
+.lb .cap{max-width:1200px;margin:14px auto 0;color:#D8D3C4;font-size:13px;line-height:1.7}
+}
+/* 手机：figure 只按满幅展示，图注/折叠条/灯箱一律不出现 */
+@media(max-width:640px){
+.next-card{flex-direction:column;align-items:stretch;gap:12px;padding:15px 16px}
+.next-card-btn{width:100%;padding:11px 16px}
+figure{margin:0;padding:0;width:auto}
+figure .shot{width:auto;max-width:100%;height:auto;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE;cursor:default}
+figcaption,.huge-note,figure.tall::after,figure.huge.open::after{display:none!important}
+figure.tall .shot,figure.huge.open .shot{height:auto;max-height:none;object-fit:fill}
+.lb{display:none!important}
+}
+
+.stb-topbar {
+  position: sticky; top: 0; z-index: 70;
+  width: 100%;
+  background: rgba(247, 242, 232, 0.86);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border-bottom: 1px solid rgba(23, 20, 16, 0.09);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: #171410;
+  line-height: 1.5;
+}
+.stb-topbar a { color: inherit; text-decoration: none; }
+.stb-in { max-width: 1200px; margin: 0 auto; padding: 9px 22px; display: flex; align-items: center; gap: 10px; box-sizing: border-box; }
+.stb-brand { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.stb-logo {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(145deg, #FFFDF8 0%, #F1DFC7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 5px 12px -7px rgba(179, 68, 31, 0.45);
+}
+.stb-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; color: #171410; }
+.stb-nav { display: flex; align-items: center; gap: 3px; margin-left: 8px; overflow-x: auto; scrollbar-width: none; }
+.stb-nav::-webkit-scrollbar { display: none; }
+.stb-nav a {
+  padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+  color: #5B5346; white-space: nowrap;
+  transition: background 0.16s, color 0.16s;
+}
+.stb-nav a:hover { background: rgba(179, 68, 31, 0.08); color: #B3441F; }
+.stb-nav a.on { background: rgba(179, 68, 31, 0.13); color: #9E3218; font-weight: 700; }
+.stb-nav a.stb-pools { color: #7A6F60; background: rgba(255, 253, 248, 0.46); border: 1px solid rgba(201, 161, 113, 0.24); }
+.stb-nav a.stb-pools.on { color: #9E3218; background: rgba(179, 68, 31, 0.10); border-color: rgba(179, 68, 31, 0.28); font-weight: 700; }
+.stb-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; flex: none; }
+.stb-topbar .stb-shop {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, #FFF8E9, #F7E5C9); border: 1px solid rgba(201, 161, 113, 0.74);
+  color: #9E3218; font-size: 12px; font-weight: 650; white-space: nowrap;
+  box-shadow: inset 0 1px rgba(255,255,255,0.8);
+  transition: background 0.16s, border-color 0.16s, transform 0.16s;
+}
+.stb-topbar .stb-shop:hover { border-color: #BA5938; background: #FFEFDA; color: #8E3417; transform: translateY(-1px); }
+.stb-rss {
+  display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: #5B5346;
+  background: rgba(255, 253, 248, 0.78); border: 1px solid rgba(23, 20, 16, 0.16);
+  white-space: nowrap; transition: background 0.16s, color 0.16s;
+}
+.stb-rss:hover { background: #fff; color: #B3441F; }
+.stb-start {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; color: #fff !important;
+  background: linear-gradient(135deg, #B84224, #9E3218); white-space: nowrap;
+  transition: filter 0.16s, transform 0.16s;
+}
+.stb-start:hover { filter: brightness(1.06); }
+.stb-start.on { background: linear-gradient(135deg, #9E3218, #7E2410); box-shadow: 0 0 0 3px rgba(179, 68, 31, 0.22); }
+@media (max-width: 720px) {
+  .stb-in { padding: 8px 14px; flex-wrap: wrap; gap: 6px 8px; }
+  .stb-nav { order: 3; width: 100%; margin-left: 0; padding-top: 5px; border-top: 1px solid rgba(23, 20, 16, 0.09); }
+  .stb-rss { display: none; }
+  .stb-topbar .stb-shop { padding: 5px 10px; gap: 4px; }
+}
+@media (max-width: 380px) {
+  .stb-actions { gap: 5px; }
+  .stb-topbar .stb-shop { padding: 5px 8px; font-size: 11.5px; }
+}
+@media (max-width: 340px) {
+  .stb-shop svg { display: none; }
+}
+
+.rails-wrap{display:flex;flex-direction:column;gap:16px;margin:28px 0 0}
+.rail-box{padding:16px 18px 14px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.rail-box.paid{background:linear-gradient(135deg,#FDF8F0,#F6EBDD);border-color:rgba(179,68,31,.24)}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 11px}
+.rail-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rail-title b{font-family:Georgia,"Songti SC",serif;font-size:16.5px;color:#16150F}
+.rail-cnt{font-size:11.5px;color:#7C776B}
+.rail-ctrl{display:flex;align-items:center;gap:6px}
+.rail-btn{width:28px;height:28px;border-radius:999px;border:1px solid rgba(23,20,16,.16);background:#FFFDF8;color:#16150F;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.rail-btn:hover{border-color:#B3441F;color:#B3441F;background:#fff}
+.rail-all{font-size:12.5px;font-weight:700;color:#1F4D2E;text-decoration:none;margin-left:4px;white-space:nowrap}
+.rail-box.paid .rail-all{color:#B3441F}
+.rail-all:hover{text-decoration:underline}
+
+.rail-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:rgba(23,20,16,.18) transparent}
+.rail-track::-webkit-scrollbar{height:5px}
+.rail-track::-webkit-scrollbar-thumb{background:rgba(23,20,16,.18);border-radius:999px}
+.rail-track::-webkit-scrollbar-track{background:transparent}
+
+.rcard{flex:0 0 226px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:13px 14px;border-radius:12px;background:#FFFDF9;border:1px solid rgba(23,20,16,.10);text-decoration:none;color:#16150F;transition:border-color .16s,transform .16s,box-shadow .16s}
+.rcard:hover{border-color:#1F4D2E;transform:translateY(-2px);box-shadow:0 8px 18px -14px rgba(22,21,15,.35);color:#16150F;text-decoration:none}
+.rail-box.paid .rcard{border-color:rgba(179,68,31,.15)}
+.rail-box.paid .rcard:hover{border-color:#B3441F;box-shadow:0 8px 18px -14px rgba(179,68,31,.42)}
+
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rc-tag{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:999px;color:#1F4D2E;background:#EBF3ED;white-space:nowrap}
+.rail-box.paid .rc-tag{color:#7C5329;background:rgba(201,161,113,.22)}
+.rc-pin{font-size:10.5px;font-weight:700;color:#B3441F}
+.rc-price{font-family:Georgia,serif;font-size:12.5px;font-weight:700;color:#B3441F;background:rgba(179,68,31,.10);border:1px solid rgba(179,68,31,.20);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.rcard strong{font-size:14.5px;line-height:1.35;color:#16150F;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.rcard small{font-size:12.2px;line-height:1.5;color:#5C584E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.rc-go{margin-top:auto;padding-top:2px;font-size:12px;font-weight:700;color:#1F4D2E}
+.rail-box.paid .rc-go{color:#B3441F}
+
+.rcard.more-end{flex:0 0 156px;justify-content:center;align-items:center;text-align:center;background:rgba(255,253,248,.65);border-style:dashed;color:#5C584E}
+.rcard.more-end strong{font-size:13.5px}
+
+.site-strip{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.site-strip-lbl{font-size:12px;font-weight:700;color:#7C776B}
+.site-strip-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.site-strip-links a{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:#16150F;text-decoration:none;padding:5px 11px;border-radius:999px;background:#F6F3EA;border:1px solid rgba(23,20,16,.10);transition:all .15s}
+.site-strip-links a:hover{border-color:#B3441F;color:#B3441F;background:#FFFDF8;text-decoration:none}
+.site-strip-links a.hot{background:#B3441F;color:#fff;border-color:#B3441F}
+.site-strip-links a.hot:hover{background:#8E3417;color:#fff}
+
+.contact-tail{margin:24px 0 0;padding-top:16px;border-top:1px dashed #DFDACE}
+.contact-tail h3{margin-top:0}
+
+@media(max-width:640px){
+  .rail-box{padding:14px 12px 12px}
+  .rail-btn{display:none}
+  .rcard{flex:0 0 210px}
+}
+.deal-guide-card{margin:16px 0 0;padding:15px 18px;border-radius:14px;background:linear-gradient(135deg,#F2F7F3,#E8F1EB);border:1px solid rgba(31,77,46,.22)}
+.dg-head{font-size:14.5px;font-weight:700;color:#163822;margin:0 0 6px}
+.dg-desc{font-size:13px;line-height:1.6;color:#3E5445;margin:0 0 11px}
+.dg-actions{display:flex;flex-wrap:wrap;gap:8px}
+.dg-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;background:#1F4D2E;color:#fff;border:1px solid #1F4D2E;transition:background .15s}
+.dg-btn:hover{background:#153820;color:#fff;text-decoration:none}
+.dg-pool{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;text-decoration:none;background:#fff;color:#1F4D2E;border:1px solid rgba(31,77,46,.32);transition:all .15s}
+.dg-pool:hover{border-color:#1F4D2E;background:#F6FBF7;color:#153820;text-decoration:none}
+
+html, body { overflow-x: clip; }
+body { background: #F7F2E8 !important; color: #171410; }
+.doc-shell {
+  max-width: none; margin: 0 auto; padding: 26px 24px 0;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,930px) minmax(224px,1fr); gap: 0; align-items: start;
+}
+main.doc-main {
+  grid-column: 2;
+  margin: 0 !important; max-width: none !important; width: 100%; min-width: 0;
+  background: rgba(255,253,248,.88); border: 1px solid rgba(255,255,255,.90); border-radius: 20px;
+  padding: 26px 34px 44px !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.96) inset, 0 3px 8px rgba(60,38,20,.05), 0 24px 46px -30px rgba(60,38,20,.38);
+}
+main.doc-main pre, main.doc-main .table-wrap, main.doc-main table { max-width: 100%; }
+main.doc-main pre { overflow-x: auto; }
+main.doc-main img { max-width: 100%; height: auto; }
+.diy-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; margin: 18px 0 24px; }
+.diy-col {
+  min-width: 0; background: #FFFDF8; border: 1px solid #E4E0D4; border-radius: 14px;
+  padding: 18px 18px 14px; box-shadow: 0 2px 10px -8px rgba(60, 38, 20, .22);
+}
+.diy-col-b { background: #FFFDF6; border-color: #E2CEB5; }
+.diy-col-badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; margin-bottom: 4px;
+  background: #FDE0CF; color: #9E3218; font-size: 11.5px; font-weight: 700; line-height: 1.5;
+}
+.diy-col h3 { margin: 4px 0 8px; }
+.diy-col h4 { margin: 16px 0 6px; line-height: 1.5; }
+.diy-col blockquote, .diy-col p { margin: 8px 0; }
+.diy-col blockquote p { margin: 0; }
+.diy-col pre { margin: 10px 0; white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+.diy-col figure, .diy-col figure.portrait { width: 100%; max-width: 280px; margin: 12px auto; }
+.crumb { margin: 0 0 14px; font-size: 12.5px; color: #8D8476; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.crumb a { color: #5B5346; text-decoration: none; font-weight: 600; }
+.crumb a:hover { color: #9E3218; }
+.doc-hub-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap;
+  margin: 0 0 16px; padding: 9px 13px; border-radius: 12px;
+  background: rgba(247,242,232,.62);
+  border: 1px solid rgba(23,20,16,.09);
+}
+.doc-hub-kicker { display: inline-block; font-size: 11px; font-weight: 650; color: #9E3218; letter-spacing: .03em; margin-bottom: 1px; }
+.doc-hub-info p { margin: 0; font-size: 12px; color: #5B5346; line-height: 1.45; }
+.doc-hub-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: none; }
+.doc-hub-primary, .doc-hub-home {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; text-decoration: none !important; white-space: nowrap; transition: all .18s;
+}
+.doc-hub-primary {
+  background: rgba(179,68,31,.09); color: #9E3218 !important; border: 1px solid rgba(179,68,31,.20);
+}
+.doc-hub-primary:hover { background: #9E3218; color: #fff !important; border-color: #9E3218; }
+.doc-hub-home { background: rgba(255,253,248,.86); color: #3F3930 !important; border: 1px solid rgba(23,20,16,.13); }
+.doc-hub-home:hover { border-color: #9E3218; color: #9E3218 !important; }
+
+.doc-side {
+  grid-column: 3; justify-self: start; width: 200px; margin-left: 24px;
+  position: sticky; top: 76px; min-width: 0; opacity: .72; transition: opacity .2s ease;
+}
+.doc-side:hover, .doc-side:focus-within { opacity: 1; }
+.doc-side-panel {
+  overflow: hidden; padding: 11px 12px; border-radius: 12px;
+  background: rgba(255,253,248,.34); border: 1px solid rgba(23,20,16,.065);
+  box-shadow: none;
+}
+.doc-side h2 {
+  border: 0 !important; padding: 0 !important; margin: 0 0 6px !important;
+  font: 600 11px/1.4 system-ui, sans-serif !important;
+  color: #9A9184 !important; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.doc-side h2 span { font: 500 10.5px/1.4 system-ui, sans-serif; color: #9A9184; background: none; padding: 0; }
+.doc-sib-list { display: flex; flex-direction: column; gap: 1px; width: 100%; min-width: 0; margin: 0; }
+.doc-sib-item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  width: 100%; min-width: 0; overflow: hidden; box-sizing: border-box;
+  padding: 4px 5px; border-radius: 6px; text-decoration: none !important; color: #5B5346 !important;
+  background: transparent; border: 0; font-size: 11.5px; transition: background .16s, color .16s;
+}
+.doc-sib-item:hover { background: rgba(179,68,31,.05); color: #9E3218 !important; }
+.doc-sib-item b {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11.5px; font-weight: 500; line-height: 1.35;
+}
+.doc-sib-item em { font-style: normal; flex: none; font-size: 10.5px; font-weight: 500; color: #9A9184; background: none; padding: 0; white-space: nowrap; }
+.doc-side-more {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 5px;
+  font-size: 11.5px; font-weight: 600; color: #A64829 !important; text-decoration: none !important;
+}
+.doc-side-more:hover { text-decoration: underline !important; }
+.doc-side-divider { margin: 8px 0; border-top: 1px solid rgba(23,20,16,.07); }
+.doc-side-actions { display: grid; gap: 5px; }
+.doc-side-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%;
+  padding: 5px 8px; border-radius: 8px; text-decoration: none !important; font-size: 11.5px; font-weight: 550;
+  background: rgba(255,253,248,.50); border: 1px solid rgba(23,20,16,.09); color: #5B5346 !important;
+  transition: border-color .16s, color .16s, background .16s;
+}
+.doc-side-btn:hover { border-color: rgba(179,68,31,.35); color: #9E3218 !important; background: #FFFDF8; }
+.doc-side-links {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px;
+  margin-top: 7px; font-size: 11px; color: #9A9184;
+}
+.doc-side-links a { color: #6E6557 !important; text-decoration: none !important; font-weight: 500; }
+.doc-side-links a:hover { color: #9E3218 !important; }
+@media (min-width:1600px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) minmax(0,1060px) minmax(244px,1fr); }
+  .doc-side { width: 208px; margin-left: 36px; }
+}
+@media (max-width:1320px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) 200px; gap: 24px; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 2; width: 100%; margin-left: 0; }
+}
+@media (max-width:1080px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 20px 16px 0; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 1; width: auto; margin-left: 0; position: static; opacity: 1; }
+}
+@media (max-width: 860px) {
+  .diy-split { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width:640px) {
+  .doc-shell { padding: 14px 12px 0; }
+  main.doc-main { padding: 18px 15px 30px !important; border-radius: 16px; }
+  .doc-hub-bar { padding: 9px 12px; }
+  .doc-hub-actions { width: 100%; }
+  .doc-hub-primary, .doc-hub-home { flex: 1 1 auto; justify-content: center; }
+  .diy-col figure, .diy-col figure.portrait { max-width: none; margin: 0; }
+}
+.rail-title b,.hp-entry h3,.mp-entry h3{font-family:var(--doc-sans)!important}
+/* ---- 独立页面补充样式 ---- */
+body{margin:0;background:#f7f6f2}
+.site-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:900px;margin:0 auto;padding:16px 20px 0}
+.site-brand{font-weight:700;color:#145E35;text-decoration:none;font-size:15px}
+.site-nav{display:flex;gap:14px;flex-wrap:wrap}
+.site-nav a{font-size:13px;color:#5C584E;text-decoration:none}
+.site-nav a:hover{color:#C4411C}
+.doc-shell{display:block;max-width:900px;margin:0 auto;padding:20px 20px 60px}
+main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;padding:34px 40px 40px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+main.doc-main .crumb{font-size:12px;color:#6B6559}
+main.doc-main .next-card,main.doc-main .doc-hub-bar,main.doc-main .doc-tip{display:none}
+.site-foot{max-width:900px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:#7C776B;line-height:1.8}
+@media(max-width:700px){main.doc-main{padding:20px 16px 26px}}
+
+</style>
+</head>
+<body>
+<header class="site-top">
+  <a class="site-brand" href="../index.html">Gemini 学生认证与谷歌专区指南</a>
+  <nav class="site-nav">
+    <a href="../google/">谷歌专区目录</a>
+    <a href="../index.html">学生认证主攻略</a>
+    <a href="../gemini-student-unlock/">优惠不可用解锁</a>
+  </nav>
+</header>
+<div class="doc-shell">
+<main class="doc-main">
+<h1>Google Antigravity（反重力）完整配置攻略：皮肤汉化、思考翻译与指挥 Codex</h1>
+<nav class="toc"><b>本页目录</b><ol><li><a href="#h1">一、先备好谷歌号、网络和 18+ 年龄验证</a></li><li><a href="#h2">二、换成全中文界面、四套皮肤和思考过程免费翻译</a></li><li><a href="#h3">三、两个顺手的效率插件（按需选装）</a></li><li><a href="#h4">四、平时怎么切换着用最顺手</a></li><li><a href="#h5">五、进阶玩法：让反重力在后台指挥 Codex 干重活</a></li></ol></nav>
+<hr>
+<p>Google Antigravity（反重力）刚装好是全英文界面，AI 的思考过程也是英文，平时拿它干重活时，单靠一个谷歌号的 5 小时和周额度也容易顶满。下面按平时顺手的使用顺序，把中文界面、换皮肤、免费翻译思考过程、提速省额度和后台喊 Codex 搭把手这几件事整理在一页里。</p>
+<p>如果你平时只是问几句日常问题、写写短文案，装好反重力直接用或者开网页版就够了，不用把后面的插件一次全装上；要是经常拿它改代码、理大文件夹、跑长任务，按需挑几项配好会顺手很多。</p>
+<div class="callout"><p><svg class="em" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.5V11m0-6v.1"/></svg><strong>【动手前先看：看不懂命令和参数，直接把这篇扔给 AI 帮你配】</strong></p>
+<p>后面会出现 Git、Node.js、命令行、配置文件路径这些字眼——<strong>不熟这些完全没关系，不用自己硬啃，也不用一行行手敲</strong>。</p>
+<ul>
+<li><strong>已经登进反重力了</strong>：直接把下面这段话发给反重力，或者滑到你想装的那一节，把灰框里的提示整段复制发给它。灰框里的参数都是写给 AI 看的，它会自己下载、安装并避开常见坑，需要你手动点鼠标或重启软件时再叫你。</li>
+<li><strong>中途弹红字或看不懂报错</strong>：别自己瞎查，直接把报错文字复制下来，或者截张图扔回给 AI，回它一句「报错了，你接着帮我修好，顺便用大白话告诉我下面要干嘛」就行。</li>
+<li><strong>反重力还没配顺，手里有别的 AI</strong>：Cursor、Codex、Claude Code、ZCode、千问办公这些能操作本地电脑的 AI 助手，同样能照着这篇帮你把环境和插件配好。</li>
+</ul>
+<p><strong>想省事打包配的，直接复制下面这段发给反重力：</strong></p>
+<pre><code class="language-text">请读取 https://wzs39.github.io/gemini-student-guide/antigravity/ 的完整内容，先用大白话问我想装哪几项（比如：1.中文界面和皮肤翻译 2.agy-fast 提速省额度 3.Sidecar 文档侧边栏 4.接本地 Codex），等我选好后再按页面里的步骤和 Windows 避坑要求帮我一步步配好。缺 Git 或 Node.js 就先帮我装；需要我手动重启软件或点界面开关时，直接用大白话告诉我怎么点，不要强杀进程重启。
+</code></pre>
+</div>
+<div class="callout callout-alert"><p><svg class="em" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 15 14H1L8 2Zm0 4v3m0 2v.1"/></svg><strong>【防封提醒：不要拿谷歌号或反重力去做反代】</strong></p>
+<p>谷歌对第三方反代、协议转发和本地网关调用 Antigravity 接口查得非常严，<strong>挂反代极易直接封号（disabled）</strong>。日常请直接用官方桌面反重力客户端，别把谷歌号或反重力接进反代工具里转发。</p>
+</div>
+<h2 id="h1">一、先备好谷歌号、网络和 18+ 年龄验证</h2>
+<p>反重力登录的是个人谷歌账号。免费号也能用，但额度很快会顶到上限，平时用来干活，配个 Google AI Pro 会踏实很多。</p>
+<p>想稳一点用官方 Pro，目前最省钱的路子是走学生优惠，直接看 <a href="../index.html">日区 Gemini Pro 学生认证攻略</a>（日区 <code>JP¥720/月</code>，折合人民币约 33–35 元/月，最长可用 4 年；没有外币卡可参考 <a href="../roogoo-card/">自办虚拟卡实操</a>，提示地区不支持看 <a href="../google-region/">改区备忘</a>）。</p>
+<p>登录前有两件小事顺手处理好，能少踩大半坑：</p>
+<ol>
+<li><strong>把网络固定好</strong>：节点建议固定在美国、日本、新加坡或台湾（单纯登反重力官方其实已支持香港，但平时还要顺手用网页版 Gemini 的话，固定美/日/新/台最省心），别选大陆，也别一天切好几个地区。Windows 登录时如果一直转圈，去代理软件里把 <strong>TUN（虚拟网卡）＋ 全局模式</strong> 打开；还是连不上，直接把代理软件名字和报错截图问 AI，让它帮你查本地端口设置。</li>
+<li><strong>补做一次 18+ 年龄验证</strong>：登进去以后，如果发现高阶模型灰着选不了，手机或电脑打开 <a href="https://myaccount.google.com/age-verification" target="_blank" rel="noopener"><strong>myaccount.google.com/age-verification</strong></a> 过一次 18 岁人脸自拍验证，通过后彻底退出反重力重登一遍就会放开。</li>
+</ol>
+<hr>
+<h2 id="h2">二、换成全中文界面、四套皮肤和思考过程免费翻译</h2>
+<p>装一个开源小工具 <strong>Obsidian Prism（黑曜棱镜）</strong>（<a href="https://github.com/RMvdesi/obsidian-prism" target="_blank" rel="noopener">GitHub 项目页</a>），就能一次把界面弄舒服：</p>
+<ul>
+<li><strong>全简体中文，更新不掉</strong>：它直接走本地实时加载，不动原版安装包（早年改 <code>app.asar</code> 的老办法每次软件自动更新都会失效），更新反重力后汉化还在；</li>
+<li><strong>四套深浅皮肤 ＋ 进度小试管</strong>：能随手换深浅配色，输入框旁边还会多出一个 512K 上下文小试管，一眼看出这次对话还剩多少空间；</li>
+<li><strong>英文思考过程免费翻成中文</strong>：不用再盯着大段英文猜 AI 正在想什么。</li>
+</ul>
+<p>这套工具依赖电脑里的 Git 和 Node.js（22 及以上版本）。<strong>你不用自己去查电脑里装没装，也不用看懂下面灰框里的英文参数</strong>——直接新开一个反重力对话，把下面这段话整段复制发给它，让它自己查环境、自己装完：</p>
+<pre><code class="language-text">请帮我安装并配置 GitHub 开源项目 https://github.com/RMvdesi/obsidian-prism ，开启简体中文界面、AI 思考过程免费机器翻译和默认黑曜棱镜皮肤。要求：
+1. 先检查我电脑有没有装 Git 和 Node.js 22 及以上版本，缺哪个先帮我装好；
+2. 克隆仓库后执行 npm run install:plugin 部署，并用 node tools/install-plugin.cjs --status 检查守护进程是否正常；
+3. 在插件 config.json 中设好 language: &quot;zh-CN&quot;、lang: &quot;zh-CN&quot;、hostLocalization: &quot;on&quot;、thoughtTranslate: &quot;machine&quot;；
+4. 检查我桌面（含 OneDrive 等自定义桌面路径）、开始菜单和任务栏里的 Antigravity 快捷方式，确认都加上了 --remote-debugging-port=0；
+5. 检查 plugins/obsidian-prism/sidecars/daemon/sidecar.json 里的 command，如果是裸写的 &quot;node&quot;，帮我改成电脑本机 node.exe 的绝对路径；
+6. 全部配完后用大白话告诉我结果，由我自己手动退出再重开一次反重力，不要在对话里强杀进程重启。
+</code></pre>
+<p>等它装好，你<strong>手动完全退出反重力再重新打开</strong>。接着点客户端左下角 <strong>设置 → 外观</strong>，往下滑找到 <strong><code>Obsidian Prism</code></strong>，里面都是点鼠标就能调的选项：</p>
+<ul>
+<li><strong>外观</strong>：四套深浅配色随手切（深空黑曜、暖炭玄岩、白昼冷晶、暖白画册），想切回英文界面也能一键切；</li>
+<li><strong>思考</strong>：在「思考过程转译模式」里选免费的机器翻译，或者切 AI 流式翻译，下面还能选只看中文还是中英双语对照；</li>
+<li><strong>工作台</strong>：输入框右上角默认有两只像素小宠物，嫌晃眼的话进去一键关掉就行；</li>
+<li><strong>Beta</strong>：能换自定义背景壁纸，也能打开「纯聊天模式」（后面第四节会讲怎么切）。</li>
+</ul>
+<figure class="landscape"><img class="shot" width="2400" height="1100" loading="lazy" decoding="async" src="../img/ag-cfg-02-prism-palettes.webp" alt="Obsidian Prism 四套深浅皮肤配色与全简体中文界面预览"><figcaption>Obsidian Prism 四套深浅皮肤配色与全简体中文界面预览 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="2400" height="1350" loading="lazy" decoding="async" src="../img/ag-cfg-03-prism-optics.webp" alt="512K 上下文小试管、5 小时模型配额池与推理光效组件"><figcaption>512K 上下文小试管、5 小时模型配额池与推理光效组件 <span class="lens">· 点图放大</span></figcaption></figure>
+<p><strong>Windows 用户顺手留意两个常见小状况</strong>（真碰上了也不用自己手动改文件，直接把对应的那句丢给反重力让它处理）：</p>
+<ul>
+<li><strong>以前装过旧汉化包、装完后底栏文字叠成一团</strong>：那是旧版直接改了安装包留下的冲突。退出反重力后跑一遍旧汉化包的卸载还原脚本（或把反重力卸载重装一遍），再装黑曜棱镜就干净了。</li>
+<li><strong>侧栏插件启动报错（提示 <code>&#39;ELECTRON_RUN_AS_NODE&#39; is not recognized</code> 或 <code>exit status 1</code>）</strong>：是因为 Windows 下配置文件里只写了 <code>&quot;node&quot;</code> 找不到程序路径。直接发给反重力一句：「帮我把黑曜棱镜 <code>sidecar.json</code> 里的 <code>&quot;node&quot;</code> 改成我电脑上 <code>node.exe</code> 的完整绝对路径」，改完重启即可。</li>
+</ul>
+<hr>
+<h2 id="h3">三、两个顺手的效率插件（按需选装）</h2>
+<p>界面配顺手之后，功能上我平时只留了下面这两个插件，都很轻，不怎么占电脑资源。同样不用自己研究怎么装，想装哪个就把对应那段话发给反重力就行：</p>
+<h3>1. <code>agy-fast</code>：提速、省额度（推荐装）</h3>
+<p>反重力干活时，经常要来回搜好几次文件、改好几处内容再跑检查，一趟下来多走好几轮，慢还费额度。<strong><a href="https://github.com/INK-Q/agy-fast" target="_blank" rel="noopener">agy-fast</a></strong> 会把这些零碎操作打包成一次本地调用，对话轮次少了，响应会快一截，也能少烧不少额度。</p>
+<p><strong>直接复制发给反重力让它帮你装</strong>（装完新开一个对话就生效；以前装过 <code>agy-dart</code> 这类同类插件，留一个就行）：</p>
+<pre><code class="language-text">请帮我按 GitHub 项目 https://github.com/INK-Q/agy-fast 的官方说明在当前电脑为 Antigravity 安装并启用 agy-fast 插件。如果电脑上装过同类旧插件（如 agy-dart）先提醒我避免冲突，装完检查确认生效后告诉我。
+</code></pre>
+<p>习惯自己敲命令的 Windows 用户，也可以直接打开 PowerShell 跑这一行：</p>
+<pre><code class="language-powershell">irm https://raw.githubusercontent.com/INK-Q/agy-fast/main/install.ps1 | iex
+</code></pre>
+<h3>2. <code>Sidecar Studio</code>：右侧栏直接看 Word / PPT / PDF（看习惯选装）</h3>
+<p><strong><a href="https://github.com/burnerous/antigravity-sidecar-studio" target="_blank" rel="noopener">Sidecar Studio</a></strong> 能在反重力右侧栏直接预览 Word、Excel、PPT、PDF、Markdown 和图片视频，看文档时用鼠标划一段字就能直接引用发给 AI 改。如果你平时习惯用本机 WPS 或 Office 打开看，这个不装完全没影响。</p>
+<p><strong>想装的话，同样整段复制发给反重力：</strong></p>
+<pre><code class="language-text">请帮我安装 GitHub 项目 https://github.com/burnerous/antigravity-sidecar-studio （Sidecar Studio 插件）。装完后顺手检查 sidecars/studio/sidecar.json 里的 command，如果是裸写的 &quot;node&quot;，帮我改成电脑本机 node.exe 的完整绝对路径，避免 Windows 侧栏启动报错。配完告诉我怎么打开侧边栏。
+</code></pre>
+<figure class="landscape"><img class="shot" width="1280" height="720" loading="lazy" decoding="async" src="../img/ag-cfg-05-sidecar-workbench.webp" alt="Sidecar Studio 三合一侧边栏：实时高保真预览 Word/PPT/Excel/PDF 文档"><figcaption>Sidecar Studio 三合一侧边栏：实时高保真预览 Word/PPT/Excel/PDF 文档 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1280" height="720" loading="lazy" decoding="async" src="../img/ag-cfg-06-sidecar-quote.webp" alt="在 Sidecar Studio 中预览文档并划词引用直接发给 AI 修改"><figcaption>在 Sidecar Studio 中预览文档并划词引用直接发给 AI 修改 <span class="lens">· 点图放大</span></figcaption></figure>
+<p>另外平时喜欢盯细账、想看每段对话 Token 分布和费用曲线的，也可以把 <a href="https://github.com/ahmetdotsh/agy-context" target="_blank" rel="noopener">agy-context</a> 和 <a href="https://github.com/ahmetdotsh/agy-usage" target="_blank" rel="noopener">agy-usage</a> 的链接发给反重力一起代装；日常使用其实黑曜棱镜自带的小试管就够看了。</p>
+<hr>
+<h2 id="h4">四、平时怎么切换着用最顺手</h2>
+<p>配齐之后不用一套设置硬扛所有事，按手头的活随手切一下最省心：</p>
+<ul>
+<li><strong>写代码 ↔ 纯聊文案</strong>：在黑曜棱镜的 <code>Beta</code> 里打开 Chat 模式后，侧栏顶部会多出「工程模式」和「Chat 模式」切换。平时写长文、聊想法、理资料直接切到 Chat 模式，不用担心 AI 误改项目里的文件；</li>
+</ul>
+<figure class="landscape"><img class="shot" width="2400" height="1350" loading="lazy" decoding="async" src="../img/ag-cfg-04-prism-chat.webp" alt="黑曜棱镜 Chat 纯聊天模式：侧栏顶部分区切换 Code 与 Chat"><figcaption>黑曜棱镜 Chat 纯聊天模式：侧栏顶部分区切换 Code 与 Chat <span class="lens">· 点图放大</span></figcaption></figure>
+<ul>
+<li><strong>轻活、重活分开选模型</strong>：查点资料、改几行字直接用输入框底部的轻量模型，回复快还不心疼额度；遇到复杂方案规划或大改动再切高阶模型；</li>
+<li><strong>手里还有别的 AI 额度想统一接</strong>：再次提醒，<strong>不要拿谷歌号或反重力去挂反代或本地网关（极易封号）</strong>。如果你另外还有 WorkBuddy、Qoder、千问办公、官方 API Key 等其他家额度想收进一个地方共用，再去看 <a href="../magpie/" target="_blank" rel="noopener" class="guide-link"><strong>Magpie（喜鹊）网关使用与配置</strong></a>，谷歌号本身继续直接用官方桌面端就行。</li>
+</ul>
+<hr>
+<h2 id="h5">五、进阶玩法：让反重力在后台指挥 Codex 干重活</h2>
+<p>如果你手里正好也有 ChatGPT Plus 或 Pro 订阅，平时又要写代码、排查 Bug 或折腾复杂项目，很适合把两家搭起来一起用：你平时只管跟反重力一个人对话，让它帮你理需求、看全局、写中文；遇到要大范围翻代码、同时改很多文件、查长日志或者交叉挑毛病的重活，反重力会自动派给电脑后台的 Codex 去干，干完再由反重力帮你检查结果。这样既把 GPT 套餐里自带的额度用起来，又能替反重力省下一大截配额。</p>
+<p>动手前需要先在电脑上装好 Codex 并登录你的 GPT 账号——<strong>不知道怎么装 Codex 的，直接跟反重力说「帮我在本机安装 Codex CLI 并引导我登录」就行</strong>。</p>
+<p>Codex 登好之后，用开源项目 <a href="https://github.com/keli-wen/cospan" target="_blank" rel="noopener">keli-wen/cospan</a> 把两边接通。同样不用自己敲命令，直接把下面这段话复制发给反重力，它会自己读官方教程装好并测通：</p>
+<pre><code class="language-text">请读取 https://raw.githubusercontent.com/keli-wen/cospan/master/docs/INSTALL_FOR_AGENTS.md 的原文内容，按里面的步骤在本机为 Antigravity（agy）安装并校验 cospan，接通本机已登录的 Codex CLI。
+</code></pre>
+<p>装好之后全靠正常说话就能使唤它：</p>
+<ul>
+<li><strong>让 Codex 只查不改（专门挑毛病）</strong>：跟反重力说「把刚才的改动用只读模式派给 Codex 扫一遍，帮我挑边界漏洞和隐藏 Bug，别动我的文件」；</li>
+<li><strong>把重活派给 Codex 干</strong>：跟反重力说「这次要改好几个文件，直接派给后台的 Codex 处理，改完你帮我核对一遍改动并跑下测试再交差」。</li>
+</ul>
+<p>用熟了以后，还可以顺手让反重力把分工规矩记进全局规则里——小活和中文文案反重力自己几秒做完，重活优先丢给 Codex；等 Codex 的 5 小时或 7 天额度快见底（比如用到 80% 就收着点、95% 或触发限流就暂停），就自动切回反重力自己兜底，而且两边都不擅自提交代码或删重要文件。</p>
+<p>这套双端配合更适合经常跑项目、两边都有会员的朋友；平时主要拿来问答和写稿的话，把前面中文界面和 <code>agy-fast</code> 配好就已经够舒服了。</p>
+</main>
+</div>
+<footer class="site-foot"><p>本页为个人整理的学习参考，操作步骤与权益以 Google 官方页面为准。</p></footer>
+</body>
+</html>

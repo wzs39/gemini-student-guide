@@ -449,9 +449,24 @@ body{margin:0;background:#f7f6f2}
 .doc-shell{display:block;max-width:900px;margin:0 auto;padding:32px 20px 60px}
 main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;padding:34px 40px 40px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
 @media(max-width:700px){main.doc-main{padding:20px 16px 26px}}
+
+.site-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:900px;margin:0 auto;padding:16px 20px 0}
+.site-brand{font-weight:700;color:#145E35;text-decoration:none;font-size:15px}
+.site-nav{display:flex;gap:14px;flex-wrap:wrap}
+.site-nav a{font-size:13px;color:#5C584E;text-decoration:none}
+.site-nav a:hover{color:#C4411C}
+.site-foot{max-width:900px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:#7C776B;line-height:1.8}
 </style>
 </head>
 <body>
+<header class="site-top">
+  <a class="site-brand" href="../index.html">Gemini 学生认证与谷歌专区指南</a>
+  <nav class="site-nav">
+    <a href="../google/">谷歌专区目录</a>
+    <a href="../index.html">学生认证主攻略</a>
+    <a href="../gemini-student-unlock/">优惠不可用解锁</a>
+  </nav>
+</header>
 <div class="doc-shell">
 <main class="doc-main">
 <h1>谷歌 Gemini 学生优惠打不开 / 提示不可用怎么办（3 招实测自救排查参考）</h1>
@@ -469,10 +484,10 @@ main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;paddin
 <h2 id="h1"><strong>一、问题现象对照与 10 秒基础快检</strong></h2>
 <h3>1. 不可用 vs 正常可用对照</h3>
 <p>正常去查资格时，打开 <a href="https://one.google.com/ai-student" target="_blank" rel="noopener"><strong>one.google.com/ai-student</strong></a>，如果账号暂时没拿到资格，会看到下面这种「This offer is not available / 此优惠不可用」页面：</p>
-<figure class="landscape"><img class="shot" width="1082" height="477" loading="lazy" decoding="async" src="img/student-unlock-01-unavailable-en.webp" alt="访问学生优惠页提示英文不可用截图"><figcaption>访问学生优惠页提示英文不可用截图 <span class="lens">· 点图放大</span></figcaption></figure>
-<figure class="landscape"><img class="shot" width="1200" height="537" loading="lazy" decoding="async" src="img/student-unlock-02-unavailable-zh.webp" alt="访问学生优惠页提示中文不可用截图"><figcaption>访问学生优惠页提示中文不可用截图 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1082" height="477" loading="lazy" decoding="async" src="../img/student-unlock-01-unavailable-en.webp" alt="访问学生优惠页提示英文不可用截图"><figcaption>访问学生优惠页提示英文不可用截图 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1200" height="537" loading="lazy" decoding="async" src="../img/student-unlock-02-unavailable-zh.webp" alt="访问学生优惠页提示中文不可用截图"><figcaption>访问学生优惠页提示中文不可用截图 <span class="lens">· 点图放大</span></figcaption></figure>
 <p>而有资格的账号，会正常出现「Get student offer」优惠入口：</p>
-<figure class="landscape"><img class="shot" width="1737" height="1158" loading="lazy" decoding="async" src="img/student-unlock-03-available-ok.webp" alt="正常有资格的账号打开后会出现学生优惠按钮"><figcaption>正常有资格的账号打开后会出现学生优惠按钮 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1737" height="1158" loading="lazy" decoding="async" src="../img/student-unlock-03-available-ok.webp" alt="正常有资格的账号打开后会出现学生优惠按钮"><figcaption>正常有资格的账号打开后会出现学生优惠按钮 <span class="lens">· 点图放大</span></figcaption></figure>
 <h3>2. 动手前 10 秒基础快检</h3>
 <p>在试下面 3 招前，先顺手核对这 4 件基础条件：</p>
 <ul>
@@ -480,7 +495,7 @@ main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;paddin
 <li><strong>清理旧订阅</strong>：以前开过旧 Google One 或其他试用会员的，先打开 <a href="https://myaccount.google.com/deleteservices" target="_blank" rel="noopener"><strong>myaccount.google.com/deleteservices</strong></a>，找到 <strong>Google One</strong> 点右侧垃圾桶删干净（不影响邮件与相册）；</li>
 <li><strong>网络节点</strong>：避开中国大陆、香港（HK）、澳门等受限地区，切到稳定的日本、美国或新加坡节点再排查。</li>
 </ul>
-<figure class="landscape"><img class="shot" width="1100" height="547" loading="lazy" decoding="async" src="img/student-01-delete-g1.webp" alt="在删除 Google 服务页找到 Google One，点右侧垃圾桶清理旧订阅"><figcaption>在删除 Google 服务页找到 Google One，点右侧垃圾桶清理旧订阅 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1100" height="547" loading="lazy" decoding="async" src="../img/student-01-delete-g1.webp" alt="在删除 Google 服务页找到 Google One，点右侧垃圾桶清理旧订阅"><figcaption>在删除 Google 服务页找到 Google One，点右侧垃圾桶清理旧订阅 <span class="lens">· 点图放大</span></figcaption></figure>
 <hr>
 <h2 id="h2"><strong>二、方法一：关闭与网络地区不统一的旧付款资料</strong></h2>
 <p>不少用户提前开过支付方式，或者账号里留着中国（CN）、香港（HK）、美国等与当前节点地区不一致的旧付款资料，导致<strong>网络认证地址与支付资料地址不统一</strong>，系统就会把学生优惠入口直接隐藏掉。</p>
@@ -489,7 +504,7 @@ main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;paddin
 <li>如果里面存在与当前节点地区不匹配的旧付款资料，拉到页面最底部点 <strong>「关闭支付资料（Close payments profile）」</strong> 清理干净（如果顶部压根没有「设置」菜单、只显示添加付款方式，说明原本就是空白干净态，直接跳过本招即可）；</li>
 <li>确认代理已开启 <strong>全局 / TUN 模式</strong> 并切好干净节点，用浏览器<strong>无痕窗口</strong> 重新打开 <a href="https://one.google.com/ai-student" target="_blank" rel="noopener"><strong>one.google.com/ai-student</strong></a> 刷新查看是否出现优惠入口。</li>
 </ol>
-<figure class="landscape"><img class="shot" width="1100" height="503" loading="lazy" decoding="async" src="img/student-02-jp-profile.webp" alt="新建日本付款资料后，切回旧付款资料点关闭支付资料，确保只留日本一个"><figcaption>新建日本付款资料后，切回旧付款资料点关闭支付资料，确保只留日本一个 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1100" height="503" loading="lazy" decoding="async" src="../img/student-02-jp-profile.webp" alt="新建日本付款资料后，切回旧付款资料点关闭支付资料，确保只留日本一个"><figcaption>新建日本付款资料后，切回旧付款资料点关闭支付资料，确保只留日本一个 <span class="lens">· 点图放大</span></figcaption></figure>
 <blockquote>
 <p>⚠️ <strong>注意 2 件事</strong>：① 关闭付款资料不可逆，旧区如果还有未用完的 Google Play 礼品卡余额请先确认清楚；② <strong>本招仅适用于还没开通会员的号</strong>，如果号里已经开着有效订阅（尤其是协议/代付订阅），千万不要去关闭支付资料。</p>
 </blockquote>
@@ -501,7 +516,7 @@ main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;paddin
 <li>用手机扫描页面二维码，按提示完成一次本地人脸自拍年龄核验，直到页面显示 <strong>「Your age is verified / 已年满 18 周岁」</strong>；</li>
 <li>回到无痕窗口重新打开或刷新 <a href="https://one.google.com/ai-student" target="_blank" rel="noopener"><strong>one.google.com/ai-student</strong></a> 查看是否刷出入口。</li>
 </ol>
-<figure class="landscape"><img class="shot" width="1024" height="658" loading="lazy" decoding="async" src="img/ag-guide-15-age-verified.webp" alt="Google 年龄验证通过页面显示 Your age is verified"><figcaption>Google 年龄验证通过页面显示 Your age is verified <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1024" height="658" loading="lazy" decoding="async" src="../img/ag-guide-15-age-verified.webp" alt="Google 年龄验证通过页面显示 Your age is verified"><figcaption>Google 年龄验证通过页面显示 Your age is verified <span class="lens">· 点图放大</span></figcaption></figure>
 <blockquote>
 <p>💡 <strong>这招就算没刷出入口也不亏</strong>：因为哪怕后面用别的号开好 Gemini Pro，登录桌面反重力解锁最新高阶模型本来也必须过这一步，早过早省心。</p>
 </blockquote>
@@ -509,27 +524,27 @@ main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;paddin
 <h2 id="h4"><strong>四、方法三：6 步实操用 Google Cloud Shell 验证解锁</strong></h2>
 <h3>第 1 步：打开 Google Cloud 并选「美国」地区</h3>
 <p>登录那个刷不出优惠的 Google 账号，打开：<a href="https://console.cloud.google.com/welcome/new" target="_blank" rel="noopener"><strong>console.cloud.google.com/welcome/new</strong></a>，地区选择 <strong>美国（United States）</strong> 即可。</p>
-<figure class="portrait"><img class="shot" width="828" height="921" loading="lazy" decoding="async" src="img/student-unlock-04-cloud-region.webp" alt="打开 Google Cloud 欢迎页，国家或地区选择美国"><figcaption>打开 Google Cloud 欢迎页，国家或地区选择美国 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="portrait"><img class="shot" width="828" height="921" loading="lazy" decoding="async" src="../img/student-unlock-04-cloud-region.webp" alt="打开 Google Cloud 欢迎页，国家或地区选择美国"><figcaption>打开 Google Cloud 欢迎页，国家或地区选择美国 <span class="lens">· 点图放大</span></figcaption></figure>
 <h3>第 2 步：点击右上角「激活 Cloud Shell」</h3>
 <p>进入控制台后，直接点击右上角的 <strong>「激活 Cloud Shell」</strong> 图标：</p>
-<figure class="landscape"><img class="shot" width="417" height="77" loading="lazy" decoding="async" src="img/student-unlock-05-cloud-shell-btn.webp" alt="点击控制台右上角的激活 Cloud Shell 按钮"><figcaption>点击控制台右上角的激活 Cloud Shell 按钮 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="417" height="77" loading="lazy" decoding="async" src="../img/student-unlock-05-cloud-shell-btn.webp" alt="点击控制台右上角的激活 Cloud Shell 按钮"><figcaption>点击控制台右上角的激活 Cloud Shell 按钮 <span class="lens">· 点图放大</span></figcaption></figure>
 <h3>第 3 步：在弹出窗口点「继续」</h3>
 <p>下方弹出 Cloud Shell 提示框后，点 <strong>「继续」</strong>：</p>
-<figure class="landscape"><img class="shot" width="1051" height="431" loading="lazy" decoding="async" src="img/student-unlock-06-cloud-shell-prompt.webp" alt="点击激活 Cloud Shell 后弹出的继续确认框"><figcaption>点击激活 Cloud Shell 后弹出的继续确认框 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1051" height="431" loading="lazy" decoding="async" src="../img/student-unlock-06-cloud-shell-prompt.webp" alt="点击激活 Cloud Shell 后弹出的继续确认框"><figcaption>点击激活 Cloud Shell 后弹出的继续确认框 <span class="lens">· 点图放大</span></figcaption></figure>
 <h3>第 4 步：弹出验证提示时点「Verify」</h3>
 <p>接着会弹出账号验证提示，点击 <strong>「Verify」</strong>：</p>
-<figure class="landscape"><img class="shot" width="525" height="365" loading="lazy" decoding="async" src="img/student-unlock-07-verify-popup.webp" alt="弹出验证提示框时点击 Verify 继续"><figcaption>弹出验证提示框时点击 Verify 继续 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="525" height="365" loading="lazy" decoding="async" src="../img/student-unlock-07-verify-popup.webp" alt="弹出验证提示框时点击 Verify 继续"><figcaption>弹出验证提示框时点击 Verify 继续 <span class="lens">· 点图放大</span></figcaption></figure>
 <h3>第 5 步：用手机浏览器打开验证链接（不要直接扫码）</h3>
 <p><strong>关键提醒</strong>：这里<strong>不要直接用微信/相机扫二维码</strong>，改用页面下方给的<strong>手机验证短链接</strong>（格式类似 <code>g.co/verify/xxxxxx</code>），手动输入或发到自己手机浏览器里打开：</p>
-<figure class="landscape"><img class="shot" width="1566" height="938" loading="lazy" decoding="async" src="img/student-unlock-08-verify-link.webp" alt="不要直接扫码，复制或输入页面下方的 g.co/verify 短链接到手机浏览器打开"><figcaption>不要直接扫码，复制或输入页面下方的 g.co/verify 短链接到手机浏览器打开 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1566" height="938" loading="lazy" decoding="async" src="../img/student-unlock-08-verify-link.webp" alt="不要直接扫码，复制或输入页面下方的 g.co/verify 短链接到手机浏览器打开"><figcaption>不要直接扫码，复制或输入页面下方的 g.co/verify 短链接到手机浏览器打开 <span class="lens">· 点图放大</span></figcaption></figure>
 <p>在手机上打开后，会看到设备与地区确认提示（<code>Are you trying to verify your info?</code>），点 <strong>「Yes, continue」</strong>，随后手机端会显示 <strong>「Return to your other device to continue」</strong>：</p>
-<figure class="portrait"><img class="shot" width="1197" height="1872" loading="lazy" decoding="async" src="img/student-unlock-09-phone-step1.webp" alt="手机端打开验证链接后点击 Yes, continue 确认"><figcaption>手机端打开验证链接后点击 Yes, continue 确认 <span class="lens">· 点图放大</span></figcaption></figure>
-<figure class="portrait"><img class="shot" width="1193" height="1499" loading="lazy" decoding="async" src="img/student-unlock-10-phone-step2.webp" alt="手机端确认后提示回到原电脑设备继续"><figcaption>手机端确认后提示回到原电脑设备继续 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="portrait"><img class="shot" width="1197" height="1872" loading="lazy" decoding="async" src="../img/student-unlock-09-phone-step1.webp" alt="手机端打开验证链接后点击 Yes, continue 确认"><figcaption>手机端打开验证链接后点击 Yes, continue 确认 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="portrait"><img class="shot" width="1193" height="1499" loading="lazy" decoding="async" src="../img/student-unlock-10-phone-step2.webp" alt="手机端确认后提示回到原电脑设备继续"><figcaption>手机端确认后提示回到原电脑设备继续 <span class="lens">· 点图放大</span></figcaption></figure>
 <p>回到电脑端，页面也会同步显示验证完成：</p>
-<figure class="landscape"><img class="shot" width="1580" height="687" loading="lazy" decoding="async" src="img/student-unlock-11-phone-done.webp" alt="电脑端同步提示验证已通过"><figcaption>电脑端同步提示验证已通过 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1580" height="687" loading="lazy" decoding="async" src="../img/student-unlock-11-phone-done.webp" alt="电脑端同步提示验证已通过"><figcaption>电脑端同步提示验证已通过 <span class="lens">· 点图放大</span></figcaption></figure>
 <h3>第 6 步：回到学生页刷新查看</h3>
 <p>再重新打开或刷新 <a href="https://one.google.com/ai-student" target="_blank" rel="noopener"><strong>one.google.com/ai-student</strong></a>，原本提示不可用的账号就能看到学生优惠入口了：</p>
-<figure class="landscape"><img class="shot" width="1746" height="1131" loading="lazy" decoding="async" src="img/student-unlock-12-refresh-ok.webp" alt="验证完成后刷新学生页，正常显示学生优惠入口"><figcaption>验证完成后刷新学生页，正常显示学生优惠入口 <span class="lens">· 点图放大</span></figcaption></figure>
+<figure class="landscape"><img class="shot" width="1746" height="1131" loading="lazy" decoding="async" src="../img/student-unlock-12-refresh-ok.webp" alt="验证完成后刷新学生页，正常显示学生优惠入口"><figcaption>验证完成后刷新学生页，正常显示学生优惠入口 <span class="lens">· 点图放大</span></figcaption></figure>
 <hr>
 <h2 id="h5"><strong>五、刷出入口之后 &amp; 3 招全走完仍不行怎么接？</strong></h2>
 <h3>1. 成功刷出学生优惠按钮了</h3>

@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<title>最全谷歌账号使用入口与指南：注册、安全、地区、订阅与官方直达</title>
+<style>
+:root{--doc-sans:"PingFang SC","Hiragino Sans GB","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FBFAF6;color:#111110;font:15px/1.78 var(--doc-sans);letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:#145E35;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:#0C3F23}
+a.raw-url{color:#145E35;text-decoration:none;border-bottom:1px solid rgba(20,94,53,.45);word-break:break-all}
+a.raw-url:hover{color:#0C3F23;border-bottom-color:#0C3F23}
+a.guide-link{color:#C4411C;font-weight:700;text-decoration:underline;text-decoration-color:rgba(196,65,28,.45);text-decoration-thickness:1.5px;text-underline-offset:3px;background:rgba(196,65,28,.07);padding:1px 5px;border-radius:5px;transition:background .15s,color .15s}
+a.guide-link:hover{color:#9F3213;background:rgba(196,65,28,.14);text-decoration-color:#9F3213}
+a.relay-action{display:inline-block;max-width:100%;box-sizing:border-box;padding:9px 16px;border-radius:999px;background:#B3441F;color:#FFFDF8;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+a.relay-action:hover,a.relay-action:focus-visible{background:#8E3417;color:#FFFDF8}
+main{max-width:820px;margin:0 auto;padding:34px 22px 60px}
+h1{font-family:var(--doc-sans);font-size:26px;font-weight:700;line-height:1.35;margin:8px 0 8px;letter-spacing:-.01em;color:#111110}
+.crumb{font-size:12px;color:#6B6559;margin:0 0 18px}
+.crumb a{color:#6B6559}
+.doc-tip{margin:8px 0 14px;padding:7px 12px;border-left:2.5px solid #D8D3C4;background:#F7F4EC;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.65;color:#4A463D}
+h2{font-family:var(--doc-sans);font-size:20px;font-weight:700;line-height:1.45;margin:34px 0 12px;padding-top:14px;border-top:1px solid #E6E1D3;scroll-margin-top:70px;color:#111110}
+h3{font-family:var(--doc-sans);font-size:16.5px;font-weight:700;line-height:1.5;margin:24px 0 8px;color:#111110}
+h1 strong,h2 strong,h3 strong,h4 strong{font-weight:inherit;color:inherit}
+strong{color:#0A0A09;font-weight:700}
+a strong,a b{color:inherit}
+p{margin:11px 0}
+ul,ol{padding-left:22px;margin:11px 0}
+li{margin:6px 0}
+hr{border:0;border-top:1px solid #EDE9DE;margin:30px 0}
+img{max-width:100%;height:auto;display:block;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE}
+.table-wrap{overflow-x:auto;margin:18px 0}
+.table-wrap table,table{width:100%;border-collapse:collapse;margin:0;font-size:14px;line-height:1.68;display:block;overflow-x:auto}
+th,td{border:1px solid #E4E0D4;padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#F5F2E9;font-weight:650;white-space:nowrap}
+tr:nth-child(even) td{background:#FCFBF7}
+/* 窄屏：宽表横向拖动会把右侧「快速直达入口」藏到屏幕外，改成每行一张卡片，入口直接可见 */
+@media(max-width:640px){
+body{font-size:15.5px;line-height:1.78}
+main{padding:20px 16px 48px}
+h1{font-size:23px}
+h2{font-size:19px;margin:30px 0 11px}
+h3{font-size:16.5px}
+.toc{font-size:13.5px;padding:12px 14px}
+blockquote,.callout{font-size:14.5px}
+.table-wrap{overflow:visible}
+.table-wrap table,table{display:block;overflow:visible;border:0;margin:14px 0;font-size:14.5px}
+thead{display:none}
+tbody,tr,td{display:block;width:auto}
+tr{border:1px solid #E4E0D4;border-radius:12px;background:#fff;margin:0 0 12px;padding:4px 0;box-shadow:0 1px 2px rgba(22,21,15,.04)}
+td{border:0;border-top:1px dashed #EDE9DE;padding:7px 13px 8px;background:transparent!important}
+tr td:first-child{border-top:0;padding:11px 13px 4px;font-size:16.5px;font-weight:700;line-height:1.5}
+td::before{content:attr(data-label);display:block;font-size:11px;color:#8A8577;letter-spacing:.06em;margin-bottom:2px;font-weight:400}
+tr td:first-child::before{display:none}
+td[data-cta]{background:#F5F2E9!important;border-top:0;border-radius:9px;margin:9px 10px;padding:11px 12px;font-weight:600}
+td[data-cta]::before{display:none}
+td p:first-child{margin-top:0}
+td p:last-child{margin-bottom:0}
+}
+blockquote{margin:16px 0;padding:9px 15px;border-left:3.5px solid #C4BDA8;background:#F5F2E9;border-radius:0 8px 8px 0;font-size:14.5px;line-height:1.75;color:#26241F}
+blockquote p{margin:6px 0}
+:not(pre)>code{font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",Consolas,ui-monospace,monospace;font-size:.92em;font-weight:500;color:#1A1815;background:#EFEBE0;padding:1px 6px;border-radius:5px}
+pre{font-family:Consolas,"Cascadia Mono","SFMono-Regular","Microsoft YaHei UI",monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#1A1815;background:#F1EEE2;border:1px solid #E4E0D4;padding:13px 15px;border-radius:10px;overflow-x:auto}
+pre code{font-family:inherit;font-size:inherit;background:none;padding:0;border-radius:0;font-weight:400}
+.callout{display:block;background:#F5F2E9;border:1px solid #E4E0D4;border-radius:12px;padding:12px 16px;margin:18px 0;font-size:14.5px;line-height:1.75;color:#1E1C18}
+.callout .em{margin-right:6px;vertical-align:text-bottom;color:#9E3218}
+.callout p:first-of-type{margin-top:4px}
+.callout.callout-alert { background: #FDF3EF; border-color: rgba(179,68,31,.38); border-left: 4px solid #B3441F; }
+.next-card{position:relative;cursor:pointer;margin:16px 0 20px;padding:18px 20px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:1.5px solid rgba(196,65,28,.32);border-left:5px solid #C4411C;box-shadow:0 10px 24px -16px rgba(196,65,28,.40);transition:transform .18s ease,box-shadow .18s ease}
+.next-card:hover{transform:translateY(-1px)}
+.next-card-body{flex:1;min-width:0}
+.next-card-badge{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.03em;margin-bottom:7px;background:#FDE0CF;color:#9E3112}
+.next-card-title{display:block;font-size:16.5px;font-weight:800;line-height:1.4;color:#111110;margin:0 0 4px}
+.next-card-desc{font-size:13.5px;line-height:1.62;color:#424039;margin:0}
+.next-card-btn{position:static;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:800;text-decoration:none!important;white-space:nowrap;background:#C4411C;color:#FFFDF8;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:background .15s,box-shadow .15s}
+.next-card-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.next-card-desc a { position: relative; z-index: 2; }
+.next-card:hover .next-card-btn,.next-card-btn:focus-visible{background:#9F3213;color:#fff}
+details{background:#F7F4EC;border:1px solid #E4E0D4;border-radius:12px;padding:12px 18px;margin:20px 0;scroll-margin-top:76px;transition:all .2s ease}
+details[open]{background:#FFFDF7;border-color:#C8C2B3;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+summary{font-weight:600;font-size:14.5px;color:#16150F;cursor:pointer;outline:none;user-select:none;display:flex;align-items:center;gap:6px;line-height:1.6}
+summary:hover{color:#B84224}
+details[open] summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px dashed #E4E0D4}
+.details-close{margin-top:14px;padding:8px 12px;background:rgba(184,66,36,.06);color:#B84224;border-radius:6px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s ease}
+.details-close:hover{background:#B84224;color:#fff}
+details.pro-fold{background:linear-gradient(135deg,#FFF5EB 0%,#FDE9D7 100%);border:2px solid rgba(196,65,28,.42);border-left:6px solid #C4411C;border-radius:14px;padding:18px 22px;margin:24px 0;box-shadow:0 10px 26px -16px rgba(196,65,28,.45)}
+details.pro-fold:hover{border-color:#C4411C}
+details.pro-fold[open]{background:#FFFDF7;border-color:rgba(196,65,28,.45)}
+details.pro-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:2px 0;list-style:none}
+details.pro-fold>summary::-webkit-details-marker{display:none}
+.pro-fold-head{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.pro-fold-title{font-size:17.5px;font-weight:800;color:#16150F;line-height:1.4}
+.pro-fold-sub{font-size:13.5px;font-weight:500;color:#5C5449;line-height:1.5}
+.pro-fold-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:999px;background:#C4411C;color:#FFFDF8;font-size:14.5px;font-weight:800;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(196,65,28,.65);transition:transform .15s,background .15s}
+details.pro-fold>summary:hover .pro-fold-btn{background:#9F3213;transform:translateY(-1px)}
+.pro-fold-btn::after{content:"点击展开查看 ▾"}
+details.pro-fold[open] .pro-fold-btn{background:#16150F;box-shadow:none}
+details.pro-fold[open] .pro-fold-btn::after{content:"点击收起 ▴"}
+@media (max-width:640px){details.pro-fold{padding:15px 16px}.pro-fold-title{font-size:16px}.pro-fold-btn{width:100%;justify-content:center}}
+.trial-hint{margin:0 0 12px;font-size:13.5px;line-height:1.7}
+.trial-url{background:#F1EEE2;border:1px solid #E4E0D4;border-radius:8px;padding:12px 14px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text}
+.toc{background:#fff;border:1px solid #E4E0D4;border-radius:12px;padding:14px 17px;margin:22px 0 8px;font-size:13.5px;line-height:1.7}
+.toc b{display:block;font-size:12.5px;color:#5C574B;font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.toc ol{margin:0;padding-left:18px}
+.toc li{margin:4px 0}
+.toc a{text-decoration:none}
+.idx{list-style:none;padding:0;margin:22px 0}
+.idx li{border:1px solid #E4E0D4;border-radius:14px;background:#fff;padding:14px 16px;margin:10px 0}
+.idx a{display:block;text-decoration:none}
+.idx b{display:block;font-size:16px;color:#16150F;margin-bottom:2px}
+.idx span{display:block;font-size:13.5px;color:#5C584E;line-height:1.65}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding-top:24px;border-top:1px solid #EDE9DE}
+.cta a{display:inline-block;padding:10px 18px;border-radius:999px;font-size:14px;text-decoration:none;border:1px solid #16150F;color:#16150F;background:#fff;transition:background .18s,color .18s,border-color .18s}
+.cta a:hover{background:#F5F2E9}
+.cta a.solid{background:#16150F;color:#F6F2E6}
+.cta a.solid:hover{background:#1F4D2E;border-color:#1F4D2E}
+.auto-rel{margin:36px 0 0;padding:20px 22px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.auto-rel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.auto-rel-h b{font-family:var(--doc-sans);font-size:17px;color:#111110;letter-spacing:-.01em}
+.auto-rel-h span{font-size:12px;color:#7C776B}
+.auto-rel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+@media(max-width:640px){.auto-rel{padding:16px 14px}.auto-rel-list{grid-template-columns:1fr}}
+.auto-rel-list li{margin:0}
+.auto-rel-list a{display:flex;flex-direction:column;gap:3px;height:100%;padding:13px 15px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;text-decoration:none;color:#16150F;transition:border-color .18s,transform .18s,box-shadow .18s}
+.auto-rel-list a:hover{border-color:#1F4D2E;transform:translateY(-1px);box-shadow:0 8px 20px -14px rgba(22,21,15,.28)}
+.auto-rel-list .rel-tg{align-self:flex-start;font-size:10.5px;font-weight:700;color:#1F4D2E;background:#EBF3ED;border-radius:999px;padding:1px 8px;margin-bottom:2px}
+.auto-rel-list strong{font-size:14.5px;line-height:1.4;color:#16150F}
+.auto-rel-list small{font-size:12.5px;color:#5C584E;line-height:1.55}
+footer{border-top:1px solid #E4E0D4;padding:26px 22px 40px;text-align:center;font-size:12.5px;color:#7C776B;line-height:2}
+footer a{color:#5C584E}
+/* 回到顶部：教程正文长，往下翻一段才出现（2026-11-11 补齐，与主站同款交互） */
+.to-top{position:fixed;right:20px;bottom:24px;z-index:50;width:46px;height:46px;border-radius:50%;
+  border:1px solid #D8D3C4;background:#16150F;color:#FBFAF6;font-size:20px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;
+  transform:translateY(8px);transition:opacity .2s,transform .2s;box-shadow:0 10px 24px -12px rgba(22,21,15,.4)}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:#1F4D2E}
+@media(max-width:560px){.to-top{right:16px;bottom:18px;width:44px;height:44px}}
+/* ===== 2026-11-19 图片与灯箱定稿 + 2026-11-29 清晰度/15px/1240px 同步 =====
+   电脑正文栏放宽到 1240px、表格恢复撑满宽度；竖图 300px、横图 600px、长图限高、超长图折叠、点图放大；
+   手机保留满幅图片与原卡片结构，仅同步清晰字体与微调字号。 */
+@media(min-width:641px){
+main{max-width:1240px;padding:34px 28px 60px}
+.table-wrap table,table{display:table;width:100%;border-collapse:collapse}
+figure{margin:22px auto;padding:0;width:600px;max-width:100%}
+figure.portrait{width:300px}
+figure.landscape{width:600px}
+figure .shot{display:block;width:100%;max-width:100%;height:auto;margin:0 auto;cursor:zoom-in;border-radius:10px;border:1px solid #EDE9DE;transition:box-shadow .18s ease}
+figure .shot:hover{box-shadow:0 6px 22px -12px rgba(22,21,15,.35)}
+figcaption{display:block;width:100%;margin:8px auto 0;font-size:13px;line-height:1.65;color:#7C776B;text-align:center}
+figcaption .lens{color:#1F4D2E;border-bottom:1px solid rgba(31,77,46,.3);cursor:zoom-in}
+figure.tall .shot{height:78vh;max-height:760px;object-fit:contain;object-position:top center;background:#fff}
+figure.tall::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+figure.huge .shot{display:none}
+figure.huge .huge-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;margin:0 auto;background:#F5F2E9;border:1px dashed #C8C2B3;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#4A473F}
+figure.huge .huge-note b{color:#16150F;font-weight:600}
+figure.huge .huge-note .open{background:#fff;border:1px solid #16150F;border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+figure.huge figcaption{display:none}
+figure.huge.open .shot{display:block;height:78vh;max-height:760px;object-fit:contain;object-position:top center;margin-top:12px;cursor:zoom-in}
+figure.huge.open figcaption{display:block}
+figure.huge.open::after{content:"长图 · 点开看完整界面";display:block;width:100%;margin:6px auto 0;font-size:12px;color:#7C776B;text-align:center}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(16,15,10,.92);display:none;overflow:auto;padding:28px 16px 48px;text-align:center}
+.lb.show{display:block}
+.lb .lbbar{position:sticky;top:0;z-index:2;max-width:1400px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#F6F2E6;font-size:13px;background:rgba(16,15,10,.85);padding:8px 14px;border-radius:8px}
+.lb .lbbar .x{cursor:pointer;border:1px solid rgba(246,242,230,.5);border-radius:999px;padding:2px 12px}
+.lb img{display:block;max-width:none;width:auto;height:auto;margin:0 auto;border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.5);cursor:zoom-out}
+.lb .cap{max-width:1200px;margin:14px auto 0;color:#D8D3C4;font-size:13px;line-height:1.7}
+}
+/* 手机：figure 只按满幅展示，图注/折叠条/灯箱一律不出现 */
+@media(max-width:640px){
+.next-card{flex-direction:column;align-items:stretch;gap:12px;padding:15px 16px}
+.next-card-btn{width:100%;padding:11px 16px}
+figure{margin:0;padding:0;width:auto}
+figure .shot{width:auto;max-width:100%;height:auto;margin:16px auto;border-radius:10px;border:1px solid #EDE9DE;cursor:default}
+figcaption,.huge-note,figure.tall::after,figure.huge.open::after{display:none!important}
+figure.tall .shot,figure.huge.open .shot{height:auto;max-height:none;object-fit:fill}
+.lb{display:none!important}
+}
+
+.stb-topbar {
+  position: sticky; top: 0; z-index: 70;
+  width: 100%;
+  background: rgba(247, 242, 232, 0.86);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border-bottom: 1px solid rgba(23, 20, 16, 0.09);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  color: #171410;
+  line-height: 1.5;
+}
+.stb-topbar a { color: inherit; text-decoration: none; }
+.stb-in { max-width: 1200px; margin: 0 auto; padding: 9px 22px; display: flex; align-items: center; gap: 10px; box-sizing: border-box; }
+.stb-brand { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.stb-logo {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(145deg, #FFFDF8 0%, #F1DFC7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 5px 12px -7px rgba(179, 68, 31, 0.45);
+}
+.stb-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; color: #171410; }
+.stb-nav { display: flex; align-items: center; gap: 3px; margin-left: 8px; overflow-x: auto; scrollbar-width: none; }
+.stb-nav::-webkit-scrollbar { display: none; }
+.stb-nav a {
+  padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+  color: #5B5346; white-space: nowrap;
+  transition: background 0.16s, color 0.16s;
+}
+.stb-nav a:hover { background: rgba(179, 68, 31, 0.08); color: #B3441F; }
+.stb-nav a.on { background: rgba(179, 68, 31, 0.13); color: #9E3218; font-weight: 700; }
+.stb-nav a.stb-pools { color: #7A6F60; background: rgba(255, 253, 248, 0.46); border: 1px solid rgba(201, 161, 113, 0.24); }
+.stb-nav a.stb-pools.on { color: #9E3218; background: rgba(179, 68, 31, 0.10); border-color: rgba(179, 68, 31, 0.28); font-weight: 700; }
+.stb-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; flex: none; }
+.stb-topbar .stb-shop {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+  background: linear-gradient(135deg, #FFF8E9, #F7E5C9); border: 1px solid rgba(201, 161, 113, 0.74);
+  color: #9E3218; font-size: 12px; font-weight: 650; white-space: nowrap;
+  box-shadow: inset 0 1px rgba(255,255,255,0.8);
+  transition: background 0.16s, border-color 0.16s, transform 0.16s;
+}
+.stb-topbar .stb-shop:hover { border-color: #BA5938; background: #FFEFDA; color: #8E3417; transform: translateY(-1px); }
+.stb-rss {
+  display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: #5B5346;
+  background: rgba(255, 253, 248, 0.78); border: 1px solid rgba(23, 20, 16, 0.16);
+  white-space: nowrap; transition: background 0.16s, color 0.16s;
+}
+.stb-rss:hover { background: #fff; color: #B3441F; }
+.stb-start {
+  display: inline-flex; align-items: center; gap: 4px; padding: 6px 13px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; color: #fff !important;
+  background: linear-gradient(135deg, #B84224, #9E3218); white-space: nowrap;
+  transition: filter 0.16s, transform 0.16s;
+}
+.stb-start:hover { filter: brightness(1.06); }
+.stb-start.on { background: linear-gradient(135deg, #9E3218, #7E2410); box-shadow: 0 0 0 3px rgba(179, 68, 31, 0.22); }
+@media (max-width: 720px) {
+  .stb-in { padding: 8px 14px; flex-wrap: wrap; gap: 6px 8px; }
+  .stb-nav { order: 3; width: 100%; margin-left: 0; padding-top: 5px; border-top: 1px solid rgba(23, 20, 16, 0.09); }
+  .stb-rss { display: none; }
+  .stb-topbar .stb-shop { padding: 5px 10px; gap: 4px; }
+}
+@media (max-width: 380px) {
+  .stb-actions { gap: 5px; }
+  .stb-topbar .stb-shop { padding: 5px 8px; font-size: 11.5px; }
+}
+@media (max-width: 340px) {
+  .stb-shop svg { display: none; }
+}
+
+.rails-wrap{display:flex;flex-direction:column;gap:16px;margin:28px 0 0}
+.rail-box{padding:16px 18px 14px;border-radius:16px;background:#F6F3EA;border:1px solid #E4E0D4}
+.rail-box.paid{background:linear-gradient(135deg,#FDF8F0,#F6EBDD);border-color:rgba(179,68,31,.24)}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 11px}
+.rail-title{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rail-title b{font-family:Georgia,"Songti SC",serif;font-size:16.5px;color:#16150F}
+.rail-cnt{font-size:11.5px;color:#7C776B}
+.rail-ctrl{display:flex;align-items:center;gap:6px}
+.rail-btn{width:28px;height:28px;border-radius:999px;border:1px solid rgba(23,20,16,.16);background:#FFFDF8;color:#16150F;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.rail-btn:hover{border-color:#B3441F;color:#B3441F;background:#fff}
+.rail-all{font-size:12.5px;font-weight:700;color:#1F4D2E;text-decoration:none;margin-left:4px;white-space:nowrap}
+.rail-box.paid .rail-all{color:#B3441F}
+.rail-all:hover{text-decoration:underline}
+
+.rail-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin;scrollbar-color:rgba(23,20,16,.18) transparent}
+.rail-track::-webkit-scrollbar{height:5px}
+.rail-track::-webkit-scrollbar-thumb{background:rgba(23,20,16,.18);border-radius:999px}
+.rail-track::-webkit-scrollbar-track{background:transparent}
+
+.rcard{flex:0 0 226px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:13px 14px;border-radius:12px;background:#FFFDF9;border:1px solid rgba(23,20,16,.10);text-decoration:none;color:#16150F;transition:border-color .16s,transform .16s,box-shadow .16s}
+.rcard:hover{border-color:#1F4D2E;transform:translateY(-2px);box-shadow:0 8px 18px -14px rgba(22,21,15,.35);color:#16150F;text-decoration:none}
+.rail-box.paid .rcard{border-color:rgba(179,68,31,.15)}
+.rail-box.paid .rcard:hover{border-color:#B3441F;box-shadow:0 8px 18px -14px rgba(179,68,31,.42)}
+
+.rc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rc-tag{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:999px;color:#1F4D2E;background:#EBF3ED;white-space:nowrap}
+.rail-box.paid .rc-tag{color:#7C5329;background:rgba(201,161,113,.22)}
+.rc-pin{font-size:10.5px;font-weight:700;color:#B3441F}
+.rc-price{font-family:Georgia,serif;font-size:12.5px;font-weight:700;color:#B3441F;background:rgba(179,68,31,.10);border:1px solid rgba(179,68,31,.20);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.rcard strong{font-size:14.5px;line-height:1.35;color:#16150F;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.rcard small{font-size:12.2px;line-height:1.5;color:#5C584E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.rc-go{margin-top:auto;padding-top:2px;font-size:12px;font-weight:700;color:#1F4D2E}
+.rail-box.paid .rc-go{color:#B3441F}
+
+.rcard.more-end{flex:0 0 156px;justify-content:center;align-items:center;text-align:center;background:rgba(255,253,248,.65);border-style:dashed;color:#5C584E}
+.rcard.more-end strong{font-size:13.5px}
+
+.site-strip{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:#FFFDF8;border:1px solid #E4E0D4;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.site-strip-lbl{font-size:12px;font-weight:700;color:#7C776B}
+.site-strip-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.site-strip-links a{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:#16150F;text-decoration:none;padding:5px 11px;border-radius:999px;background:#F6F3EA;border:1px solid rgba(23,20,16,.10);transition:all .15s}
+.site-strip-links a:hover{border-color:#B3441F;color:#B3441F;background:#FFFDF8;text-decoration:none}
+.site-strip-links a.hot{background:#B3441F;color:#fff;border-color:#B3441F}
+.site-strip-links a.hot:hover{background:#8E3417;color:#fff}
+
+.contact-tail{margin:24px 0 0;padding-top:16px;border-top:1px dashed #DFDACE}
+.contact-tail h3{margin-top:0}
+
+@media(max-width:640px){
+  .rail-box{padding:14px 12px 12px}
+  .rail-btn{display:none}
+  .rcard{flex:0 0 210px}
+}
+.deal-guide-card{margin:16px 0 0;padding:15px 18px;border-radius:14px;background:linear-gradient(135deg,#F2F7F3,#E8F1EB);border:1px solid rgba(31,77,46,.22)}
+.dg-head{font-size:14.5px;font-weight:700;color:#163822;margin:0 0 6px}
+.dg-desc{font-size:13px;line-height:1.6;color:#3E5445;margin:0 0 11px}
+.dg-actions{display:flex;flex-wrap:wrap;gap:8px}
+.dg-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;background:#1F4D2E;color:#fff;border:1px solid #1F4D2E;transition:background .15s}
+.dg-btn:hover{background:#153820;color:#fff;text-decoration:none}
+.dg-pool{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:600;text-decoration:none;background:#fff;color:#1F4D2E;border:1px solid rgba(31,77,46,.32);transition:all .15s}
+.dg-pool:hover{border-color:#1F4D2E;background:#F6FBF7;color:#153820;text-decoration:none}
+
+html, body { overflow-x: clip; }
+body { background: #F7F2E8 !important; color: #171410; }
+.doc-shell {
+  max-width: none; margin: 0 auto; padding: 26px 24px 0;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,930px) minmax(224px,1fr); gap: 0; align-items: start;
+}
+main.doc-main {
+  grid-column: 2;
+  margin: 0 !important; max-width: none !important; width: 100%; min-width: 0;
+  background: rgba(255,253,248,.88); border: 1px solid rgba(255,255,255,.90); border-radius: 20px;
+  padding: 26px 34px 44px !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.96) inset, 0 3px 8px rgba(60,38,20,.05), 0 24px 46px -30px rgba(60,38,20,.38);
+}
+main.doc-main pre, main.doc-main .table-wrap, main.doc-main table { max-width: 100%; }
+main.doc-main pre { overflow-x: auto; }
+main.doc-main img { max-width: 100%; height: auto; }
+.diy-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; margin: 18px 0 24px; }
+.diy-col {
+  min-width: 0; background: #FFFDF8; border: 1px solid #E4E0D4; border-radius: 14px;
+  padding: 18px 18px 14px; box-shadow: 0 2px 10px -8px rgba(60, 38, 20, .22);
+}
+.diy-col-b { background: #FFFDF6; border-color: #E2CEB5; }
+.diy-col-badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; margin-bottom: 4px;
+  background: #FDE0CF; color: #9E3218; font-size: 11.5px; font-weight: 700; line-height: 1.5;
+}
+.diy-col h3 { margin: 4px 0 8px; }
+.diy-col h4 { margin: 16px 0 6px; line-height: 1.5; }
+.diy-col blockquote, .diy-col p { margin: 8px 0; }
+.diy-col blockquote p { margin: 0; }
+.diy-col pre { margin: 10px 0; white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+.diy-col figure, .diy-col figure.portrait { width: 100%; max-width: 280px; margin: 12px auto; }
+.crumb { margin: 0 0 14px; font-size: 12.5px; color: #8D8476; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.crumb a { color: #5B5346; text-decoration: none; font-weight: 600; }
+.crumb a:hover { color: #9E3218; }
+.doc-hub-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap;
+  margin: 0 0 16px; padding: 9px 13px; border-radius: 12px;
+  background: rgba(247,242,232,.62);
+  border: 1px solid rgba(23,20,16,.09);
+}
+.doc-hub-kicker { display: inline-block; font-size: 11px; font-weight: 650; color: #9E3218; letter-spacing: .03em; margin-bottom: 1px; }
+.doc-hub-info p { margin: 0; font-size: 12px; color: #5B5346; line-height: 1.45; }
+.doc-hub-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: none; }
+.doc-hub-primary, .doc-hub-home {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; text-decoration: none !important; white-space: nowrap; transition: all .18s;
+}
+.doc-hub-primary {
+  background: rgba(179,68,31,.09); color: #9E3218 !important; border: 1px solid rgba(179,68,31,.20);
+}
+.doc-hub-primary:hover { background: #9E3218; color: #fff !important; border-color: #9E3218; }
+.doc-hub-home { background: rgba(255,253,248,.86); color: #3F3930 !important; border: 1px solid rgba(23,20,16,.13); }
+.doc-hub-home:hover { border-color: #9E3218; color: #9E3218 !important; }
+
+.doc-side {
+  grid-column: 3; justify-self: start; width: 200px; margin-left: 24px;
+  position: sticky; top: 76px; min-width: 0; opacity: .72; transition: opacity .2s ease;
+}
+.doc-side:hover, .doc-side:focus-within { opacity: 1; }
+.doc-side-panel {
+  overflow: hidden; padding: 11px 12px; border-radius: 12px;
+  background: rgba(255,253,248,.34); border: 1px solid rgba(23,20,16,.065);
+  box-shadow: none;
+}
+.doc-side h2 {
+  border: 0 !important; padding: 0 !important; margin: 0 0 6px !important;
+  font: 600 11px/1.4 system-ui, sans-serif !important;
+  color: #9A9184 !important; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.doc-side h2 span { font: 500 10.5px/1.4 system-ui, sans-serif; color: #9A9184; background: none; padding: 0; }
+.doc-sib-list { display: flex; flex-direction: column; gap: 1px; width: 100%; min-width: 0; margin: 0; }
+.doc-sib-item {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  width: 100%; min-width: 0; overflow: hidden; box-sizing: border-box;
+  padding: 4px 5px; border-radius: 6px; text-decoration: none !important; color: #5B5346 !important;
+  background: transparent; border: 0; font-size: 11.5px; transition: background .16s, color .16s;
+}
+.doc-sib-item:hover { background: rgba(179,68,31,.05); color: #9E3218 !important; }
+.doc-sib-item b {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11.5px; font-weight: 500; line-height: 1.35;
+}
+.doc-sib-item em { font-style: normal; flex: none; font-size: 10.5px; font-weight: 500; color: #9A9184; background: none; padding: 0; white-space: nowrap; }
+.doc-side-more {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 5px;
+  font-size: 11.5px; font-weight: 600; color: #A64829 !important; text-decoration: none !important;
+}
+.doc-side-more:hover { text-decoration: underline !important; }
+.doc-side-divider { margin: 8px 0; border-top: 1px solid rgba(23,20,16,.07); }
+.doc-side-actions { display: grid; gap: 5px; }
+.doc-side-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%;
+  padding: 5px 8px; border-radius: 8px; text-decoration: none !important; font-size: 11.5px; font-weight: 550;
+  background: rgba(255,253,248,.50); border: 1px solid rgba(23,20,16,.09); color: #5B5346 !important;
+  transition: border-color .16s, color .16s, background .16s;
+}
+.doc-side-btn:hover { border-color: rgba(179,68,31,.35); color: #9E3218 !important; background: #FFFDF8; }
+.doc-side-links {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px;
+  margin-top: 7px; font-size: 11px; color: #9A9184;
+}
+.doc-side-links a { color: #6E6557 !important; text-decoration: none !important; font-weight: 500; }
+.doc-side-links a:hover { color: #9E3218 !important; }
+@media (min-width:1600px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) minmax(0,1060px) minmax(244px,1fr); }
+  .doc-side { width: 208px; margin-left: 36px; }
+}
+@media (max-width:1320px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr) 200px; gap: 24px; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 2; width: 100%; margin-left: 0; }
+}
+@media (max-width:1080px) {
+  .doc-shell { grid-template-columns: minmax(0,1fr); gap: 18px; padding: 20px 16px 0; }
+  main.doc-main { grid-column: 1; }
+  .doc-side { grid-column: 1; width: auto; margin-left: 0; position: static; opacity: 1; }
+}
+@media (max-width: 860px) {
+  .diy-split { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width:640px) {
+  .doc-shell { padding: 14px 12px 0; }
+  main.doc-main { padding: 18px 15px 30px !important; border-radius: 16px; }
+  .doc-hub-bar { padding: 9px 12px; }
+  .doc-hub-actions { width: 100%; }
+  .doc-hub-primary, .doc-hub-home { flex: 1 1 auto; justify-content: center; }
+  .diy-col figure, .diy-col figure.portrait { max-width: none; margin: 0; }
+}
+.rail-title b,.hp-entry h3,.mp-entry h3{font-family:var(--doc-sans)!important}
+/* ---- 独立页面补充样式 ---- */
+body{margin:0;background:#f7f6f2}
+.site-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:900px;margin:0 auto;padding:16px 20px 0}
+.site-brand{font-weight:700;color:#145E35;text-decoration:none;font-size:15px}
+.site-nav{display:flex;gap:14px;flex-wrap:wrap}
+.site-nav a{font-size:13px;color:#5C584E;text-decoration:none}
+.site-nav a:hover{color:#C4411C}
+.doc-shell{display:block;max-width:900px;margin:0 auto;padding:20px 20px 60px}
+main.doc-main{background:#fff;border:1px solid #e7e3d8;border-radius:18px;padding:34px 40px 40px;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+main.doc-main .crumb{font-size:12px;color:#6B6559}
+main.doc-main .next-card,main.doc-main .doc-hub-bar,main.doc-main .doc-tip{display:none}
+.site-foot{max-width:900px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:#7C776B;line-height:1.8}
+@media(max-width:700px){main.doc-main{padding:20px 16px 26px}}
+
+</style>
+</head>
+<body>
+<header class="site-top">
+  <a class="site-brand" href="../index.html">Gemini 学生认证与谷歌专区指南</a>
+  <nav class="site-nav">
+    <a href="../google/">谷歌专区目录</a>
+    <a href="../index.html">学生认证主攻略</a>
+    <a href="../gemini-student-unlock/">优惠不可用解锁</a>
+  </nav>
+</header>
+<div class="doc-shell">
+<main class="doc-main">
+<h1>最全谷歌账号使用入口与指南：注册、安全、地区、订阅与官方直达</h1>
+<nav class="toc"><b>本页目录</b><ol><li><a href="#h1">一、谷歌官方常用入口直达表</a></li><li><a href="#h2">二、账号注册与账号类型</a></li><li><a href="#h3">三、账号安全、验证方式与新设备保护机制</a></li><li><a href="#h4">四、网络环境与 Google 的四个「地区」概念</a></li><li><a href="#h5">五、付款资料、订阅管理、退款与解绑</a></li><li><a href="#h6">六、Google 家庭组规则与管理</a></li><li><a href="#h7">七、常见提示与官方处理路径</a></li><li><a href="#h8">八、日常维护总结</a></li></ol></nav>
+<hr>
+<p>这一页汇总了谷歌账号从注册、基础资料、安全与恢复、地区与付款、订阅退款、各类解绑、家庭组到账号找回的 <strong>39 个官方直达入口</strong>，并结合 Google 官方支持文档与常见使用场景，把每个环节的作用、操作路径和官方限制条件讲清楚。</p>
+<p>无论你是刚准备注册新号，还是想查某个藏在多层菜单里的后台设置，都可以先从下面的总览定位到对应部分。</p>
+<div class="callout"><p><svg class="em" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7.5V11m0-6v.1"/></svg><strong>【本页内容导航（总 — 分 — 总）】</strong></p>
+<ul>
+<li><strong>一、谷歌官方常用入口直达表</strong>：39 个实测可用的官方页面，按场景分成 5 张表，点右侧按钮直接进入；</li>
+<li><strong>二、账号注册与账号类型</strong>：个人号与组织号的区别、主号与测试号分工、注册时的环境与验证要点；</li>
+<li><strong>三、账号安全、验证方式与新设备保护</strong>：官方约 7 天安全等待期、两步验证、10 个备用码、Passkey 与 2 年不活跃政策；</li>
+<li><strong>四、网络环境与四个「地区」概念</strong>：访问 IP、付款资料国家、账号关联地区、Google Play 商店地区各自管什么；</li>
+<li><strong>五、付款资料、订阅管理、退款与解绑</strong>：计费周期、48 小时自助退款、移除单张卡与永久关闭付款资料的区别；</li>
+<li><strong>六、Google 家庭组规则与管理</strong>：6 人共享、隐私隔离、同区要求与 12 个月换组冷却限制；</li>
+<li><strong>七、常见提示与官方处理路径</strong>：8 种常见提示的对应原因与直达处理方式；</li>
+<li><strong>八、日常维护总结</strong>：收拢日常用号最关键的 4 项习惯。</li>
+</ul>
+</div>
+<hr>
+<h2 id="h1">一、谷歌官方常用入口直达表</h2>
+<p>以下链接均已核实可正常跳转（未登录时会先跳转 Google 登录页，登录后自动进入目标页面）。手机端浏览时，每行最右侧为可点击入口。</p>
+<h3>1. 账号与基础资料</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>作用与说明</th>
+<th>官方直达</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="功能"><strong>账号总控制台</strong></td>
+<td data-label="作用与说明">管理个人资料、安全、隐私与偏好的总入口</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/" target="_blank" rel="noopener"><strong>打开控制台 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>注册新账号</strong></td>
+<td data-label="作用与说明">创建新的个人 Google 账号</td>
+<td data-label="官方直达" data-cta><a href="https://accounts.google.com/signup" target="_blank" rel="noopener"><strong>去注册页 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>个人信息</strong></td>
+<td data-label="作用与说明">查看或修改姓名、头像、联系邮箱等基础资料</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/personal-info" target="_blank" rel="noopener"><strong>管理个人信息 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>出生日期</strong></td>
+<td data-label="作用与说明">核对或修改账号登记的生日信息</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/birthday" target="_blank" rel="noopener"><strong>核对生日 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>界面语言</strong></td>
+<td data-label="作用与说明">将账号后台及常用网页服务切换为简体中文或英文</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/language" target="_blank" rel="noopener"><strong>切换语言 →</strong></a></td>
+</tr>
+</tbody></table></div>
+<h3>2. 安全设置、验证与授权解绑</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>作用与说明</th>
+<th>官方直达</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="功能"><strong>安全性总览</strong></td>
+<td data-label="作用与说明">查看登录方式、恢复信息与近期安全状态</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/security" target="_blank" rel="noopener"><strong>查看安全总览 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>修改密码</strong></td>
+<td data-label="作用与说明">已登录状态下更改当前密码</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/signinoptions/password" target="_blank" rel="noopener"><strong>去改密码 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>两步验证（2FA）</strong></td>
+<td data-label="作用与说明">绑定身份验证器、查看或生成 10 个一次性备用码</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/signinoptions/two-step-verification" target="_blank" rel="noopener"><strong>设置两步验证 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>通行密钥（Passkey）</strong></td>
+<td data-label="作用与说明">开启或管理指纹/面容/锁屏免密登录（旧路径 <code>/passkeys</code> 已失效返回 404，需使用带 <code>signinoptions/</code> 的链接）</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/signinoptions/passkeys" target="_blank" rel="noopener"><strong>管理通行密钥 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>辅助邮箱</strong></td>
+<td data-label="作用与说明">用于找回密码与接收异常登录提醒</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/recovery/email" target="_blank" rel="noopener"><strong>改辅助邮箱 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>辅助手机号</strong></td>
+<td data-label="作用与说明">用于登录验证与找回账号的备用手机号</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/signinoptions/rescuephone" target="_blank" rel="noopener"><strong>改辅助手机 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>账号绑定手机号</strong></td>
+<td data-label="作用与说明">管理账号资料内登记的常用手机号</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/phone" target="_blank" rel="noopener"><strong>管理绑定手机 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>已登录设备</strong></td>
+<td data-label="作用与说明">查看所有已登录的手机和电脑，并可远程退出</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener"><strong>管理已登录设备 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>第三方应用授权</strong></td>
+<td data-label="作用与说明">查看并撤销通过 Google 登录授权的外部网站与应用</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/connections" target="_blank" rel="noopener"><strong>解绑第三方授权 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>应用专用密码</strong></td>
+<td data-label="作用与说明">开启 2FA 后，为不支持新版网页验证的老邮件客户端生成独立密码</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener"><strong>生成专用密码 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>近期安全活动</strong></td>
+<td data-label="作用与说明">查看异地登录、密码更改或敏感设置变动记录</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/notifications" target="_blank" rel="noopener"><strong>查安全活动 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>安全体检</strong></td>
+<td data-label="作用与说明">按系统向导逐项检查账号安全薄弱项</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/security-checkup" target="_blank" rel="noopener"><strong>做安全体检 →</strong></a></td>
+</tr>
+</tbody></table></div>
+<h3>3. 地区、条款与年龄验证</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>作用与说明</th>
+<th>官方直达</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="功能"><strong>服务条款地区</strong></td>
+<td data-label="作用与说明">查看当前访问环境下适用的国家/地区条款</td>
+<td data-label="官方直达" data-cta><a href="https://policies.google.com/terms" target="_blank" rel="noopener"><strong>查条款地区 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>国家/地区关联表单</strong></td>
+<td data-label="作用与说明">查看账号底层关联的国家/地区，或提交更改申请</td>
+<td data-label="官方直达" data-cta><a href="https://policies.google.com/country-association-form" target="_blank" rel="noopener"><strong>查与改底层地区 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>年龄验证</strong></td>
+<td data-label="作用与说明">按当地法规或功能要求完成成年身份核验</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/age-verification" target="_blank" rel="noopener"><strong>去过年龄验证 →</strong></a></td>
+</tr>
+</tbody></table></div>
+<h3>4. 付款资料、订阅与退款</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>作用与说明</th>
+<th>官方直达</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="功能"><strong>Google 付款中心</strong></td>
+<td data-label="作用与说明">查看付款资料国家、管理付款方式、修改账单地址或关闭付款资料（注意 <code>pay.google.com</code> 现会跳往 Google Wallet，找不到关闭付款资料入口）</td>
+<td data-label="官方直达" data-cta><a href="https://payments.google.com/" target="_blank" rel="noopener"><strong>进付款中心 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>付款与订阅总入口</strong></td>
+<td data-label="作用与说明">账号下所有支付方式、订单与订阅的汇总入口</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/payments-and-subscriptions" target="_blank" rel="noopener"><strong>看付款与订阅 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>Google 账号订阅</strong></td>
+<td data-label="作用与说明">查看通过 Google 账号直接管理的有效订阅</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/subscriptions" target="_blank" rel="noopener"><strong>查账号订阅 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>Google Play 订阅</strong></td>
+<td data-label="作用与说明">查看 Play 商店订阅的准确到期日、下期扣费时间与取消续订</td>
+<td data-label="官方直达" data-cta><a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener"><strong>管 Play 订阅 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>Google Play 历史订单</strong></td>
+<td data-label="作用与说明">核对 Play 商店消费记录，在 48 小时内可点击「报告问题」</td>
+<td data-label="官方直达" data-cta><a href="https://play.google.com/store/account/orderhistory" target="_blank" rel="noopener"><strong>查历史订单 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>Google Play 自助退款</strong></td>
+<td data-label="作用与说明">官方自助退款申请入口（适合购买或续费扣款后 48 小时内）</td>
+<td data-label="官方直达" data-cta><a href="https://support.google.com/googleplay/workflow/9813244" target="_blank" rel="noopener"><strong>申请 Play 退款 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>Google One 首页</strong></td>
+<td data-label="作用与说明">查看当前存储套餐档位、会员状态与有效期</td>
+<td data-label="官方直达" data-cta><a href="https://one.google.com/" target="_blank" rel="noopener"><strong>进 Google One →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>Google One 设置</strong></td>
+<td data-label="作用与说明">管理家庭共享开关与会员通知偏好</td>
+<td data-label="官方直达" data-cta><a href="https://one.google.com/settings" target="_blank" rel="noopener"><strong>进 One 设置 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>存储空间管理</strong></td>
+<td data-label="作用与说明">查看 Gmail、云端硬盘与相册占用，并清理大文件</td>
+<td data-label="官方直达" data-cta><a href="https://one.google.com/storage" target="_blank" rel="noopener"><strong>清理存储空间 →</strong></a></td>
+</tr>
+</tbody></table></div>
+<h3>5. 家庭组、账号恢复、数据管理与常用服务</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>作用与说明</th>
+<th>官方直达</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="功能"><strong>家庭组管理</strong></td>
+<td data-label="作用与说明">创建家庭组、发送邀请或退出当前家庭组（备用入口 <code>families.google.com/families</code>）</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/family/details" target="_blank" rel="noopener"><strong>管理家庭组 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>账号找回</strong></td>
+<td data-label="作用与说明">忘记密码或无法通过常规方式登录时的官方恢复入口</td>
+<td data-label="官方直达" data-cta><a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener"><strong>找回账号 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>账号停用申诉说明</strong></td>
+<td data-label="作用与说明">账号被停用后的官方规则说明与申诉通道</td>
+<td data-label="官方直达" data-cta><a href="https://support.google.com/accounts/answer/40695" target="_blank" rel="noopener"><strong>看停用申诉 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>Google Takeout</strong></td>
+<td data-label="作用与说明">将 Gmail、相册、云端硬盘等数据打包导出备份到本地</td>
+<td data-label="官方直达" data-cta><a href="https://takeout.google.com/" target="_blank" rel="noopener"><strong>导出数据备份 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>闲置账号管家</strong></td>
+<td data-label="作用与说明">设定账号长期不登录时的数据处理方式与通知联系人</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/inactive" target="_blank" rel="noopener"><strong>设闲置管家 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>删除服务或注销账号</strong></td>
+<td data-label="作用与说明">单独删除 Gmail 等某项服务，或永久删除整个 Google 账号</td>
+<td data-label="官方直达" data-cta><a href="https://myaccount.google.com/delete-services-or-account" target="_blank" rel="noopener"><strong>删除或注销 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>我的活动记录</strong></td>
+<td data-label="作用与说明">查看与清理搜索、网页浏览及 YouTube 历史记录</td>
+<td data-label="官方直达" data-cta><a href="https://myactivity.google.com/" target="_blank" rel="noopener"><strong>管活动记录 →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>Gmail 网页邮箱</strong></td>
+<td data-label="作用与说明">收发邮件及系统安全通知</td>
+<td data-label="官方直达" data-cta><a href="https://mail.google.com/" target="_blank" rel="noopener"><strong>打开 Gmail →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>Gemini 网页版</strong></td>
+<td data-label="作用与说明">直接测试当前网络与账号地区能否正常使用 Gemini</td>
+<td data-label="官方直达" data-cta><a href="https://gemini.google.com/" target="_blank" rel="noopener"><strong>打开 Gemini →</strong></a></td>
+</tr>
+<tr>
+<td data-label="功能"><strong>Google AI Studio</strong></td>
+<td data-label="作用与说明">面向开发者的模型调试与 API Key 管理后台</td>
+<td data-label="官方直达" data-cta><a href="https://aistudio.google.com/" target="_blank" rel="noopener"><strong>打开 AI Studio →</strong></a></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h2">二、账号注册与账号类型</h2>
+<p>准备使用谷歌服务前，先把账号类型和用途分清楚，能减少后续功能受限或账号牵连的情况。</p>
+<h3>1. 个人账号与组织账号的区别</h3>
+<p>谷歌账号主要分为两类：自己注册的 <code>@gmail.com</code> <strong>个人账号</strong>，以及学校或企业管理员分配的 <strong>Google Workspace 组织账号</strong>。</p>
+<p>两者的权限边界很明确：个人账号由本人全权管理，完整支持 Google One 会员、Google 家庭组共享以及绝大多数面向个人用户开放的服务。组织账号则受所属单位管理员的后台策略约束，管理员可能会关闭部分 AI 功能或外部共享权限，通常也无法直接加入个人家庭组。日常个人使用，优先选择 <code>@gmail.com</code> 个人号。</p>
+<h3>2. 日常主力号与测试号分开</h3>
+<p>存放长期邮件、个人照片和重要工作文档的主力账号，尽量保持环境固定、少绑定陌生网站。如果需要频繁测试各类第三方网站的一键登录、开发者接口或新工具，建议单独准备一个辅助小号，把日常重要数据和使用风险隔离开。</p>
+<h3>3. 注册时的实用要点</h3>
+<p>点击 <a href="https://accounts.google.com/signup" target="_blank" rel="noopener"><strong>注册新账号</strong></a> 创建个人号时，注意下面四点可以少踩基础门槛：</p>
+<ul>
+<li><strong>网络与浏览器环境一致</strong>：尽量使用稳定、干净的海外地区节点（避开不支持服务的地区），并用浏览器的无痕窗口打开注册页，避免残留旧缓存或插件干扰。</li>
+<li><strong>界面语言与节点地区匹配</strong>：访问海外节点注册时，把浏览器语言临时设为对应英文（例如 <code>English (United States)</code>）往往更顺畅；注册完成后随时可在 <a href="https://myaccount.google.com/language" target="_blank" rel="noopener"><strong>切换语言</strong></a> 改回简体中文。</li>
+<li><strong>出生日期按真实成年信息填写</strong>：未满当地法定年龄会触发监护或年龄限制，影响后续使用部分服务与付款功能。</li>
+<li><strong>遇到手机号无法验证时</strong>：不要在电脑网页端对同一个号码连续重复提交，短时间多次重试容易触发冷却拦截。可以隔一段时间再试，或者改用手机端的官方 Gmail App / YouTube App 内的「创建账号」入口尝试。</li>
+<li><strong>新号上号与 7 天养号排查</strong>：新设备登录验证、2FA 取码、先稳登 7 天再改密以及弹扫码排查，可对照 <a href="../google-login-guide/">谷歌（Gmail）账号登录与 7 天养号实操说明</a>。</li>
+<li><strong>自己注册始终卡验证时</strong>：优先隔段时间换干净环境再试。</li>
+</ul>
+<hr>
+<h2 id="h3">三、账号安全、验证方式与新设备保护机制</h2>
+<p>把账号安全信息配齐，既是为了防盗，也是为了在换手机或系统风控时能顺利自证身份。</p>
+<h3>1. Google 官方的「约 7 天安全等待期」机制</h3>
+<p>根据 Google 官方支持文档，当系统检测到账号在<strong>全新设备</strong> 上登录，或者刚刚新增、修改了登录验证方式与恢复信息时，为了防止账号被盗后核心控制权被立即篡改，Google 可能会在约 <strong>7 天</strong> 内临时限制部分敏感操作（例如修改密码、查看已保存密码、变更关键安全设置）。</p>
+<p>遇到这种拦截时，官方建议的处理方式如下：</p>
+<ul>
+<li><strong>保持稳定使用并等待</strong>：在手机（如 Gmail 或 Google App）或常用设备上保持正常登录与日常使用，通常满 7 天后限制会自动解除。</li>
+<li><strong>不要反复强行提交或频繁换环境</strong>：被拦截时连续多次尝试修改密码，或频繁切换网络节点与设备，可能会延长安全保护期。</li>
+<li><strong>善用原有的受信任设备</strong>：如果你手里还留着之前长期登录过该账号的老设备或已绑定的安全密钥，在原信任设备上操作通常可以绕过或缩短验证拦截。</li>
+<li><strong>客服无法提前解除</strong>：Google 支持团队无法人工跳过这 7 天的安全等待期。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>新设备前 7 天适合做的事</th>
+<th>容易触发或延长限制的行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="新设备前 7 天适合做的事">在常用手机上保持登录，正常收发 Gmail 邮件</td>
+<td data-label="容易触发或延长限制的行为">刚登录新设备就立刻修改密码</td>
+</tr>
+<tr>
+<td data-label="新设备前 7 天适合做的事">正常使用网页搜索、YouTube 或云端硬盘</td>
+<td data-label="容易触发或延长限制的行为">短时间内连续改动 2FA、辅助邮箱和手机</td>
+</tr>
+<tr>
+<td data-label="新设备前 7 天适合做的事">保持访问的网络地区相对固定</td>
+<td data-label="容易触发或延长限制的行为">短时间内在多个国家 IP 或多台新电脑间来回切换</td>
+</tr>
+</tbody></table></div>
+<h3>2. 常用安全设置的作用与配置顺序</h3>
+<p>等新设备度过初始适应期后，建议按以下顺序检查和完善安全设置：</p>
+<ol>
+<li><strong>开启两步验证（2FA）并保存 10 个备用码</strong>：进入 <a href="https://myaccount.google.com/signinoptions/two-step-verification" target="_blank" rel="noopener"><strong>设置两步验证</strong></a>，推荐绑定身份验证器 App（如 Google Authenticator），比单纯依赖短信更稳定。开启后，务必把页面提供的 <strong>10 个一次性备用验证码</strong> 抄写或离线保存好——每个码使用一次后失效，在换手机、丢失验证器或收不到短信时可以用来登录。</li>
+<li><strong>设置自己的辅助邮箱和辅助手机</strong>：进入 <a href="https://myaccount.google.com/recovery/email" target="_blank" rel="noopener"><strong>改辅助邮箱</strong></a> 与 <a href="https://myaccount.google.com/signinoptions/rescuephone" target="_blank" rel="noopener"><strong>改辅助手机</strong></a>，填入自己能长期正常接收邮件或短信的联系方式。如果账号原本挂着不再使用的旧恢复信息，稳定登录后应及时替换。</li>
+<li><strong>更新密码与清理已登录设备</strong>：在 <a href="https://myaccount.google.com/signinoptions/password" target="_blank" rel="noopener"><strong>去改密码</strong></a> 设置独立且足够复杂的密码，并到 <a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener"><strong>管理已登录设备</strong></a> 检查所有登录记录，对不再使用或不认识的设备点退出登录。</li>
+<li><strong>按需管理通行密钥（Passkey）与第三方授权</strong>：在 <a href="https://myaccount.google.com/signinoptions/passkeys" target="_blank" rel="noopener"><strong>管理通行密钥</strong></a> 可开启本机指纹或面容免密登录，如在部分客户端遇到登录方式冲突也可在此关闭；在 <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener"><strong>解绑第三方授权</strong></a> 可定期清理不再使用的外部网站授权。</li>
+<li><strong>了解应用专用密码</strong>：进入 <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener"><strong>生成专用密码</strong></a>（需先开启 2FA），主要用于不支持新版网页授权登录的老式桌面邮件客户端，日常网页与官方 App 登录用不到。</li>
+</ol>
+<h3>3. 个人账号 2 年不活跃政策</h3>
+<p>依据 Google 官方不活跃账号政策，个人 Google 账号如果连续 <strong>2 年</strong> 未登录且没有任何使用活动，Google 有权删除该账号及其中的 Gmail 邮件、云端硬盘文件与 Google 相册数据（学校或企业组织账号不适用，有有效付费订阅或部分购买记录的账号通常受豁免）。</p>
+<p>在采取删除操作前，Google 会提前数月向主邮箱及辅助邮箱发送多次提醒通知。2 年内只要登录收发一次邮件、打开云端硬盘或登录状态下观看一段 YouTube 视频，就会重新计算活跃时间。长期不用的备用号，也可以去 <a href="https://myaccount.google.com/inactive" target="_blank" rel="noopener"><strong>设闲置管家</strong></a> 配好通知规则。</p>
+<hr>
+<h2 id="h4">四、网络环境与 Google 的四个「地区」概念</h2>
+<p>使用 Google 服务时常会遇到地区限制提示，原因是 Google 在不同环节会分别参考四个相互独立、但又会相互影响的地区维度。把它们拆开看，定位问题会清晰很多：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>地区维度</th>
+<th>决定什么</th>
+<th>在哪里看、怎么处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="地区维度"><strong>1. 当前访问 IP 地区</strong></td>
+<td data-label="决定什么">决定每次打开网页与具体功能时的实时网络归属</td>
+<td data-label="在哪里看、怎么处理">部分服务（如 Gemini）不对中国大陆、香港、澳门、俄罗斯等地区开放，日常使用建议选择美国、日本、新加坡等开放地区并保持稳定；若分流规则漏掉部分 Google 域名，可切换全局或 TUN 模式后用无痕窗口验证</td>
+</tr>
+<tr>
+<td data-label="地区维度"><strong>2. 付款资料国家/地区</strong></td>
+<td data-label="决定什么">决定账单结算归属国家与税费规则</td>
+<td data-label="在哪里看、怎么处理" data-cta>打开 <a href="https://payments.google.com/" target="_blank" rel="noopener"><strong>Google 付款中心</strong></a> 查看。从未使用过付费服务的账号处于空白无资料状态，无须专门新建；已有资料的可在「设置」查看当前国家</td>
+</tr>
+<tr>
+<td data-label="地区维度"><strong>3. 账号底层关联地区</strong></td>
+<td data-label="决定什么">决定账号适用的法律条款及部分区域功能归属</td>
+<td data-label="在哪里看、怎么处理" data-cta>可在 <a href="https://policies.google.com/terms" target="_blank" rel="noopener"><strong>查条款地区</strong></a> 查看当前生效国家；若账号底层关联国家与实际长期使用地区不符，可在 <a href="https://policies.google.com/country-association-form" target="_blank" rel="noopener"><strong>查与改底层地区</strong></a> 查看并提交更改申请</td>
+</tr>
+<tr>
+<td data-label="地区维度"><strong>4. Google Play 商店地区</strong></td>
+<td data-label="决定什么">决定手机 Play 商店的应用目录与结算货币</td>
+<td data-label="在哪里看、怎么处理"><strong>只在网页端使用 Google 服务时通常不用改此项</strong>；官方规定 Play 商店国家 <strong>每 12 个月只能更改一次</strong>，且须在目标地区网络下绑定当地可用的付款方式；改区后旧国家/地区的 Play 余额无法在新地区使用</td>
+</tr>
+</tbody></table></div>
+<p>如果你当前正遇到“地区不受支持”或需要清理旧的中国/香港付款资料，可对照查看：👉 <a href="../google-region/">Google 账号改区与定位修改备忘</a>。</p>
+<hr>
+<h2 id="h5">五、付款资料、订阅管理、退款与解绑</h2>
+<p>涉及绑卡、扣费、取消续订和解绑时，直接按照 Google 官方入口和计费规则操作，能避免误扣或误删数据。</p>
+<h3>1. 查看与取消订阅的官方规则</h3>
+<ul>
+<li><strong>两处订阅入口都要核对</strong>：账号层面的订阅在 <a href="https://myaccount.google.com/subscriptions" target="_blank" rel="noopener"><strong>查账号订阅</strong></a>，通过 Google Play 开通的订阅在 <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener"><strong>管 Play 订阅</strong></a>。准确的到期时间、下期扣款金额和取消按钮，以 Google Play 订阅页为准。</li>
+<li><strong>卸载 App 不会停止扣费</strong>：直接删除手机里的软件不会取消订阅，必须在官方订阅页手动点「取消订阅」。</li>
+<li><strong>取消后的计费周期</strong>：按 Google Play 官方说明，取消常规订阅后，当前已经付费的计费周期内仍可继续使用至周期结束，下个周期起不再扣费；免费试用取消后一般也可继续使用到试用期结束（具体以取消弹窗和套餐条款提示为准）。如果开通的是按月分期享受前几个周期折扣的套餐，中途取消会终止后续周期的自动续费，相应的后续优惠也会停止。</li>
+</ul>
+<h3>2. Google Play 官方 48 小时自助退款规则</h3>
+<p>如果不小心误购、忘记关续订刚刚扣款，可以按时间窗口处理：</p>
+<ul>
+<li><strong>扣款后 48 小时内</strong>：直接打开 <a href="https://support.google.com/googleplay/workflow/9813244" target="_blank" rel="noopener"><strong>申请 Play 退款</strong></a>，或进入 <a href="https://play.google.com/store/account/orderhistory" target="_blank" rel="noopener"><strong>查历史订单</strong></a> 找到对应订单点击「报告问题」并说明原因提交，通常 1–4 个工作日内会收到审核结果。</li>
+<li><strong>超过 48 小时后</strong>：Google Play 的自动化退款窗口一般会关闭，需要通过商店详情页提供的联系方式直接联系应用开发者协商处理。</li>
+</ul>
+<h3>3. 四类常见「解绑」操作与重要提醒</h3>
+<ul>
+<li><strong>移除单张银行卡</strong>：进 <a href="https://payments.google.com/" target="_blank" rel="noopener"><strong>Google 付款中心</strong></a> →「付款方式」→ 找到对应卡片点移除。如果这张卡上还挂着有效订阅，需要先取消订阅或更换成另一张备用卡，系统才允许移除。</li>
+<li><strong>关闭整个付款资料（不可逆操作，动手前看清）</strong>：在 <a href="https://payments.google.com/" target="_blank" rel="noopener"><strong>Google 付款中心</strong></a> →「设置」→ 滑到底部点击「关闭付款资料」。<strong>Google 官方明确说明：关闭付款资料是永久性操作，关闭后无法重新打开</strong>，保存的所有卡信息、历史交易记录与发票都会被永久删除；操作前必须先取消所有活跃订阅，未花完的旧区 Play 余额也会无法使用或找回。它不会删掉普通的免费 Gmail 邮件和云盘已有文件，但会导致无法继续为扩展存储或会员续费。如果只是想换卡或停掉扣费，直接移除单张卡或取消订阅即可，不必轻易关闭整个付款资料。</li>
+<li><strong>解绑第三方网站/应用授权</strong>：进 <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener"><strong>解绑第三方授权</strong></a>，点开对应软件并删除所有关联，即可停止它通过你的 Google 账号登录或读取权限。</li>
+<li><strong>解绑旧设备登录态</strong>：进 <a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener"><strong>管理已登录设备</strong></a>，对旧手机或不再使用的电脑点退出登录。</li>
+</ul>
+<h3>4. 境外支付与美区免税州账单地址常识</h3>
+<p>使用 Google 国际支付服务，一般需要支持外币扣款的 Visa / Mastercard 等信用卡、借记卡，或合规的国际虚拟卡（如需了解自办国际虚拟卡流程，可参考 <a href="../roogoo-card/">国际虚拟卡自办教学</a>）。</p>
+<p>如果在美区付款资料里填写账单地址，美国部分州（例如俄勒冈州 Oregon）对数字订阅不额外加收州消费税，填写真实有效的对应州地址格式即可。遇到绑卡或扣款被拒时，先核对三件事：卡内余额是否足够（包含 0 元验证时的临时预授权）、账单地址与发卡行登记信息是否一致、当前访问节点地区与付款资料国家是否一致。</p>
+<hr>
+<h2 id="h6">六、Google 家庭组规则与管理</h2>
+<p>通过 <a href="https://myaccount.google.com/family/details" target="_blank" rel="noopener"><strong>管理家庭组</strong></a>（或短地址 <code>families.google.com/families</code>），一名成年管理员可以创建家庭组，最多共有 <strong>6 名成员</strong>（1 名管理员 + 5 名成员），用来共享 Google One 云端存储空间、Google Play 家庭库或支持的家庭版订阅。</p>
+<h3>1. 成员间的隐私边界</h3>
+<p>加入家庭组后，每位成员的 Gmail 邮件、Google 相册和云端硬盘文件默认完全独立。管理员和其他成员都看不到你的私人邮件和文件，除非你自己主动将某个相册或文件夹设置为共享给家庭成员。</p>
+<h3>2. 三项官方限制</h3>
+<ol>
+<li><strong>国家/地区必须一致</strong>：管理员和受邀成员的 Google 账号及付款资料必须处于同一国家/地区，跨区接收邀请时会提示无法加入。</li>
+<li><strong>每 12 个月限换组一次</strong>：如果你退出了一个绑定有共享付费服务（如 Google One、Play 家庭共享、YouTube 家庭方案）的家庭组，再想加入<strong>另一个不同的家庭组</strong>，系统会执行 <strong>12 个月的切换冷却限制</strong>；退出后重新回到原来的同一个家庭组不受此限制。</li>
+<li><strong>个人订阅与家庭共享的关系</strong>：部分个人专属套餐或特定活动权益在账号已处于家庭组或已有有效个人订阅时存在互斥条件，加入或升级前先在订阅页与家庭组页面确认状态。</li>
+</ol>
+<hr>
+<h2 id="h7">七、常见提示与官方处理路径</h2>
+<p>遇到系统提示时，先对照下表确认原因和官方处理入口，减少反复试错触发额外风控：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>遇到的提示或现象</th>
+<th>常见原因</th>
+<th>对应处理方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="遇到的提示或现象"><strong>提示「您所在的地区不受支持」</strong></td>
+<td data-label="常见原因">当前访问 IP 落在受限地区、代理分流漏掉部分域名，或付款资料仍绑定受限区</td>
+<td data-label="对应处理方式" data-cta>切换至美/日/新等开放地区并开全局或 TUN 模式，再到 <a href="https://payments.google.com/" target="_blank" rel="noopener"><strong>Google 付款中心</strong></a> 检查付款资料国家，详情参考 <a href="../google-region/" target="_blank" rel="noopener" class="guide-link">改区备忘</a></td>
+</tr>
+<tr>
+<td data-label="遇到的提示或现象"><strong>新设备改密或改安全设置被拦截</strong></td>
+<td data-label="常见原因">触发 Google 官方针对新设备或新变更验证方式的约 7 天安全等待期</td>
+<td data-label="对应处理方式">在常用手机上保持稳定登录和正常使用，等待约 7 天后重试，或使用原已受信任的老设备操作</td>
+</tr>
+<tr>
+<td data-label="遇到的提示或现象"><strong>提示需要验证年龄</strong></td>
+<td data-label="常见原因">出生日期未满要求，或账号被系统抽检需核验成年身份</td>
+<td data-label="对应处理方式" data-cta>先到 <a href="https://myaccount.google.com/birthday" target="_blank" rel="noopener"><strong>核对生日</strong></a> 确认信息，再到 <a href="https://myaccount.google.com/age-verification" target="_blank" rel="noopener"><strong>去过年龄验证</strong></a> 按可选方式完成核验（视地区支持政府证件【核验后删除】、信用卡临时预授权【不实际扣费】或自拍估算；收到未达年龄通知时注意宽限期，Google 不会通过邮件索要证件或卡号）</td>
+</tr>
+<tr>
+<td data-label="遇到的提示或现象"><strong>登录或验证时收不到短信验证码</strong></td>
+<td data-label="常见原因">运营商拦截海外短信，或未提前配置验证器</td>
+<td data-label="对应处理方式">在验证界面点击「尝试其他方式」，改用已绑定的身份验证器动态码或提前保存的 10 个一次性备用码</td>
+</tr>
+<tr>
+<td data-label="遇到的提示或现象"><strong>忘记密码或无法登录</strong></td>
+<td data-label="常见原因">密码遗忘或环境异常触发登录保护</td>
+<td data-label="对应处理方式" data-cta>打开 <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener"><strong>找回账号</strong></a>，尽量在之前长期登录过该账号的设备和常用网络下提交验证</td>
+</tr>
+<tr>
+<td data-label="遇到的提示或现象"><strong>提示账号已被停用</strong></td>
+<td data-label="常见原因">疑似异常批量行为、自动化违规或违反服务条款</td>
+<td data-label="对应处理方式" data-cta>查看 <a href="https://support.google.com/accounts/answer/40695" target="_blank" rel="noopener"><strong>停用申诉指引</strong></a> 按页面入口提交申诉，客观简短说明账号正常用途；重要数据建议平时定期通过 <a href="https://takeout.google.com/" target="_blank" rel="noopener"><strong>导出数据备份</strong></a> 留存</td>
+</tr>
+<tr>
+<td data-label="遇到的提示或现象"><strong>同一浏览器登录多个账号互相串号</strong></td>
+<td data-label="常见原因">同一浏览器窗口同时登录多个 Google 账号，地址栏以 <code>/u/0</code>、<code>/u/1</code> 区分，容易切错默认账号</td>
+<td data-label="对应处理方式">为不同用途的 Google 账号分别建立独立的浏览器用户配置（Profile），彻底隔离登录态</td>
+</tr>
+<tr>
+<td data-label="遇到的提示或现象"><strong>Gmail 突然收不到新邮件</strong></td>
+<td data-label="常见原因">Google 账号免费 15 GB 共享空间（含 Gmail、云端硬盘、相册）已满，满容后会暂停接收新信</td>
+<td data-label="对应处理方式" data-cta>进入 <a href="https://one.google.com/storage" target="_blank" rel="noopener"><strong>清理存储空间</strong></a> 删除不需要的大附件、大文件或照片，并清空回收站释放空间</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="h8">八、日常维护总结</h2>
+<p>把谷歌账号用得长久省心，日常只需要盯住这四件具体的事：</p>
+<ol>
+<li><strong>先把恢复通道留足</strong>：两步验证器、10 个一次性备用码和辅助邮箱这三样配齐并离线存好，比单纯记住密码更重要。</li>
+<li><strong>分清四个地区维度</strong>：网页功能主要看当前网络 IP 与账号关联地区，账单和商店分别看付款资料与 Play 商店地区；能单独调整的就不必轻易关闭整个付款资料。</li>
+<li><strong>管理订阅认准官方页</strong>：卸载软件不会停止扣费，核对到期日与取消续费都在 Google Play 或账号订阅页操作；误扣款尽量在 48 小时内走自助退款。</li>
+<li><strong>注意保活与数据备份</strong>：不常用的个人小号记得两年内登录活跃一次，重要邮件、照片和文档定期用 Google Takeout 打包留底。</li>
+</ol>
+</main>
+</div>
+<footer class="site-foot"><p>本页为个人整理的学习参考，操作步骤与权益以 Google 官方页面为准。</p></footer>
+</body>
+</html>
